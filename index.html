@@ -4328,93 +4328,52 @@ document.addEventListener("keydown", function(e){
 })();
 </script>
 
+
 <script>
 (function(){
   "use strict";
   var room = document.getElementById("room");
   var wrapper = document.getElementById("cameraWrapper");
   var scene = document.querySelector(".scene");
-  var panel = document.querySelector(".calc-panel");
-  if (!room || !wrapper || !scene) return;
-
   var L = document.getElementById("range-length");
   var Wd = document.getElementById("range-width");
   var H = document.getElementById("range-height");
-  var RATE = 15000;
-  var BASE_PX = { l: 300, h: 180, w: 240 };
+  if (!room || !L) return;
+
   var BASE = { l: 5, h: 3, w: 4 };
-
-  var elPanels = document.getElementById("out-panels");
-  var elVolume = document.getElementById("res-volume");
-  var elWalls = document.getElementById("out-walls");
-  var elCeil = document.getElementById("out-ceil");
-  var elPrice = document.getElementById("res-price");
-  var comment = document.getElementById("comment");
-
-  function fmt(n, d){
-    return n.toLocaleString("ru-RU", {minimumFractionDigits: d || 0, maximumFractionDigits: d || 0});
-  }
+  var PX = { l: 300, h: 180, w: 240 };
+  var ax = 20 * Math.PI / 180, ay = 35 * Math.PI / 180;
 
   function fit(){
     var l = parseFloat(L.value), w = parseFloat(Wd.value), h = parseFloat(H.value);
-    var W = BASE_PX.l * (l / BASE.l);
-    var Hh = BASE_PX.h * (h / BASE.h);
-    var D = BASE_PX.w * (w / BASE.w);
+    var sx = l / BASE.l, sy = h / BASE.h, sz = w / BASE.w;
 
-    var ax = 20 * Math.PI / 180, ay = 35 * Math.PI / 180;
-    var projW = W * Math.cos(ay) + D * Math.sin(ay);
-    var projH = Hh * Math.cos(ax) + (W * Math.sin(ay) + D * Math.cos(ay)) * Math.sin(ax);
+    var Wp = PX.l * sx * Math.cos(ay) + PX.w * sz * Math.sin(ay);
+    var Hp = PX.h * sy * Math.cos(ax) + (PX.l * sx * Math.sin(ay) + PX.w * sz * Math.cos(ay)) * Math.sin(ax);
 
-    var boxW = scene.clientWidth || 600;
-    var boxH = scene.clientHeight || 470;
+    var boxW = (scene && scene.clientWidth) || 600;
+    var boxH = (scene && scene.clientHeight) || 470;
 
-    var scale = Math.min(boxW * 0.86 / projW, boxH * 0.80 / projH);
-    scale = Math.max(0.04, Math.min(1, scale));
-    wrapper.style.transform = "scale(" + scale.toFixed(4) + ")";
-    return scale;
+    var k = Math.min(boxW * 0.82 / Wp, boxH * 0.74 / Hp);
+    k = Math.max(0.02, Math.min(1, k));
+
+    var fx = sx * k, fy = sy * k, fz = sz * k;
+    room.style.transform = "rotateX(-20deg) rotateY(-35deg) scale3d(" +
+      fx.toFixed(4) + "," + fy.toFixed(4) + "," + fz.toFixed(4) + ")";
+    room.style.setProperty("--scale-x", fx.toFixed(4));
+    room.style.setProperty("--scale-y", fy.toFixed(4));
+    room.style.setProperty("--scale-z", fz.toFixed(4));
+    if (wrapper) wrapper.style.transform = "scale(1)";
   }
 
-  function compute(){
-    var l = parseFloat(L.value), w = parseFloat(Wd.value), h = parseFloat(H.value);
-    var walls = 2 * (l * h) + 2 * (w * h);
-    var ceil = l * w;
-    var vol = l * w * h;
-    var base = vol * RATE;
-
-    if (elWalls) elWalls.textContent = fmt(walls, 1) + " м²";
-    if (elCeil) elCeil.textContent = fmt(ceil, 1) + " м²";
-    if (elPanels) elPanels.textContent = fmt(walls + ceil, 1) + " м²";
-    if (elVolume) elVolume.textContent = fmt(vol, 1) + " м³";
-    if (elPrice){
-      var lo = Math.round(base * 0.88 / 5000) * 5000;
-      var hi = Math.round(base * 1.12 / 5000) * 5000;
-      elPrice.textContent = fmt(lo) + " – " + fmt(hi) + " ₽";
-    }
-
-    if (comment){
-      var t = panel.querySelector(".door-type.is-on");
-      var c = document.getElementById("doorCount");
-      var type = t && t.getAttribute("data-type") === "sliding" ? "откатная" : "распашная";
-      var count = c ? parseInt(c.textContent, 10) || 1 : 1;
-      comment.value = "Параметры камеры: длина " + fmt(l, 1) + " м, ширина " + fmt(w, 1) +
-        " м, высота " + fmt(h, 1) + " м. Объём " + fmt(vol, 1) + " м³, площадь панелей " +
-        fmt(walls + ceil, 1) + " м². Двери: " + type + " ×" + count + ".";
-    }
-  }
-
-  function refresh(){ compute(); fit(); }
-
-  [L, Wd, H].forEach(function(el){ if (el) el.addEventListener("input", refresh); });
+  [L, Wd, H].forEach(function(el){ if (el) el.addEventListener("input", fit); });
   window.addEventListener("resize", fit);
-  panel.addEventListener("click", function(e){
-    if (e.target.closest(".door-type") || e.target.closest(".stepper__btn")) setTimeout(refresh, 0);
-  });
-
-  refresh();
-  setTimeout(refresh, 400);
+  document.querySelector(".calc-panel").addEventListener("click", function(){ setTimeout(fit, 0); });
+  fit();
+  setTimeout(fit, 300);
+  setTimeout(fit, 900);
 })();
-</script>
-</body>
+</script></body>
 
 </html>
 

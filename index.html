@@ -4224,157 +4224,164 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
   var RATE = 15000;
   var NS = "http://www.w3.org/2000/svg";
+  var A = Math.PI / 6, COS = Math.cos(A), SIN = Math.sin(A);
 
-  function fmt(n, d){ return n.toLocaleString("ru-RU", {minimumFractionDigits:d||0, maximumFractionDigits:d||0}); }
-
-  var A = Math.PI / 6;                 /* 30° */
-  var COS = Math.cos(A), SIN = Math.sin(A);
-
-  function bounds(l, h, w){
-    var xs = [], ys = [];
-    [[0,0,0],[l,0,0],[l,0,w],[0,0,w],[0,h,0],[l,h,0],[l,h,w],[0,h,w]].forEach(function(p){
-      xs.push((p[0] - p[2]) * COS);
-      ys.push((p[0] + p[2]) * SIN - p[1]);
-    });
-    return {x0: Math.min.apply(null, xs), x1: Math.max.apply(null, xs),
-            y0: Math.min.apply(null, ys), y1: Math.max.apply(null, ys)};
+  function fmt(n, d){
+    return n.toLocaleString("ru-RU", {minimumFractionDigits:d||0, maximumFractionDigits:d||0});
   }
 
   function draw(){
     var l = parseFloat(L.value), w = parseFloat(Wd.value), h = parseFloat(H.value);
-    var b = bounds(l, h, w);
-    var pad = 34;
-    var boxW = (b.x1 - b.x0) || 1, boxH = (b.y1 - b.y0) || 1;
-    var scale = Math.min((720 - pad * 2) / boxW, (460 - pad * 2) / boxH);
-    var ox = pad - b.x0 * scale + (720 - pad * 2 - boxW * scale) / 2;
-    var oy = pad - b.y0 * scale + (460 - pad * 2 - boxH * scale) / 2;
+
+    /* поворот на 180°: смотрим с фронта */
+    function R(x, z){ return [l - x, w - z]; }
+
+    function raw(x, y, z){
+      var r = R(x, z);
+      return [ (r[0] - r[1]) * COS, (r[0] + r[1]) * SIN - y ];
+    }
+
+    var pts = [];
+    [[0,0,0],[l,0,0],[l,0,w],[0,0,w],[0,h,0],[l,h,0],[l,h,w],[0,h,w]].forEach(function(p){
+      pts.push(raw(p[0], p[1], p[2]));
+    });
+    var xs = pts.map(function(q){ return q[0]; }), ys = pts.map(function(q){ return q[1]; });
+    var b = {x0: Math.min.apply(null,xs), x1: Math.max.apply(null,xs),
+             y0: Math.min.apply(null,ys), y1: Math.max.apply(null,ys)};
+
+    var pad = 36;
+    var scale = Math.min((720 - pad*2) / ((b.x1 - b.x0) || 1),
+                         (460 - pad*2) / ((b.y1 - b.y0) || 1));
+    var ox = pad - b.x0 * scale + (720 - pad*2 - (b.x1 - b.x0) * scale) / 2;
+    var oy = pad - b.y0 * scale + (460 - pad*2 - (b.y1 - b.y0) * scale) / 2;
 
     function P(x, y, z){
-      return [ (x - z) * COS * scale + ox, ((x + z) * SIN - y) * scale + oy ];
+      var r = raw(x, y, z);
+      return [ r[0] * scale + ox, r[1] * scale + oy ];
     }
 
     svg.innerHTML = "";
 
-    function poly(pts, fill, stroke){
+    function poly(list, fill, stroke){
       var p = document.createElementNS(NS, "polygon");
-      p.setAttribute("points", pts.map(function(q){ return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" "));
+      p.setAttribute("points", list.map(function(q){
+        return q[0].toFixed(1) + "," + q[1].toFixed(1);
+      }).join(" "));
       p.setAttribute("fill", fill);
       p.setAttribute("stroke", stroke || "#B9C9D8");
       p.setAttribute("stroke-width", "1");
       svg.appendChild(p);
-      return p;
     }
-    function line(a, c, color, wdt, dash){
+
+    function line(a, c, color, wdt){
       var ln = document.createElementNS(NS, "line");
       ln.setAttribute("x1", a[0].toFixed(1)); ln.setAttribute("y1", a[1].toFixed(1));
       ln.setAttribute("x2", c[0].toFixed(1)); ln.setAttribute("y2", c[1].toFixed(1));
       ln.setAttribute("stroke", color || "#9FB3C8");
       ln.setAttribute("stroke-width", wdt || 1);
-      if (dash) ln.setAttribute("stroke-dasharray", dash);
       svg.appendChild(ln);
     }
-    function text(pt, str, anchor, size, color){
+
+    function text(pt, str, size, color){
       var t = document.createElementNS(NS, "text");
-      t.setAttribute("x", pt[0].toFixed(1)); t.setAttribute("y", pt[1].toFixed(1));
-      t.setAttribute("text-anchor", anchor || "middle");
-      t.setAttribute("font-size", size || 12);
-      t.setAttribute("fill", color || "#5B6675");
+      t.setAttribute("x", pt[0].toFixed(1));
+      t.setAttribute("y", pt[1].toFixed(1));
+      t.setAttribute("text-anchor", "middle");
+      t.setAttribute("font-size", size || 13);
+      t.setAttribute("fill", color || "#1E5A8A");
       t.setAttribute("font-family", "Inter, sans-serif");
+      t.setAttribute("font-weight", "600");
       t.textContent = str;
       svg.appendChild(t);
     }
 
     /* пол */
     poly([P(0,0,0), P(l,0,0), P(l,0,w), P(0,0,w)], "#E7EEF5", "#C3D2E0");
-    /* задняя стена z=0 */
-    poly([P(0,0,0), P(l,0,0), P(l,h,0), P(0,h,0)], "#DCE7F1", "#B9C9D8");
-    /* левая стена x=0 */
-    poly([P(0,0,0), P(0,0,w), P(0,h,w), P(0,h,0)], "#D2E0EC", "#B9C9D8");
-    /* крыша */
+    /* передняя стена (z = w) */
+    poly([P(0,0,w), P(l,0,w), P(l,h,w), P(0,h,w)], "#DCE7F1", "#B9C9D8");
+    /* правая стена (x = l) */
+    poly([P(l,0,0), P(l,0,w), P(l,h,w), P(l,h,0)], "#D2E0EC", "#B9C9D8");
+    /* крыша — без швов */
     poly([P(0,h,0), P(l,h,0), P(l,h,w), P(0,h,w)], "#EDF2F7", "#C3D2E0");
 
-    /* швы сэндвич-панелей: 1 м */
+    /* швы панелей: по метру, только на стенах */
     for (var x = 1; x < l; x++){
-      line(P(x,0,0), P(x,h,0), "rgba(120,145,170,.45)", 1);
+      line(P(x,0,w), P(x,h,w), "rgba(120,145,170,.45)", 1);
     }
     for (var z = 1; z < w; z++){
-      line(P(0,0,z), P(0,h,z), "rgba(120,145,170,.35)", 1);
-    }
-    for (var x2 = 1; x2 < l; x2++){
-      line(P(x2,h,0), P(x2,h,w), "rgba(120,145,170,.30)", 1);
+      line(P(l,0,z), P(l,h,z), "rgba(120,145,170,.35)", 1);
     }
 
-    /* двери: реальные 0.9 × 2 м на задней стене */
+    /* двери 0.9 × 2 м на передней стене */
     var t = document.querySelector(".door-type.is-on");
     var type = t ? t.getAttribute("data-type") : "hinged";
     var count = countEl ? parseInt(countEl.textContent, 10) || 1 : 1;
     var doorW = 0.9, doorH = Math.min(2, h);
-    var stepDoor = l / (count + 1);
+    var step = l / (count + 1);
 
     for (var i = 1; i <= count; i++){
-      var x0 = stepDoor * i - doorW / 2;
-      x0 = Math.max(0.2, Math.min(l - doorW - 0.2, x0));
-      var pts = [P(x0,0,0), P(x0+doorW,0,0), P(x0+doorW,doorH,0), P(x0,doorH,0)];
-      poly(pts, type === "sliding" ? "#5B7EA0" : "#4A6B8A", "#2F4A63");
-      if (type !== "sliding"){
-        line(P(x0+doorW-0.12,doorH*0.5,0), P(x0+doorW-0.12,doorH*0.5,0), "#DDE8F2", 3);
+      var x0 = Math.max(0.2, Math.min(l - doorW - 0.2, step * i - doorW / 2));
+      poly([P(x0,0,w), P(x0+doorW,0,w), P(x0+doorW,doorH,w), P(x0,doorH,w)],
+           type === "sliding" ? "#5B7EA0" : "#4A6B8A", "#2F4A63");
+      if (type === "sliding"){
+        line(P(x0-0.15, doorH+0.06, w), P(x0+doorW+0.15, doorH+0.06, w), "#8FA9C0", 3);
       } else {
-        line(P(x0-0.15,doorH+0.05,0), P(x0+doorW+0.15,doorH+0.05,0), "#8FA9C0", 3);
+        line(P(x0+doorW-0.14, doorH*0.52, w), P(x0+doorW-0.14, doorH*0.52+0.02, w), "#DDE8F2", 3);
       }
     }
 
     /* размерные линии */
-    var d = 0.55;
-    line(P(0,-d,0), P(l,-d,0), "#1E5A8A", 1.2);
-    text(P(l/2,-d-0.25,0), fmt(l, (l % 1 ? 1 : 0)) + " м", "middle", 13, "#1E5A8A");
+    var d = 0.6;
+    line(P(0,-d,w), P(l,-d,w), "#1E5A8A", 1.2);
+    text(P(l/2,-d-0.3,w), fmt(l) + " м");
 
-    line(P(-d,0,w), P(-d,0,0), "#1E5A8A", 1.2);
-    text(P(-d-0.35,0,w/2), fmt(w, (w % 1 ? 1 : 0)) + " м", "middle", 13, "#1E5A8A");
+    line(P(l+d,0,0), P(l+d,0,w), "#1E5A8A", 1.2);
+    text(P(l+d+0.3,0,w/2), fmt(w) + " м");
 
-    line(P(-d*0.4,0,0), P(-d*0.4,h,0), "#1E5A8A", 1.2);
-    text(P(-d*0.4-0.4,h/2,0), fmt(h, (h % 1 ? 1 : 0)) + " м", "middle", 13, "#1E5A8A");
+    line(P(0,0,w+d), P(0,h,w+d), "#1E5A8A", 1.2);
+    text(P(-0.45,h/2,w+d), fmt(h, (h % 1 ? 1 : 0)) + " м");
 
-    /* выводы */
-    var walls = 2 * (l * h) + 2 * (w * h);
-    var ceil = l * w;
-    var vol = l * w * h;
-    var base = vol * RATE;
-    var lo = Math.round(base * 0.88 / 5000) * 5000;
-    var hi = Math.round(base * 1.12 / 5000) * 5000;
+    /* расчёты */
+    var walls = 2*(l*h) + 2*(w*h);
+    var ceil = l*w;
+    var vol = l*w*h;
+    var base = vol*RATE;
+    var lo = Math.round(base*0.88/5000)*5000;
+    var hi = Math.round(base*1.12/5000)*5000;
 
     if (outL) outL.textContent = fmt(l) + " м";
     if (outW) outW.textContent = fmt(w) + " м";
     if (outH) outH.textContent = fmt(h, (h % 1 ? 1 : 0)) + " м";
-    if (elWalls) elWalls.textContent = fmt(walls, 1) + " м²";
-    if (elCeil) elCeil.textContent = fmt(ceil, 1) + " м²";
-    if (elPanels) elPanels.textContent = fmt(walls + ceil, 1) + " м²";
-    if (elVol) elVol.textContent = fmt(vol, 1) + " м³";
+    if (elWalls) elWalls.textContent = fmt(walls,1) + " м²";
+    if (elCeil) elCeil.textContent = fmt(ceil,1) + " м²";
+    if (elPanels) elPanels.textContent = fmt(walls+ceil,1) + " м²";
+    if (elVol) elVol.textContent = fmt(vol,1) + " м³";
     if (elPrice) elPrice.textContent = fmt(lo) + " – " + fmt(hi) + " ₽";
 
-    var maxDoors = Math.max(1, Math.min(6, Math.floor(l / 1.5)));
-    if (note) note.textContent = "На " + fmt(l) + " м длины — до " + maxDoors +
-      " " + (maxDoors === 1 ? "двери" : "дверей");
+    var maxDoors = Math.max(1, Math.min(6, Math.floor(l/1.5)));
+    if (note) note.textContent = "На " + fmt(l) + " м длины — до " + maxDoors + " " +
+      (maxDoors === 1 ? "двери" : "дверей");
 
     if (comment){
       comment.value = "Параметры камеры: длина " + fmt(l) + " м, ширина " + fmt(w) +
-        " м, высота " + fmt(h, (h % 1 ? 1 : 0)) + " м. Объём " + fmt(vol, 1) +
-        " м³, площадь панелей " + fmt(walls + ceil, 1) + " м². Двери: " +
+        " м, высота " + fmt(h, (h % 1 ? 1 : 0)) + " м. Объём " + fmt(vol,1) +
+        " м³, площадь панелей " + fmt(walls+ceil,1) + " м². Двери: " +
         (type === "sliding" ? "откатная" : "распашная") + " ×" + count + ".";
     }
   }
 
   function clampDoors(){
-    var maxDoors = Math.max(1, Math.min(6, Math.floor(parseFloat(L.value) / 1.5)));
-    if (parseInt(countEl.textContent, 10) > maxDoors) countEl.textContent = maxDoors;
+    var maxDoors = Math.max(1, Math.min(6, Math.floor(parseFloat(L.value)/1.5)));
+    if (parseInt(countEl.textContent,10) > maxDoors) countEl.textContent = maxDoors;
   }
 
   [L, Wd, H].forEach(function(el){
     if (!el) return;
     el.addEventListener("input", function(){
       clampDoors(); draw();
-      el.style.setProperty("--fill", ((el.value - el.min) / (el.max - el.min) * 100) + "%");
+      el.style.setProperty("--fill", ((el.value-el.min)/(el.max-el.min)*100) + "%");
     });
-    el.style.setProperty("--fill", ((el.value - el.min) / (el.max - el.min) * 100) + "%");
+    el.style.setProperty("--fill", ((el.value-el.min)/(el.max-el.min)*100) + "%");
   });
 
   document.querySelectorAll(".door-type").forEach(function(btn){
@@ -4388,11 +4395,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   var minus = document.getElementById("doorMinus");
   var plus = document.getElementById("doorPlus");
   if (minus) minus.addEventListener("click", function(){
-    countEl.textContent = Math.max(1, (parseInt(countEl.textContent, 10) || 1) - 1); draw();
+    countEl.textContent = Math.max(1, (parseInt(countEl.textContent,10)||1) - 1); draw();
   });
   if (plus) plus.addEventListener("click", function(){
-    var maxDoors = Math.max(1, Math.min(6, Math.floor(parseFloat(L.value) / 1.5)));
-    countEl.textContent = Math.min(maxDoors, (parseInt(countEl.textContent, 10) || 1) + 1); draw();
+    var maxDoors = Math.max(1, Math.min(6, Math.floor(parseFloat(L.value)/1.5)));
+    countEl.textContent = Math.min(maxDoors, (parseInt(countEl.textContent,10)||1) + 1); draw();
   });
 
   draw();

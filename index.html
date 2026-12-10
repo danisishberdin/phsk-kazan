@@ -1693,56 +1693,75 @@ document.addEventListener("keydown", function(e){
 @keyframes eq{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
 @media(max-width:640px){.music-btn{left:12px;bottom:12px;padding:10px 12px;font-size:12px}}
 </style>
+
 <style>
-/* ===== температура под продукт ===== */
+/* ===== температура под продукт (по образцу) ===== */
 .temp-sec{background:#F5F7FA}
-.temp-grid{display:grid;gap:20px;margin-top:28px}
-.temp-list{display:grid;gap:8px;align-content:start}
-.temp-item{
-  display:flex;align-items:center;gap:10px;width:100%;padding:13px 16px;
-  background:#fff;border:1px solid #E2E8F0;border-radius:10px;cursor:pointer;
-  font-family:"Inter",sans-serif;font-size:14.5px;font-weight:500;color:#2D3A4A;
-  text-align:left;transition:all .18s ease;
+.temp-cap{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:#7A8794;margin:0}
+.temp-title{margin:10px 0 0;font-size:clamp(24px,5vw,38px);line-height:1.1;color:#08182B}
+.temp-lead{margin:12px 0 0;font-size:15.5px;line-height:1.6;color:#5B6675;max-width:640px}
+
+.temp-layout{display:grid;gap:24px;margin-top:34px}
+.temp-scale{position:relative;height:640px;display:none}
+.temp-axis{position:absolute;left:52px;top:0;width:8px;height:600px;background:#E2E8F0;border-radius:99px}
+.temp-axis__fill{width:100%;height:100%;border-radius:99px;
+  background:linear-gradient(180deg,#9FD3EE,#4FA4D3 45%,#1E5A8A);transform:scaleY(0);
+  transform-origin:top;transition:transform .35s ease}
+.temp-tick{position:absolute;left:0;width:40px;text-align:right}
+.temp-tick i{font-style:normal;font-family:"Inter",sans-serif;font-size:12px;font-weight:600;
+  color:#7A8794;transform:translateY(-50%);display:block}
+.temp-links{position:absolute;left:0;top:0;width:240px;height:600px;overflow:visible;
+  pointer-events:none}
+.temp-links polyline{fill:none;stroke:#CBD5E1;stroke-width:1}
+.temp-links polyline.is-on{stroke:#08182B;stroke-width:1.5}
+.temp-dots{position:absolute;left:56px;top:0;width:0;height:0}
+.temp-dots i{position:absolute;width:12px;height:12px;border-radius:50%;border:2px solid #08182B;
+  background:#F5F7FA;transform:translate(-50%,-50%);transition:background .2s}
+.temp-dots i.is-on{background:#08182B}
+.temp-names{position:absolute;left:120px;top:0}
+.temp-pill{
+  position:absolute;left:0;transform:translateY(-50%);min-height:44px;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:6px 12px;border:1px solid #E2E8F0;border-radius:8px;background:#fff;
+  color:#08182B;text-align:left;cursor:pointer;transition:all .18s ease;white-space:nowrap;
+  font-family:"Inter",sans-serif;
 }
-.temp-item:hover{border-color:#9FB6CB;transform:translateX(2px)}
-.temp-item.is-on{background:#08182B;border-color:#08182B;color:#fff;font-weight:600}
-.temp-item__dot{width:8px;height:8px;border-radius:50%;background:#C8D3DD;flex:0 0 8px;
-  transition:background .18s}
-.temp-item.is-on .temp-item__dot{background:#F5B301}
+.temp-pill:hover{border-color:#08182B}
+.temp-pill b{display:block;font-size:14px;font-weight:600;line-height:1.2}
+.temp-pill span{display:block;font-size:11.5px;color:#7A8794;line-height:1.3;margin-top:1px}
+.temp-pill.is-on{background:#08182B;border-color:#08182B}
+.temp-pill.is-on b{color:#fff}
+.temp-pill.is-on span{color:#A9BDD0}
 
-.temp-card{background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:24px;
-  box-shadow:0 10px 30px rgba(8,24,43,.08)}
-.temp-card__top{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  flex-wrap:wrap;margin-bottom:6px}
-.temp-mode{background:#E8F1F8;color:#1E5A8A;font-size:11px;font-weight:700;letter-spacing:.08em;
-  text-transform:uppercase;padding:5px 10px;border-radius:6px}
-.temp-name{font-size:13.5px;color:#5B6675;font-weight:600}
-.temp-big{font-family:"Montserrat",sans-serif;font-size:clamp(38px,9vw,54px);font-weight:800;
-  color:#08182B;line-height:1.05;margin:10px 0 18px;letter-spacing:-.02em}
+/* горизонтальная шкала — только телефон */
+.temp-hscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 20px}
+.temp-hscroll::-webkit-scrollbar{display:none}
+.temp-horiz{display:flex;gap:10px;width:max-content;padding-bottom:4px}
+.temp-hbtn{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid #E2E8F0;
+  border-radius:8px;background:#fff;font-family:"Inter",sans-serif;cursor:pointer;text-align:left}
+.temp-hbtn b{font-size:13.5px;font-weight:600;color:#08182B}
+.temp-hbtn span{font-size:11.5px;color:#7A8794}
+.temp-hbtn.is-on{background:#08182B;border-color:#08182B}
+.temp-hbtn.is-on b{color:#fff}
+.temp-hbtn.is-on span{color:#A9BDD0}
 
-.temp-scale{margin-bottom:20px}
-.temp-scale__bar{position:relative;height:8px;border-radius:99px;
-  background:linear-gradient(90deg,#1E5A8A 0%,#4FA4D3 34%,#9FD3EE 55%,#F2D08A 75%,#F5B301 100%)}
-.temp-scale__mark{position:absolute;top:-5px;width:4px;height:18px;border-radius:2px;
-  background:#08182B;box-shadow:0 0 0 3px rgba(255,255,255,.9);transition:left .35s cubic-bezier(.22,.61,.36,1);
-  left:40%}
-.temp-scale__labels{display:flex;justify-content:space-between;margin-top:8px;
-  font-size:11px;color:#7A8794;font-weight:600}
+/* карточка */
+.temp-card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px;
+  box-shadow:0 10px 30px rgba(8,24,43,.07);align-self:start}
+.temp-card__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid #EEF2F6}
+.temp-card__head h3{margin:0;font-size:20px;font-weight:800;color:#08182B}
+.temp-card__range{font-family:"Montserrat",sans-serif;font-size:19px;font-weight:800;color:#1E5A8A}
+.temp-card__text{margin:14px 0 0;font-size:14.5px;line-height:1.6;color:#4A5567}
+.temp-card__price{margin-top:16px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  color:#7A8794;font-weight:700}
+.temp-card .btn{width:100%;margin-top:10px}
 
-.temp-props{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-.temp-props div{background:#F5F7FA;border-radius:10px;padding:12px 14px}
-.temp-props span{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
-  color:#7A8794;font-weight:600}
-.temp-props b{display:block;font-family:"Montserrat",sans-serif;font-size:15.5px;color:#08182B;
-  margin-top:3px}
-.temp-note{font-size:13px;color:#5B6675;line-height:1.55;margin:0 0 16px}
-.temp-card .btn{width:100%}
-
-@media(min-width:760px){
-  .temp-props{grid-template-columns:repeat(3,1fr)}
-}
-@media(min-width:1024px){
-  .temp-grid{grid-template-columns:.85fr 1.15fr;gap:28px;align-items:start}
+@media(min-width:900px){
+  .temp-layout{grid-template-columns:minmax(0,1fr) minmax(0,0.95fr);gap:48px;align-items:start}
+  .temp-scale{display:block}
+  .temp-hscroll{display:none}
   .temp-card{padding:30px}
 }
 </style>
@@ -2048,67 +2067,55 @@ document.addEventListener("keydown", function(e){
   </div>
 </section>
 
+
 <section class="section temp-sec" id="temperature">
   <div class="wrap">
-    <span class="label">Режимы хранения</span>
-    <h2>Температура под ваш продукт</h2>
-    <p class="sub">Выберите продукт — покажем режим, влажность и срок хранения,
-    которые под него закладываем в проект.</p>
+    <p class="temp-cap">Отрасли</p>
+    <h2 class="temp-title">Температура под ваш продукт</h2>
+    <p class="temp-lead">У каждого продукта свой режим. Наведите на точку шкалы или выберите её
+    с клавиатуры — покажем, как решаем задачу.</p>
 
-    <div class="temp-grid">
-      <!-- список продуктов -->
-      <div class="temp-list" id="tempList">
-        <button class="temp-item is-on" data-key="meat-chilled" type="button">
-          <span class="temp-item__dot"></span>Мясо охлаждённое</button>
-        <button class="temp-item" data-key="meat-frozen" type="button">
-          <span class="temp-item__dot"></span>Мясо замороженное</button>
-        <button class="temp-item" data-key="fish" type="button">
-          <span class="temp-item__dot"></span>Рыба охлаждённая</button>
-        <button class="temp-item" data-key="dairy" type="button">
-          <span class="temp-item__dot"></span>Молочная продукция</button>
-        <button class="temp-item" data-key="cheese" type="button">
-          <span class="temp-item__dot"></span>Сыры</button>
-        <button class="temp-item" data-key="veg" type="button">
-          <span class="temp-item__dot"></span>Овощи и фрукты</button>
-        <button class="temp-item" data-key="ice" type="button">
-          <span class="temp-item__dot"></span>Мороженое</button>
-        <button class="temp-item" data-key="pharma" type="button">
-          <span class="temp-item__dot"></span>Фармацевтика</button>
+    <div class="temp-layout">
+      <!-- шкала -->
+      <div class="temp-scale" id="tempScale" role="group"
+           aria-label="Температурная шкала, от +10 до −40 °C">
+        <div class="temp-axis">
+          <div class="temp-axis__fill" id="tempFill"></div>
+        </div>
+
+        <span class="temp-tick" style="top:0px"><i>+10°</i></span>
+        <span class="temp-tick" style="top:120px"><i>0°</i></span>
+        <span class="temp-tick" style="top:240px"><i>−10°</i></span>
+        <span class="temp-tick" style="top:360px"><i>−20°</i></span>
+        <span class="temp-tick" style="top:480px"><i>−30°</i></span>
+        <span class="temp-tick" style="top:600px"><i>−40°</i></span>
+
+        <svg class="temp-links" id="tempLinks" viewBox="0 0 240 600"
+             preserveAspectRatio="none" aria-hidden="true"></svg>
+
+        <div class="temp-dots" id="tempDots"></div>
+        <div class="temp-names" id="tempNames"></div>
       </div>
 
-      <!-- панель с результатом -->
-      <div class="temp-card">
-        <div class="temp-card__top">
-          <span class="temp-mode" id="tempMode">Среднетемпературный</span>
-          <span class="temp-name" id="tempName">Мясо охлаждённое</span>
+      <!-- горизонтальная шкала для телефона -->
+      <div class="temp-hscroll">
+        <div class="temp-horiz" id="tempHoriz"></div>
+      </div>
+
+      <!-- карточка -->
+      <div class="temp-card" id="tempCard" aria-live="polite">
+        <div class="temp-card__head">
+          <h3 id="cardName">Цветы</h3>
+          <span class="temp-card__range" id="cardRange">+2…+8 °C</span>
         </div>
-
-        <div class="temp-big" id="tempBig">0…+4 °C</div>
-
-        <!-- шкала -->
-        <div class="temp-scale">
-          <div class="temp-scale__bar">
-            <span class="temp-scale__mark" id="tempMark"></span>
-          </div>
-          <div class="temp-scale__labels">
-            <span>−25</span><span>−18</span><span>−5</span><span>0</span><span>+5</span><span>+15</span>
-          </div>
-        </div>
-
-        <div class="temp-props">
-          <div><span>Режим</span><b id="tempRegime">0…+4 °C</b></div>
-          <div><span>Влажность</span><b id="tempHumidity">85%</b></div>
-          <div><span>Срок хранения</span><b id="tempLife">5–7 суток</b></div>
-        </div>
-
-        <p class="temp-note" id="tempNote">Для охлаждённого мяса важна стабильность:
-        колебания больше 1 °C сокращают срок хранения.</p>
-
-        <a class="btn btn--accent" href="#calc3d">Рассчитать камеру под продукт</a>
+        <p class="temp-card__text" id="cardText"></p>
+        <div class="temp-card__price" id="cardPrice">Цена по расчёту</div>
+        <a class="btn btn--accent" href="#contacts">Запросить расчёт</a>
       </div>
     </div>
   </div>
 </section>
+
 
 
 
@@ -3670,66 +3677,88 @@ document.addEventListener("keydown", function(e){
 })();
 </script>
 
+
+
 <script>
 (function(){
-  var DATA = {
-    "meat-chilled": { name:"Мясо охлаждённое", mode:"Среднетемпературный", big:"0…+4 °C",
-      regime:"0…+4 °C", hum:"85%", life:"5–7 суток", pos:62,
-      note:"Для охлаждённого мяса важна стабильность: колебания больше 1 °C сокращают срок хранения." },
-    "meat-frozen": { name:"Мясо замороженное", mode:"Низкотемпературный", big:"−18 °C и ниже",
-      regime:"−18…−20 °C", hum:"90%", life:"6–12 месяцев", pos:14,
-      note:"Замороженное мясо держим при −18 °C и ниже, с запасом по мощности на загрузку туш." },
-    "fish": { name:"Рыба охлаждённая", mode:"Среднетемпературный", big:"0…−2 °C",
-      regime:"0…−2 °C", hum:"90–95%", life:"3–5 суток", pos:56,
-      note:"Рыбе нужен режим ближе к нулю и высокая влажность, иначе теряется товарный вид." },
-    "dairy": { name:"Молочная продукция", mode:"Среднетемпературный", big:"+2…+6 °C",
-      regime:"+2…+6 °C", hum:"85%", life:"5–10 суток", pos:74,
-      note:"Молочку нельзя держать у дверей: перепад при открывании портит продукт быстрее срока." },
-    "cheese": { name:"Сыры", mode:"Среднетемпературный", big:"+8…+12 °C",
-      regime:"+8…+12 °C", hum:"85–90%", life:"30–90 суток", pos:92,
-      note:"Созревание сыра — это точная влажность. Ставим увлажнители с шагом 1% и журнал." },
-    "veg": { name:"Овощи и фрукты", mode:"Среднетемпературный", big:"+1…+4 °C",
-      regime:"+1…+4 °C", hum:"90–95%", life:"2–8 недель", pos:66,
-      note:"Овощам нужна вентиляция: застой воздуха даёт конденсат и гниль. Считаем воздухообмен." },
-    "ice": { name:"Мороженое", mode:"Низкотемпературный", big:"−20…−24 °C",
-      regime:"−20…−24 °C", hum:"—", life:"6 месяцев", pos:6,
-      note:"Мороженое боится скачков: при разморозке кристаллы растут, продукт теряет структуру." },
-    "pharma": { name:"Фармацевтика", mode:"Среднетемпературный", big:"+2…+8 °C",
-      regime:"+2…+8 °C", hum:"45–65%", life:"по регламенту", pos:70,
-      note:"Для фармы делаем дублирование агрегатов и журнал температур — без этого не пройти лицензирование." }
-  };
+  var D = [
+    {k:"flowers", n:"Цветы",       r:"+2…+8 °C",  top:24,
+     t:"Держим влажность 90–95% и мягкую вентиляцию: бутоны не раскрываются раньше срока."},
+    {k:"pharma",  n:"Фармацевтика", r:"+2…+8 °C",  top:96,
+     t:"Дублируем агрегаты, ведём журнал температур и валидацию — под требования GDP."},
+    {k:"milk",    n:"Молочная продукция", r:"+2…+6 °C", top:136,
+     t:"Ставим испарители подальше от дверей: перепад при открывании портит продукт быстрее срока."},
+    {k:"veg",     n:"Овощи и фрукты", r:"0…+4 °C", top:192,
+     t:"Считаем воздухообмен: застой воздуха даёт конденсат и гниль. Влажность 90–95%."},
+    {k:"meat",    n:"Мясо охлаждённое", r:"−2…+2 °C", top:248,
+     t:"Режим ближе к нулю и стабильность: колебания больше 1 °C сокращают срок хранения."},
+    {k:"frozen",  n:"Заморозка мяса и рыбы", r:"−18…−25 °C", top:378,
+     t:"Низкотемпературная камера с запасом мощности на загрузку туш и подвесные пути."},
+    {k:"ice",     n:"Мороженое", r:"−25…−30 °C", top:450,
+     t:"Держим ровно: при разморозке кристаллы растут, продукт теряет структуру."},
+    {k:"shock",   n:"Шоковая заморозка", r:"−35…−40 °C", top:570,
+     t:"Панели 150 мм, мощные воздухоохладители, заморозка до −18 °C в толще за 2–6 часов."}
+  ];
 
-  var list = document.getElementById("tempList");
-  if (!list) return;
-  var elMode = document.getElementById("tempMode");
-  var elName = document.getElementById("tempName");
-  var elBig = document.getElementById("tempBig");
-  var elReg = document.getElementById("tempRegime");
-  var elHum = document.getElementById("tempHumidity");
-  var elLife = document.getElementById("tempLife");
-  var elNote = document.getElementById("tempNote");
-  var elMark = document.getElementById("tempMark");
+  var scale = document.getElementById("tempScale");
+  if (!scale) return;
+  var dots = document.getElementById("tempDots");
+  var names = document.getElementById("tempNames");
+  var links = document.getElementById("tempLinks");
+  var horiz = document.getElementById("tempHoriz");
+  var elName = document.getElementById("cardName");
+  var elRange = document.getElementById("cardRange");
+  var elText = document.getElementById("cardText");
+  var elFill = document.getElementById("tempFill");
 
-  function render(key){
-    var d = DATA[key];
-    if (!d) return;
-    elMode.textContent = d.mode;
-    elName.textContent = d.name;
-    elBig.textContent = d.big;
-    elReg.textContent = d.regime;
-    elHum.textContent = d.hum;
-    elLife.textContent = d.life;
-    elNote.textContent = d.note;
-    elMark.style.left = d.pos + "%";
+  var NS = "http://www.w3.org/2000/svg";
+  var active = 0;
+
+  D.forEach(function(d, i){
+    var dot = document.createElement("i");
+    dot.style.top = d.top + "px";
+    dot.setAttribute("data-i", i);
+    dots.appendChild(dot);
+
+    var line = document.createElementNS(NS, "polyline");
+    line.setAttribute("points", "62," + d.top + " 84," + d.top + " 106," + d.top + " 120," + d.top);
+    line.setAttribute("data-i", i);
+    links.appendChild(line);
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "temp-pill";
+    btn.style.top = d.top + "px";
+    btn.setAttribute("data-i", i);
+    btn.innerHTML = "<b>" + d.n + "</b><span>" + d.r + "</span>";
+    btn.addEventListener("click", function(){ set(i); });
+    names.appendChild(btn);
+
+    var hb = document.createElement("button");
+    hb.type = "button";
+    hb.className = "temp-hbtn";
+    hb.setAttribute("data-i", i);
+    hb.innerHTML = "<b>" + d.n + "</b><span>" + d.r + "</span>";
+    hb.addEventListener("click", function(){ set(i); });
+    horiz.appendChild(hb);
+  });
+
+  function set(i){
+    active = i;
+    var d = D[i];
+    elName.textContent = d.n;
+    elRange.textContent = d.r;
+    elText.textContent = d.t;
+    elFill.style.transform = "scaleY(" + (d.top / 600) + ")";
+    scale.querySelectorAll("[data-i]").forEach(function(el){
+      el.classList.toggle("is-on", +el.getAttribute("data-i") === i);
+    });
+    horiz.querySelectorAll("[data-i]").forEach(function(el){
+      el.classList.toggle("is-on", +el.getAttribute("data-i") === i);
+    });
   }
 
-  list.addEventListener("click", function(e){
-    var btn = e.target.closest(".temp-item");
-    if (!btn) return;
-    list.querySelectorAll(".temp-item").forEach(function(b){ b.classList.remove("is-on"); });
-    btn.classList.add("is-on");
-    render(btn.getAttribute("data-key"));
-  });
+  set(0);
 })();
 </script>
 </body>

@@ -4125,7 +4125,7 @@ document.addEventListener("keydown", function(e){
 
   function render(){
     var v = volume();
-    var price = v * RATE + state.count * PRICE[state.type];
+    var price = v * RATE;   /* двери не влияют на стоимость */
     if (resP) resP.textContent = fmt(Math.round(price)) + " ₽";
     if (outCount) outCount.textContent = state.count;
     if (comment){

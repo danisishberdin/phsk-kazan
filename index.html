@@ -3705,7 +3705,7 @@ document.addEventListener("keydown", function(e){
     p.style.top = yl + "px";
     p.innerHTML = "<b>" + d.n + "</b><span>" + d.r + "</span>";
     p.setAttribute("aria-label", d.n + ", " + d.r);
-    p.addEventListener("mouseenter", function(){ set(i); });
+    p.addEventListener("click", function(){ set(i); });
     p.addEventListener("focus", function(){ set(i); });
     p.addEventListener("touchstart", function(){ set(i); }, {passive:true});
     names.appendChild(p);
@@ -3715,7 +3715,7 @@ document.addEventListener("keydown", function(e){
     h.type = "button";
     h.className = "temp-hbtn";
     h.innerHTML = "<b>" + d.n + "</b><span>" + d.r + "</span>";
-    h.addEventListener("mouseenter", function(){ set(i); });
+    h.addEventListener("click", function(){ set(i); });
     h.addEventListener("touchstart", function(){ set(i); }, {passive:true});
     h.addEventListener("click", function(){ set(i); });
     horiz.appendChild(h);

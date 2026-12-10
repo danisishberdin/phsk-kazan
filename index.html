@@ -2038,6 +2038,17 @@ document.addEventListener("keydown", function(e){
   margin-top:5px;line-height:1.2}
 .calc-disclaimer{margin:0 0 14px;font-size:11.5px;line-height:1.45;color:#7A8794}
 </style>
+<style>
+/* дверь масштабируется вместе с моделью: чем больше камера, тем меньше дверь */
+.doors3d .door-unit{
+  transform:none !important;
+  -webkit-transform:none !important;
+  height:66% !important;
+  max-width:34px;
+  transform-origin:bottom center;
+}
+.doors3d .door-unit.is-sliding{height:68% !important;max-width:40px}
+</style>
 </head>
 
 <body>

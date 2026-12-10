@@ -4284,8 +4284,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       t.setAttribute("x", pt[0].toFixed(1));
       t.setAttribute("y", pt[1].toFixed(1));
       t.setAttribute("text-anchor", "middle");
-      t.setAttribute("font-size", size || 13);
+      t.setAttribute("font-size", size || 17);
       t.setAttribute("fill", color || "#1E5A8A");
+      t.setAttribute("stroke", "#FFFFFF");
+      t.setAttribute("stroke-width", "4");
+      t.setAttribute("paint-order", "stroke fill");
       t.setAttribute("font-family", "Inter, sans-serif");
       t.setAttribute("font-weight", "600");
       t.textContent = str;
@@ -4330,13 +4333,13 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     /* размерные линии */
     var d = 0.6;
     line(P(0,-d,w), P(l,-d,w), "#1E5A8A", 1.2);
-    text(P(l/2,-d-0.3,w), fmt(l) + " м");
+    text(P(l/2,-d-0.35,w), fmt(l) + " м", 17);
 
     line(P(l+d,0,0), P(l+d,0,w), "#1E5A8A", 1.2);
-    text(P(l+d+0.3,0,w/2), fmt(w) + " м");
+    text(P(l+d+0.35,0,w/2), fmt(w) + " м", 17);
 
     line(P(0,0,w+d), P(0,h,w+d), "#1E5A8A", 1.2);
-    text(P(-0.45,h/2,w+d), fmt(h, (h % 1 ? 1 : 0)) + " м");
+    text(P(-0.5,h/2,w+d), fmt(h, (h % 1 ? 1 : 0)) + " м", 17);
 
     /* расчёты */
     var walls = 2*(l*h) + 2*(w*h);

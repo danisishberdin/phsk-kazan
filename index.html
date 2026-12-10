@@ -2049,6 +2049,18 @@ document.addEventListener("keydown", function(e){
 }
 .doors3d .door-unit.is-sliding{height:68% !important;max-width:40px}
 </style>
+<style>
+/* дверь одного размера на экране при любых габаритах */
+.doors3d .door-unit{
+  width:54px !important;
+  height:66% !important;
+  max-width:none !important;
+  transform-origin:bottom center;
+  transform:scale3d(calc(0.41 / var(--scale-x, 1)),calc(0.41 / var(--scale-y, 1)),1) !important;
+  -webkit-transform:scale3d(calc(0.41 / var(--scale-x, 1)),calc(0.41 / var(--scale-y, 1)),1) !important;
+}
+.doors3d .door-unit.is-sliding{height:68% !important}
+</style>
 </head>
 
 <body>

@@ -1974,39 +1974,41 @@ document.addEventListener("keydown", function(e){
 .stepper__val{min-width:38px;text-align:center;font-family:"Montserrat",sans-serif;
   font-weight:700;color:#1E5A8A;font-size:15px}
 </style>
+
 <style>
-/* двери в макете */
+/* двери в макете: от пола, с учётом длины */
 .door-wrap{display:none !important}
 .doors3d{
-  position:absolute;left:calc(var(--bw) / -2);bottom:0;
-  width:var(--bw);height:calc(var(--bh) * 0.86);
-  transform:translateZ(calc(var(--bd) / 2));
+  position:absolute;left:0;top:0;
+  width:var(--bw);height:var(--bh);
+  transform:translate3d(calc(var(--bw) / -2),calc(var(--bh) / -2),calc(var(--bd) / 2));
   display:flex;align-items:flex-end;justify-content:space-around;
-  padding:0 6%;box-sizing:border-box;pointer-events:none;
+  padding:0 4%;box-sizing:border-box;pointer-events:none;
   transform-style:preserve-3d;
 }
 .door-unit{
-  position:relative;height:100%;flex:0 0 auto;
+  position:relative;flex:0 0 auto;
   background:linear-gradient(180deg,#3d4c60 0%,#2f3d4f 100%);
-  border:2px solid #1b2836;border-radius:3px 3px 0 0;
+  border:2px solid #1b2836;border-bottom:0;
+  border-radius:3px 3px 0 0;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);
 }
 .door-unit::after{
-  content:"";position:absolute;right:8%;top:48%;
+  content:"";position:absolute;right:8%;top:46%;
   width:5px;height:14%;background:#c9d6e3;border-radius:2px;
 }
-/* откатная: шире, без ручки, с направляющей сверху */
 .door-unit.is-sliding{
   background:linear-gradient(180deg,#48586c 0%,#354354 100%);
   border-color:#23303f;border-radius:2px;
 }
 .door-unit.is-sliding::after{display:none}
 .door-unit.is-sliding::before{
-  content:"";position:absolute;left:-8%;right:-8%;top:-7px;height:5px;
+  content:"";position:absolute;left:-6%;right:-6%;top:-7px;height:5px;
   background:#9fb3c8;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.4);
 }
-/* при нескольких дверях — узкая полоса-ригель */
-.doors3d.is-many .door-unit::before{left:-4%;right:-4%}
+.doors-note{
+  margin:10px 0 0;font-size:12px;color:#5B6675;line-height:1.4;
+}
 </style>
 </head>
 
@@ -4198,6 +4200,8 @@ document.addEventListener("keydown", function(e){
 })();
 </script>
 
+
+
 <script>
 (function(){
   "use strict";
@@ -4210,6 +4214,24 @@ document.addEventListener("keydown", function(e){
   host.id = "doors3d";
   room.appendChild(host);
 
+  var note = document.createElement("p");
+  note.className = "doors-note";
+  note.id = "doorsNote";
+  var stepper = panel.querySelector(".stepper");
+  if (stepper) stepper.parentNode.insertBefore(note, stepper.nextSibling);
+
+  /* правило: одна дверь на каждые 1.5 м длины, от 1 до 6 */
+  var STEP_M = 1.5;
+
+  function length(){
+    var el = document.getElementById("range-length");
+    return el ? parseFloat(el.value) : 5;
+  }
+
+  function maxDoors(){
+    return Math.max(1, Math.min(6, Math.floor(length() / STEP_M)));
+  }
+
   function state(){
     var t = panel.querySelector(".door-type.is-on");
     var c = document.getElementById("doorCount");
@@ -4219,34 +4241,53 @@ document.addEventListener("keydown", function(e){
     };
   }
 
+  function clamp(){
+    var c = document.getElementById("doorCount");
+    if (!c) return;
+    var max = maxDoors();
+    if (parseInt(c.textContent, 10) > max){
+      c.textContent = max;
+      c.dispatchEvent(new Event("change"));
+    }
+    if (note){
+      note.textContent = "На " + length().toLocaleString("ru-RU") + " м длины — до " +
+        max + " " + (max === 1 ? "двери" : "дверей");
+    }
+  }
+
   function build(){
     var s = state();
+    var n = Math.max(1, Math.min(maxDoors(), s.count));
     host.innerHTML = "";
-    host.classList.toggle("is-many", s.count > 2);
 
-    var n = Math.max(1, Math.min(6, s.count));
-    /* ширина двери: 0.8 м при 60 px/м, но не шире трети стены */
     var wall = parseFloat(getComputedStyle(room).getPropertyValue("--bw")) || 300;
-    var maxW = wall / (n + 1) * 0.9;
-    var doorW = Math.min(48, maxW);
+    var step = wall / n;
+    var doorW = Math.min(48, step * 0.62);
 
     for (var i = 0; i < n; i++){
       var d = document.createElement("div");
       d.className = "door-unit" + (s.type === "sliding" ? " is-sliding" : "");
       d.style.width = doorW + "px";
-      d.style.height = (s.type === "sliding" ? 100 : 94) + "%";
+      d.style.height = (s.type === "sliding" ? 100 : 96) + "%";
       host.appendChild(d);
     }
   }
 
+  function refresh(){
+    clamp();
+    build();
+  }
+
   panel.addEventListener("click", function(e){
-    if (e.target.closest(".door-type") || e.target.closest(".stepper__btn")){
-      setTimeout(build, 0);
-    }
+    if (e.target.closest(".door-type")){ setTimeout(build, 0); }
+    if (e.target.closest(".stepper__btn")){ setTimeout(refresh, 0); }
   });
 
-  build();
-  setTimeout(build, 300);
+  var range = document.getElementById("range-length");
+  if (range) range.addEventListener("input", refresh);
+
+  refresh();
+  setTimeout(refresh, 400);
 })();
 </script>
 </body>

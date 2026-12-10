@@ -1931,6 +1931,29 @@ document.addEventListener("keydown", function(e){
   }
 }
 </style>
+<style>
+/* мобильный градусник: стоит на месте, подсвечивает диапазон */
+@media(max-width:899px){
+  .temp-hscale{display:block;margin:0 0 14px;position:relative;z-index:2}
+  .temp-hscale__track{position:relative;height:10px;border-radius:99px;
+    background:linear-gradient(90deg,#F5B301 0%,#F2D08A 26%,#DCE3DC 45%,#9FD3EE 62%,#4FA4D3 80%,#1E5A8A 100%)}
+  .temp-hscale__band{position:absolute;top:-4px;height:18px;border-radius:6px;
+    background:#fff;box-shadow:0 0 0 2px #08182B,0 6px 16px rgba(0,0,0,.4);
+    transition:left .25s ease,width .25s ease;left:20%;width:16%}
+  .temp-hscale__ticks{display:flex;justify-content:space-between;margin-top:8px;
+    font-size:11px;font-weight:600;color:#A9C2D6}
+  /* лента продуктов прокручивается отдельно */
+  .temp-hscroll{position:relative;z-index:1}
+}
+</style>
+<style>
+/* финальные правки мобильного градусника */
+@media(max-width:899px){
+  .temp-hscale__band{display:block !important}
+  .temp-hscale__seg{display:none !important}
+  .temp-hscale__track::after{display:none !important}
+}
+</style>
 </head>
 
 <body>
@@ -2262,9 +2285,9 @@ document.addEventListener("keydown", function(e){
         <div class="temp-names" id="tempNames"></div>
       </div>
 
+      <div class="temp-hscale" id="tempHScale" aria-hidden="true"><div class="temp-hscale__track"><span class="temp-hscale__band" id="hBand"></span></div><div class="temp-hscale__ticks"><span>+10°</span><span>0°</span><span>−10°</span><span>−20°</span><span>−30°</span><span>−40°</span></div></div>
       <div class="temp-hscroll">
-        <div class="temp-hscale" id="tempHScale" aria-hidden="true"><div class="temp-hscale__track"><span class="temp-hscale__band" id="hBand"></span></div><div class="temp-hscale__ticks"><span>+10°</span><span>0°</span><span>−10°</span><span>−20°</span><span>−30°</span><span>−40°</span></div></div>
-        <div class="temp-horiz" id="tempHoriz"></div>
+<div class="temp-horiz" id="tempHoriz"></div>
       </div>
 
       <div class="temp-card" id="tempCard" aria-live="polite">
@@ -3988,32 +4011,54 @@ document.addEventListener("keydown", function(e){
 
 
 
+
+
 <script>
 (function(){
   var scale = document.getElementById("tempHScale");
   if (!scale) return;
-  var track = scale.querySelector(".temp-hscale__track");
-  if (!track || track.dataset.filled) return;
-  track.dataset.filled = "1";
+  var band = document.getElementById("hBand");
+  var horiz = document.getElementById("tempHoriz");
+  if (!band || !horiz) return;
 
-  /* +10 °C слева, −40 °C справа */
-  var RANGES = [
-    [8, 2], [6, 2], [4, 0], [2, -2],
-    [-18, -25], [-25, -30], [-35, -40]
-  ];
+  var RANGES = {
+    "Цветы": [8, 2],
+    "Фармацевтика": [8, 2],
+    "Молочная продукция": [6, 2],
+    "Овощи и фрукты": [4, 0],
+    "Мясо охлаждённое": [2, -2],
+    "Заморозка мяса и рыбы": [-18, -25],
+    "Мороженое": [-25, -30],
+    "Шоковая заморозка": [-35, -40]
+  };
 
   function pct(t){ return (10 - t) / 50 * 100; }
 
-  RANGES.forEach(function(r){
+  function show(name){
+    var r = RANGES[name];
+    if (!r) return;
     var a = Math.min(pct(r[0]), pct(r[1]));
     var b = Math.max(pct(r[0]), pct(r[1]));
-    var seg = document.createElement("i");
-    seg.className = "temp-hscale__seg";
-    seg.style.left = a + "%";
-    seg.style.width = Math.max(b - a, 2) + "%";
-    if (r[0] <= 0) seg.classList.add("is-cold");
-    track.appendChild(seg);
+    band.style.left = a + "%";
+    band.style.width = Math.max(b - a, 5) + "%";
+    band.classList.add("is-on");
+  }
+
+  function fromBtn(btn){
+    var b = btn.querySelector("b");
+    if (b) show(b.textContent.trim());
+  }
+
+  horiz.addEventListener("click", function(e){
+    var btn = e.target.closest(".temp-hbtn");
+    if (btn) fromBtn(btn);
   });
+  horiz.querySelectorAll(".temp-hbtn").forEach(function(btn){
+    btn.addEventListener("touchstart", function(){ fromBtn(btn); }, {passive:true});
+  });
+
+  var first = horiz.querySelector(".temp-hbtn");
+  if (first) fromBtn(first);
 })();
 </script>
 </body>

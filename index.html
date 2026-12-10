@@ -2071,6 +2071,50 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   .calc-panel{padding:24px}
 }
 </style>
+<style>
+/* ===== складские системы ===== */
+.sec-storage{background:#F5F7FA}
+.st-head{text-align:center;max-width:760px;margin:0 auto}
+.st-kicker{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:#1E5A8A}
+.st-head h2{margin:12px 0 0;font-size:clamp(24px,5vw,38px);line-height:1.12;color:#08182B}
+.st-head p{margin:14px 0 0;color:#5B6675;font-size:15.5px;line-height:1.6}
+
+.st-grid{display:grid;gap:18px;margin-top:34px}
+.st-card{background:#fff;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden;
+  box-shadow:0 6px 20px rgba(8,24,43,.07);
+  transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s ease}
+.st-card:hover{transform:translateY(-6px);box-shadow:0 22px 46px rgba(8,24,43,.16)}
+.st-card__media{position:relative;overflow:hidden;background:#EDF1F5}
+.st-card__media img{width:100%;aspect-ratio:16/10;object-fit:cover;
+  transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.st-card:hover .st-card__media img{transform:scale(1.06)}
+.st-badge{position:absolute;left:14px;top:14px;font-family:"Montserrat",sans-serif;
+  font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:6px 11px;border-radius:6px}
+.st-badge--navy{background:#08182B;color:#fff}
+.st-badge--gold{background:#F5B301;color:#08182B}
+.st-badge--blue{background:#1E5A8A;color:#fff}
+.st-card__body{padding:20px 20px 22px}
+.st-card__body h3{margin:0;font-size:17px;font-weight:800;color:#08182B;line-height:1.3}
+.st-card__body p{margin:8px 0 0;font-size:14px;color:#5B6675;line-height:1.55}
+
+.st-pack{margin-top:26px;background:#EEF2F6;border:1px solid #E2E8F0;border-radius:18px;
+  padding:24px}
+.st-pack p{margin:0 0 16px;font-size:14.5px;color:#33475B;line-height:1.55;max-width:760px}
+.st-pack ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.st-pack li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#2D3A4A}
+.st-pack svg{flex:0 0 18px;width:18px;height:18px;stroke:#1E9E6A;margin-top:2px}
+
+.st-cta{text-align:center;margin-top:28px}
+.st-cta .btn{min-width:min(100%,360px)}
+
+@media(min-width:700px){.st-grid{grid-template-columns:1fr 1fr}
+  .st-pack ul{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.st-grid{grid-template-columns:repeat(3,1fr);gap:22px}
+  .st-pack ul{grid-template-columns:repeat(4,1fr)}
+  .st-pack{padding:30px}}
+</style>
 </head>
 
 <body>
@@ -2690,6 +2734,71 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     </div>
   </div>
 </section>
+
+<section class="section sec-storage" id="storage">
+  <div class="wrap">
+    <div class="st-head">
+      <span class="st-kicker">Комплексное оснащение</span>
+      <h2>Складские системы и логистика под ключ</h2>
+      <p>От классических паллетных стеллажей до автоматизированных конвейерных линий
+      и мобильных систем хранения. Подберём оборудование под вашу нагрузку и площадь.</p>
+    </div>
+
+    <div class="st-grid">
+      <article class="st-card">
+        <div class="st-card__media">
+          <img src="img/storage-1.jpg" alt="Мобильные стеллажные системы" loading="lazy">
+          <span class="st-badge st-badge--navy">Плотность хранения</span>
+        </div>
+        <div class="st-card__body">
+          <h3>Мобильные стеллажные системы</h3>
+          <p>Максимальное использование площади склада. Стеллажи двигаются по рельсам,
+          открывая доступ только к нужному проходу. Экономия пространства до 50%.</p>
+        </div>
+      </article>
+
+      <article class="st-card">
+        <div class="st-card__media">
+          <img src="img/storage-2.jpg" alt="Конвейерные и сортировочные линии" loading="lazy">
+          <span class="st-badge st-badge--gold">Автоматизация</span>
+        </div>
+        <div class="st-card__body">
+          <h3>Конвейерные и сортировочные линии</h3>
+          <p>Оптимизация логистических процессов. Роликовые и ленточные транспортёры
+          для перемещения и сортировки грузов любой сложности.</p>
+        </div>
+      </article>
+
+      <article class="st-card">
+        <div class="st-card__media">
+          <img src="img/storage-3.jpg" alt="Фронтальные паллетные стеллажи" loading="lazy">
+          <span class="st-badge st-badge--blue">Паллетное хранение</span>
+        </div>
+        <div class="st-card__body">
+          <h3>Фронтальные паллетные стеллажи</h3>
+          <p>Классика складского хранения. Прямой доступ к каждому паллету, высокая надёжность
+          и возможность монтажа в несколько ярусов. Под любые нагрузки.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="st-pack">
+      <p>Проектируем стеллажные системы с учётом веса груза, габаритов техники и норм
+      безопасности. В пакет входит:</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Расчёт нагрузки на пол</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Расстановка техники</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Монтаж и пусконаладка</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Техническое обслуживание</li>
+      </ul>
+    </div>
+
+    <div class="st-cta">
+      <a class="btn btn--gold" href="#contacts">Заказать расчёт стеллажной системы →</a>
+    </div>
+  </div>
+</section>
+
 
 
 

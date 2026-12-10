@@ -1828,6 +1828,30 @@ document.addEventListener("keydown", function(e){
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="shortcut icon" href="favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<style>
+/* ===== крыша: обход бага Safari с плоскостью ровно под 90° ===== */
+.room, .stage, .camera-wrapper{-webkit-transform-style:preserve-3d;-webkit-backface-visibility:visible}
+
+.room .roof{
+  width:calc(var(--bw) + 6px) !important;
+  height:calc(var(--bd) + 6px) !important;
+  left:calc(var(--bw) / -2 - 3px) !important;
+  top:calc(var(--bd) / -2 - 3px) !important;
+  /* 89.3° вместо 90°: Safari не умеет рисовать плоскость строго ребром */
+  transform:translate3d(0,calc(var(--bh) / -2 - 0.5px),0) rotateX(89.3deg) !important;
+  -webkit-transform:translate3d(0,calc(var(--bh) / -2 - 0.5px),0) rotateX(89.3deg) !important;
+  background:#E2E8F0 !important;
+  box-shadow:inset 0 0 0 1px rgba(30,90,138,.22) !important;
+  -webkit-backface-visibility:visible !important;
+  backface-visibility:visible !important;
+  will-change:transform;
+}
+/* пол и стены тоже закрепляем, чтобы порядок отрисовки не плавал */
+.room .floor, .room .back, .room .left, .room .right{
+  -webkit-backface-visibility:visible !important;
+  backface-visibility:visible !important;
+}
+</style>
 </head>
 
 <body>

@@ -2022,6 +2022,22 @@ document.addEventListener("keydown", function(e){
 .doors3d .door-unit.is-sliding{height:116px !important}
 .doors3d .door-unit::after{width:4px}
 </style>
+<style>
+/* выводы калькулятора как на образце */
+.calc-out{display:grid !important;grid-template-columns:1fr 1fr !important;gap:10px !important;
+  margin:4px 0 12px !important}
+.calc-out div{background:#F4F8FB;border-radius:12px;padding:12px 14px}
+.calc-out span{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;
+  color:#5B6675;font-weight:600}
+.calc-out b{display:block;font-family:"Montserrat",sans-serif;font-size:17px;color:#1E5A8A;
+  margin-top:4px;line-height:1.2}
+.calc-price{background:#08182B;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.calc-price span{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:#A9C2D6;font-weight:600}
+.calc-price b{display:block;font-family:"Montserrat",sans-serif;font-size:19px;color:#fff;
+  margin-top:5px;line-height:1.2}
+.calc-disclaimer{margin:0 0 14px;font-size:11.5px;line-height:1.45;color:#7A8794}
+</style>
 </head>
 
 <body>
@@ -2332,9 +2348,18 @@ document.addEventListener("keydown", function(e){
             </div>
           </div>
           <div class="calc-out">
-          <div><span>Объём</span><b id="res-volume">60 м³</b></div>
-          <div><span>Стоимость</span><b id="res-price">900 000 ₽</b></div>
-        </div>
+            <div><span>Площадь панелей</span><b id="out-panels">74,0 м²</b></div>
+            <div><span>Объём камеры</span><b id="res-volume">60,0 м³</b></div>
+            <div><span>Стены</span><b id="out-walls">54,0 м²</b></div>
+            <div><span>Потолок</span><b id="out-ceil">20,0 м²</b></div>
+          </div>
+          <div class="calc-price">
+            <span>Ориентировочная стоимость</span>
+            <b id="res-price">900 000 – 1 150 000 ₽</b>
+          </div>
+          <p class="calc-disclaimer">Расчёт ориентировочный и не является публичной офертой.
+          Точную смету инженер подготовит после замера.</p>
+          
         <button class="btn btn--accent" id="btn-fix-calc" type="button">Зафиксировать расчёт</button>
       </div>
     </div>
@@ -4297,6 +4322,93 @@ document.addEventListener("keydown", function(e){
 
   var range = document.getElementById("range-length");
   if (range) range.addEventListener("input", refresh);
+
+  refresh();
+  setTimeout(refresh, 400);
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var room = document.getElementById("room");
+  var wrapper = document.getElementById("cameraWrapper");
+  var scene = document.querySelector(".scene");
+  var panel = document.querySelector(".calc-panel");
+  if (!room || !wrapper || !scene) return;
+
+  var L = document.getElementById("range-length");
+  var Wd = document.getElementById("range-width");
+  var H = document.getElementById("range-height");
+  var RATE = 15000;
+  var BASE_PX = { l: 300, h: 180, w: 240 };
+  var BASE = { l: 5, h: 3, w: 4 };
+
+  var elPanels = document.getElementById("out-panels");
+  var elVolume = document.getElementById("res-volume");
+  var elWalls = document.getElementById("out-walls");
+  var elCeil = document.getElementById("out-ceil");
+  var elPrice = document.getElementById("res-price");
+  var comment = document.getElementById("comment");
+
+  function fmt(n, d){
+    return n.toLocaleString("ru-RU", {minimumFractionDigits: d || 0, maximumFractionDigits: d || 0});
+  }
+
+  function fit(){
+    var l = parseFloat(L.value), w = parseFloat(Wd.value), h = parseFloat(H.value);
+    var W = BASE_PX.l * (l / BASE.l);
+    var Hh = BASE_PX.h * (h / BASE.h);
+    var D = BASE_PX.w * (w / BASE.w);
+
+    var ax = 20 * Math.PI / 180, ay = 35 * Math.PI / 180;
+    var projW = W * Math.cos(ay) + D * Math.sin(ay);
+    var projH = Hh * Math.cos(ax) + (W * Math.sin(ay) + D * Math.cos(ay)) * Math.sin(ax);
+
+    var boxW = scene.clientWidth || 600;
+    var boxH = scene.clientHeight || 470;
+
+    var scale = Math.min(boxW * 0.86 / projW, boxH * 0.80 / projH);
+    scale = Math.max(0.04, Math.min(1, scale));
+    wrapper.style.transform = "scale(" + scale.toFixed(4) + ")";
+    return scale;
+  }
+
+  function compute(){
+    var l = parseFloat(L.value), w = parseFloat(Wd.value), h = parseFloat(H.value);
+    var walls = 2 * (l * h) + 2 * (w * h);
+    var ceil = l * w;
+    var vol = l * w * h;
+    var base = vol * RATE;
+
+    if (elWalls) elWalls.textContent = fmt(walls, 1) + " м²";
+    if (elCeil) elCeil.textContent = fmt(ceil, 1) + " м²";
+    if (elPanels) elPanels.textContent = fmt(walls + ceil, 1) + " м²";
+    if (elVolume) elVolume.textContent = fmt(vol, 1) + " м³";
+    if (elPrice){
+      var lo = Math.round(base * 0.88 / 5000) * 5000;
+      var hi = Math.round(base * 1.12 / 5000) * 5000;
+      elPrice.textContent = fmt(lo) + " – " + fmt(hi) + " ₽";
+    }
+
+    if (comment){
+      var t = panel.querySelector(".door-type.is-on");
+      var c = document.getElementById("doorCount");
+      var type = t && t.getAttribute("data-type") === "sliding" ? "откатная" : "распашная";
+      var count = c ? parseInt(c.textContent, 10) || 1 : 1;
+      comment.value = "Параметры камеры: длина " + fmt(l, 1) + " м, ширина " + fmt(w, 1) +
+        " м, высота " + fmt(h, 1) + " м. Объём " + fmt(vol, 1) + " м³, площадь панелей " +
+        fmt(walls + ceil, 1) + " м². Двери: " + type + " ×" + count + ".";
+    }
+  }
+
+  function refresh(){ compute(); fit(); }
+
+  [L, Wd, H].forEach(function(el){ if (el) el.addEventListener("input", refresh); });
+  window.addEventListener("resize", fit);
+  panel.addEventListener("click", function(e){
+    if (e.target.closest(".door-type") || e.target.closest(".stepper__btn")) setTimeout(refresh, 0);
+  });
 
   refresh();
   setTimeout(refresh, 400);

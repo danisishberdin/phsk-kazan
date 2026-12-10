@@ -1898,6 +1898,16 @@ document.addEventListener("keydown", function(e){
     font-size:11px;font-weight:600;color:#A9C2D6}
 }
 </style>
+<style>
+/* градусник на телефоне: статичный, слева жёлтый, справа синий */
+@media(max-width:899px){
+  .temp-hscale__track{
+    background:linear-gradient(90deg,#F5B301 0%,#F2D08A 26%,#E7E3C6 45%,#9FD3EE 62%,#4FA4D3 80%,#1E5A8A 100%) !important;
+  }
+  .temp-hscale__band{display:none !important}
+  .temp-hscale{opacity:1}
+}
+</style>
 </head>
 
 <body>
@@ -3818,11 +3828,24 @@ document.addEventListener("keydown", function(e){
   var audio = document.getElementById("bgMusic");
   if (!audio) return;
 
-  var unlocked = false;
-  audio.muted = true;          /* тихий старт браузер разрешает всегда */
-  audio.volume = 0.06;
+  var ctx = null, gain = null, unlocked = false;
+  var LEVEL = 0.16;              /* тише на всех устройствах, включая iOS */
 
-  function initial(){
+  function setup(){
+    if (ctx) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    ctx = new AC();
+    var src = ctx.createMediaElementSource(audio);
+    gain = ctx.createGain();
+    gain.gain.value = LEVEL;
+    src.connect(gain);
+    gain.connect(ctx.destination);
+  }
+
+  function play(){
+    setup();
+    audio.muted = true;          /* старт без звука разрешён всегда */
     var p = audio.play();
     if (p && p.catch) p.catch(function(){});
   }
@@ -3830,13 +3853,15 @@ document.addEventListener("keydown", function(e){
   function unlock(){
     if (unlocked) return;
     unlocked = true;
+    setup();
+    if (ctx && ctx.state === "suspended") ctx.resume();
     audio.muted = false;
-    audio.volume = 0.06;
+    if (gain) gain.gain.value = LEVEL;
     var p = audio.play();
     if (p && p.catch) p.catch(function(){});
   }
 
-  initial();
+  play();
 
   ["pointerdown","touchstart","touchend","mousedown","keydown","wheel","scroll","click"]
     .forEach(function(ev){
@@ -3845,7 +3870,7 @@ document.addEventListener("keydown", function(e){
     });
 
   document.addEventListener("visibilitychange", function(){
-    if (!document.hidden && audio.paused) { audio.play().catch(function(){}); }
+    if (!document.hidden && audio.paused) audio.play().catch(function(){});
   });
 })();
 </script>

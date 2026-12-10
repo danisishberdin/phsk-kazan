@@ -3802,7 +3802,7 @@ document.addEventListener("keydown", function(e){
 
   var unlocked = false;
   audio.muted = true;          /* тихий старт браузер разрешает всегда */
-  audio.volume = 0.35;
+  audio.volume = 0.18;
 
   function initial(){
     var p = audio.play();
@@ -3813,7 +3813,7 @@ document.addEventListener("keydown", function(e){
     if (unlocked) return;
     unlocked = true;
     audio.muted = false;
-    audio.volume = 0.35;
+    audio.volume = 0.18;
     var p = audio.play();
     if (p && p.catch) p.catch(function(){});
   }

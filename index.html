@@ -4233,12 +4233,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   function draw(){
     var l = parseFloat(L.value), w = parseFloat(Wd.value), h = parseFloat(H.value);
 
-    /* поворот на 180°: смотрим с фронта */
-    function R(x, z){ return [l - x, w - z]; }
-
+    /* вид с фронта: ближние грани — передняя стена и правая */
     function raw(x, y, z){
-      var r = R(x, z);
-      return [ (r[0] - r[1]) * COS, (r[0] + r[1]) * SIN - y ];
+      return [ (x - z) * COS, (x + z) * SIN - y ];
     }
 
     var pts = [];

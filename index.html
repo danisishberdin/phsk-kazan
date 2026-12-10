@@ -2010,6 +2010,18 @@ document.addEventListener("keydown", function(e){
   margin:10px 0 0;font-size:12px;color:#5B6675;line-height:1.4;
 }
 </style>
+<style>
+/* дверь не растягивается вместе с камерой */
+.doors3d .door-unit{
+  width:54px !important;
+  height:112px !important;
+  transform-origin:bottom center;
+  transform:scale3d(calc(1 / var(--scale-x, 1)),calc(1 / var(--scale-y, 1)),1);
+  -webkit-transform:scale3d(calc(1 / var(--scale-x, 1)),calc(1 / var(--scale-y, 1)),1);
+}
+.doors3d .door-unit.is-sliding{height:116px !important}
+.doors3d .door-unit::after{width:4px}
+</style>
 </head>
 
 <body>

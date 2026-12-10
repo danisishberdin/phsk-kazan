@@ -2131,6 +2131,42 @@ document.addEventListener("keydown", function(e){
 }
 .doors3d .door-unit.is-sliding{height:124px !important}
 </style>
+<style>
+/* ==== панели: только вертикальные швы, шаг 1 м ==== */
+.wall{
+  background-image:
+    linear-gradient(105deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.04) 45%,rgba(0,0,0,.13) 100%),
+    repeating-linear-gradient(90deg,#cbd5e1 0 calc(100% - 1px),#94a3b8 calc(100% - 1px)) !important;
+  background-size:100% 100%, calc(60px / var(--scale-x, 1)) 100% !important;
+}
+.wall--side{
+  background-size:100% 100%, calc(60px / var(--scale-z, 1)) 100% !important;
+}
+/* потолок: вертикальные швы по длине */
+.room .roof{
+  background-image:
+    repeating-linear-gradient(90deg,#e2e8f0 0 calc(100% - 1px),#b8c6d4 calc(100% - 1px)) !important;
+  background-size:calc(60px / var(--scale-x, 1)) 100% !important;
+  background-color:#e2e8f0 !important;
+}
+.room .floor{
+  background-image:linear-gradient(160deg,#dbe6ef 0%,#c3d3e0 100%) !important;
+  background-size:100% 100% !important;
+}
+
+/* ==== дверь 0.9 × 2 м: размер в метрах, а не в пикселях ==== */
+.doors3d .door-unit{
+  width:calc(54px / var(--scale-x, 1)) !important;
+  height:calc(120px / var(--scale-y, 1)) !important;
+  transform:none !important;
+  -webkit-transform:none !important;
+  transform-origin:bottom center;
+}
+.doors3d .door-unit.is-sliding{
+  width:calc(62px / var(--scale-x, 1)) !important;
+  height:calc(124px / var(--scale-y, 1)) !important;
+}
+</style>
 </head>
 
 <body>

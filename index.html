@@ -2061,6 +2061,35 @@ document.addEventListener("keydown", function(e){
 }
 .doors3d .door-unit.is-sliding{height:68% !important}
 </style>
+<style>
+/* дверь: реальные 0.9 × 2 м, не растягивается, уменьшается вместе с моделью */
+.doors3d .door-unit{
+  width:54px !important;
+  height:120px !important;
+  max-width:none !important;
+  transform-origin:bottom center;
+  transform:scale3d(1,calc(var(--scale-x, 1) / var(--scale-y, 1)),1) !important;
+  -webkit-transform:scale3d(1,calc(var(--scale-x, 1) / var(--scale-y, 1)),1) !important;
+}
+.doors3d .door-unit.is-sliding{height:124px !important}
+
+/* текстура панелей: одна полоса на метр */
+.wall{
+  background-size:60px 60px !important;
+}
+.wall.front,.wall.back{background-size:60px 60px !important}
+.wall.left,.wall.right{background-size:60px 60px !important}
+
+/* крыша без напуска — не выходит за стены */
+.room .roof{
+  width:var(--bw) !important;
+  height:var(--bd) !important;
+  left:calc(var(--bw) / -2) !important;
+  top:calc(var(--bd) / -2) !important;
+  transform:translate3d(0,calc(var(--bh) / -2),0) rotateX(89.6deg) !important;
+  -webkit-transform:translate3d(0,calc(var(--bh) / -2),0) rotateX(89.6deg) !important;
+}
+</style>
 </head>
 
 <body>

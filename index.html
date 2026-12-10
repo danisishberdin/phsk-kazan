@@ -1825,6 +1825,10 @@ document.addEventListener("keydown", function(e){
   background:#08182B;color:#fff;padding:12px 18px;border-radius:12px;font-size:13.5px;
   max-width:92vw;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.35)}
 </style>
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="shortcut icon" href="icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 </head>
 
 <body>
@@ -3796,25 +3800,34 @@ document.addEventListener("keydown", function(e){
   var audio = document.getElementById("bgMusic");
   if (!audio) return;
 
+  var unlocked = false;
+  audio.muted = true;          /* тихий старт браузер разрешает всегда */
   audio.volume = 0.35;
 
-  function tryPlay(){
+  function initial(){
     var p = audio.play();
-    if (p && p.catch) p.catch(function(){ /* браузер ждёт действия */ });
+    if (p && p.catch) p.catch(function(){});
   }
 
-  tryPlay();
+  function unlock(){
+    if (unlocked) return;
+    unlocked = true;
+    audio.muted = false;
+    audio.volume = 0.35;
+    var p = audio.play();
+    if (p && p.catch) p.catch(function(){});
+  }
 
-  /* как только человек коснётся страницы — включаем */
-  ["pointerdown","touchstart","keydown","scroll","click"].forEach(function(ev){
-    document.addEventListener(ev, function(){
-      if (audio.paused) tryPlay();
-    }, {passive:true});
-  });
+  initial();
 
-  /* при возврате на вкладку продолжаем */
+  ["pointerdown","touchstart","touchend","mousedown","keydown","wheel","scroll","click"]
+    .forEach(function(ev){
+      document.addEventListener(ev, unlock, {passive:true, capture:true});
+      window.addEventListener(ev, unlock, {passive:true, capture:true});
+    });
+
   document.addEventListener("visibilitychange", function(){
-    if (!document.hidden && audio.paused) tryPlay();
+    if (!document.hidden && audio.paused) { audio.play().catch(function(){}); }
   });
 })();
 </script>

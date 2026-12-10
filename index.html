@@ -1954,6 +1954,26 @@ document.addEventListener("keydown", function(e){
   .temp-hscale__track::after{display:none !important}
 }
 </style>
+<style>
+/* выбор дверей */
+.doors{display:grid;gap:12px;margin:2px 0 16px;padding-top:14px;border-top:1px solid #E4EDF4}
+.doors__row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.doors__label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4A4F53;
+  font-weight:600}
+.doors__types{display:flex;gap:6px}
+.door-type{padding:8px 12px;border:1px solid #D6E4EE;border-radius:8px;background:#fff;
+  color:#1E5A8A;font-family:"Inter",sans-serif;font-size:13px;font-weight:600;cursor:pointer;
+  transition:all .16s ease}
+.door-type:hover{border-color:#4FA4D3}
+.door-type.is-on{background:#1E5A8A;border-color:#1E5A8A;color:#fff}
+.stepper{display:flex;align-items:center;gap:0;border:1px solid #D6E4EE;border-radius:8px;
+  overflow:hidden;background:#fff}
+.stepper__btn{width:34px;height:34px;border:0;background:#F4F8FB;color:#1E5A8A;font-size:17px;
+  font-weight:700;cursor:pointer;line-height:1}
+.stepper__btn:hover{background:#E4EFF7}
+.stepper__val{min-width:38px;text-align:center;font-family:"Montserrat",sans-serif;
+  font-weight:700;color:#1E5A8A;font-size:15px}
+</style>
 </head>
 
 <body>
@@ -2246,7 +2266,24 @@ document.addEventListener("keydown", function(e){
           <input type="range" id="range-height" min="2" max="6" step="0.1" value="3">
         </div>
 
-        <div class="calc-out">
+        <div class="doors">
+            <div class="doors__row">
+              <span class="doors__label">Дверь</span>
+              <div class="doors__types">
+                <button type="button" class="door-type is-on" data-type="hinged">Распашная</button>
+                <button type="button" class="door-type" data-type="sliding">Откатная</button>
+              </div>
+            </div>
+            <div class="doors__row">
+              <span class="doors__label">Количество дверей</span>
+              <div class="stepper">
+                <button type="button" class="stepper__btn" id="doorMinus" aria-label="Меньше">−</button>
+                <output class="stepper__val" id="doorCount">1</output>
+                <button type="button" class="stepper__btn" id="doorPlus" aria-label="Больше">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="calc-out">
           <div><span>Объём</span><b id="res-volume">60 м³</b></div>
           <div><span>Стоимость</span><b id="res-price">900 000 ₽</b></div>
         </div>
@@ -4059,6 +4096,71 @@ document.addEventListener("keydown", function(e){
 
   var first = horiz.querySelector(".temp-hbtn");
   if (first) fromBtn(first);
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var panel = document.querySelector(".calc-panel");
+  if (!panel) return;
+
+  var PRICE = { hinged: 48000, sliding: 82000 };
+  var state = { type: "hinged", count: 1 };
+
+  var outCount = document.getElementById("doorCount");
+  var resP = document.getElementById("res-price");
+  var resV = document.getElementById("res-volume");
+  var comment = document.getElementById("comment");
+  var RATE = 15000;
+
+  function volume(){
+    var L = parseFloat((document.getElementById("range-length") || {}).value || 5);
+    var W = parseFloat((document.getElementById("range-width") || {}).value || 4);
+    var H = parseFloat((document.getElementById("range-height") || {}).value || 3);
+    return L * W * H;
+  }
+
+  function fmt(n){ return n.toLocaleString("ru-RU"); }
+
+  function render(){
+    var v = volume();
+    var price = v * RATE + state.count * PRICE[state.type];
+    if (resP) resP.textContent = fmt(Math.round(price)) + " ₽";
+    if (outCount) outCount.textContent = state.count;
+    if (comment){
+      var name = state.type === "hinged" ? "распашная" : "откатная";
+      comment.value = "Параметры камеры: длина " + (document.getElementById("range-length") || {}).value +
+        " м, ширина " + (document.getElementById("range-width") || {}).value +
+        " м, высота " + (document.getElementById("range-height") || {}).value + " м. " +
+        "Объём " + (Math.round(v * 10) / 10) + " м³. Двери: " + name + " ×" + state.count + ".";
+    }
+  }
+
+  panel.querySelectorAll(".door-type").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      panel.querySelectorAll(".door-type").forEach(function(b){ b.classList.remove("is-on"); });
+      btn.classList.add("is-on");
+      state.type = btn.getAttribute("data-type");
+      render();
+    });
+  });
+
+  var minus = document.getElementById("doorMinus");
+  var plus = document.getElementById("doorPlus");
+  if (minus) minus.addEventListener("click", function(){
+    state.count = Math.max(1, state.count - 1); render();
+  });
+  if (plus) plus.addEventListener("click", function(){
+    state.count = Math.min(6, state.count + 1); render();
+  });
+
+  ["range-length","range-width","range-height"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", render);
+  });
+
+  render();
 })();
 </script>
 </body>

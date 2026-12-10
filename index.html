@@ -1908,6 +1908,11 @@ document.addEventListener("keydown", function(e){
   .temp-hscale{opacity:1}
 }
 </style>
+<style>
+/* без точек на шкале — только линии */
+#temperature .temp-dots{display:none !important}
+#temperature .temp-links polyline{stroke:rgba(169,194,214,.7)}
+</style>
 </head>
 
 <body>

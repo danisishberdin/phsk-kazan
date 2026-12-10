@@ -1913,6 +1913,24 @@ document.addEventListener("keydown", function(e){
 #temperature .temp-dots{display:none !important}
 #temperature .temp-links polyline{stroke:rgba(169,194,214,.7)}
 </style>
+<style>
+/* статичные отрезки продуктов на мобильном градуснике */
+@media(max-width:899px){
+  .temp-hscale__track{overflow:visible}
+  .temp-hscale__seg{
+    position:absolute;top:0;height:10px;border-radius:3px;
+    background:rgba(245,179,1,.85);
+    box-shadow:0 0 0 1px rgba(8,24,43,.25);
+    pointer-events:none;
+  }
+  .temp-hscale__seg.is-cold{background:rgba(30,90,138,.85)}
+  /* деления между продуктами */
+  .temp-hscale__track::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 1px,transparent 1px 10%)
+  }
+}
+</style>
 </head>
 
 <body>
@@ -3968,47 +3986,34 @@ document.addEventListener("keydown", function(e){
 })();
 </script>
 
+
+
 <script>
 (function(){
-  var wrap = document.getElementById("tempHScale");
-  if (!wrap) return;
-  var band = document.getElementById("hBand");
-  var horiz = document.getElementById("tempHoriz");
-  if (!band || !horiz) return;
+  var scale = document.getElementById("tempHScale");
+  if (!scale) return;
+  var track = scale.querySelector(".temp-hscale__track");
+  if (!track || track.dataset.filled) return;
+  track.dataset.filled = "1";
 
   /* +10 °C слева, −40 °C справа */
-  var RANGES = {
-    "Цветы": [8, 2],
-    "Фармацевтика": [8, 2],
-    "Молочная продукция": [6, 2],
-    "Овощи и фрукты": [4, 0],
-    "Мясо охлаждённое": [2, -2],
-    "Заморозка мяса и рыбы": [-18, -25],
-    "Мороженое": [-25, -30],
-    "Шоковая заморозка": [-35, -40]
-  };
+  var RANGES = [
+    [8, 2], [6, 2], [4, 0], [2, -2],
+    [-18, -25], [-25, -30], [-35, -40]
+  ];
 
   function pct(t){ return (10 - t) / 50 * 100; }
 
-  function update(name){
-    var r = RANGES[name];
-    if (!r) return;
+  RANGES.forEach(function(r){
     var a = Math.min(pct(r[0]), pct(r[1]));
     var b = Math.max(pct(r[0]), pct(r[1]));
-    band.style.left = a + "%";
-    band.style.width = Math.max(b - a, 4) + "%";
-  }
-
-  horiz.addEventListener("click", function(e){
-    var btn = e.target.closest(".temp-hbtn");
-    if (!btn) return;
-    var b = btn.querySelector("b");
-    if (b) update(b.textContent.trim());
+    var seg = document.createElement("i");
+    seg.className = "temp-hscale__seg";
+    seg.style.left = a + "%";
+    seg.style.width = Math.max(b - a, 2) + "%";
+    if (r[0] <= 0) seg.classList.add("is-cold");
+    track.appendChild(seg);
   });
-
-  /* первый продукт по умолчанию */
-  var first = horiz.querySelector(".temp-hbtn b");
-  if (first) update(first.textContent.trim());
 })();
 </script>
 </body>

@@ -1669,33 +1669,11 @@ document.addEventListener("keydown", function(e){
   backface-visibility:visible !important;
 }
 </style>
-<style>
-/* кнопка музыки */
-.music-btn{
-  position:fixed;left:16px;bottom:16px;z-index:90;
-  display:inline-flex;align-items:center;gap:8px;
-  padding:11px 14px;border-radius:999px;border:1px solid rgba(8,24,43,.18);
-  background:rgba(255,255,255,.96);color:#08182B;cursor:pointer;
-  font-family:"Inter",sans-serif;font-size:12.5px;font-weight:600;
-  box-shadow:0 8px 22px rgba(8,24,43,.18);transition:transform .2s,box-shadow .2s,background .2s;
-  backdrop-filter:blur(6px);
-}
-.music-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(8,24,43,.24)}
-.music-btn.is-on{background:#08182B;color:#fff;border-color:#08182B}
-.music-btn svg{width:16px;height:16px;stroke:currentColor;flex:0 0 16px}
-.music-btn .eq{display:none;align-items:flex-end;gap:2px;height:12px}
-.music-btn.is-on .eq{display:inline-flex}
-.music-btn.is-on .note{display:none}
-.eq i{display:block;width:3px;background:currentColor;border-radius:1px;animation:eq 1s ease-in-out infinite}
-.eq i:nth-child(1){height:5px;animation-delay:0s}
-.eq i:nth-child(2){height:11px;animation-delay:.15s}
-.eq i:nth-child(3){height:7px;animation-delay:.3s}
-@keyframes eq{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
-@media(max-width:640px){.music-btn{left:12px;bottom:12px;padding:10px 12px;font-size:12px}}
-</style>
+
+
 
 <style>
-/* ===== температура под продукт (по образцу) ===== */
+/* ==== температура: наведение + диапазон ==== */
 .temp-sec{background:#F5F7FA}
 .temp-cap{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
   color:#7A8794;margin:0}
@@ -1704,20 +1682,24 @@ document.addEventListener("keydown", function(e){
 
 .temp-layout{display:grid;gap:24px;margin-top:34px}
 .temp-scale{position:relative;height:640px;display:none}
-.temp-axis{position:absolute;left:52px;top:0;width:8px;height:600px;background:#E2E8F0;border-radius:99px}
-.temp-axis__fill{width:100%;height:100%;border-radius:99px;
-  background:linear-gradient(180deg,#9FD3EE,#4FA4D3 45%,#1E5A8A);transform:scaleY(0);
-  transform-origin:top;transition:transform .35s ease}
+.temp-axis{position:absolute;left:52px;top:0;width:8px;height:600px;
+  background:#E2E8F0;border-radius:99px;overflow:hidden}
+/* подсветка именно диапазона градусов */
+.temp-band{position:absolute;left:0;width:100%;border-radius:99px;
+  background:linear-gradient(180deg,#9FD3EE,#4FA4D3 50%,#1E5A8A);
+  top:24px;height:72px;opacity:0;transition:top .25s ease,height .25s ease,opacity .25s ease}
+.temp-band.is-on{opacity:1}
+
 .temp-tick{position:absolute;left:0;width:40px;text-align:right}
 .temp-tick i{font-style:normal;font-family:"Inter",sans-serif;font-size:12px;font-weight:600;
   color:#7A8794;transform:translateY(-50%);display:block}
 .temp-links{position:absolute;left:0;top:0;width:240px;height:600px;overflow:visible;
   pointer-events:none}
-.temp-links polyline{fill:none;stroke:#CBD5E1;stroke-width:1}
+.temp-links polyline{fill:none;stroke:#D5DEE7;stroke-width:1;transition:stroke .18s}
 .temp-links polyline.is-on{stroke:#08182B;stroke-width:1.5}
-.temp-dots{position:absolute;left:56px;top:0;width:0;height:0}
+.temp-dots{position:absolute;left:56px;top:0;width:0;height:0;pointer-events:none}
 .temp-dots i{position:absolute;width:12px;height:12px;border-radius:50%;border:2px solid #08182B;
-  background:#F5F7FA;transform:translate(-50%,-50%);transition:background .2s}
+  background:#F5F7FA;transform:translate(-50%,-50%);transition:background .18s}
 .temp-dots i.is-on{background:#08182B}
 .temp-names{position:absolute;left:120px;top:0}
 .temp-pill{
@@ -1727,14 +1709,13 @@ document.addEventListener("keydown", function(e){
   color:#08182B;text-align:left;cursor:pointer;transition:all .18s ease;white-space:nowrap;
   font-family:"Inter",sans-serif;
 }
-.temp-pill:hover{border-color:#08182B}
+.temp-pill:hover,.temp-pill:focus-visible{border-color:#08182B;outline:none}
 .temp-pill b{display:block;font-size:14px;font-weight:600;line-height:1.2}
 .temp-pill span{display:block;font-size:11.5px;color:#7A8794;line-height:1.3;margin-top:1px}
 .temp-pill.is-on{background:#08182B;border-color:#08182B}
 .temp-pill.is-on b{color:#fff}
 .temp-pill.is-on span{color:#A9BDD0}
 
-/* горизонтальная шкала — только телефон */
 .temp-hscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 20px}
 .temp-hscroll::-webkit-scrollbar{display:none}
 .temp-horiz{display:flex;gap:10px;width:max-content;padding-bottom:4px}
@@ -1746,15 +1727,22 @@ document.addEventListener("keydown", function(e){
 .temp-hbtn.is-on b{color:#fff}
 .temp-hbtn.is-on span{color:#A9BDD0}
 
-/* карточка */
-.temp-card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px;
+/* карточка с фото */
+.temp-card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;
   box-shadow:0 10px 30px rgba(8,24,43,.07);align-self:start}
+.temp-card__photo{position:relative;background:#EDF1F5}
+.temp-card__photo img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;
+  transition:opacity .25s ease}
+.temp-card__badge{position:absolute;left:12px;top:12px;background:#08182B;color:#fff;
+  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:6px 10px;border-radius:6px}
+.temp-card__body{padding:20px 24px 24px}
 .temp-card__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
-  flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid #EEF2F6}
-.temp-card__head h3{margin:0;font-size:20px;font-weight:800;color:#08182B}
-.temp-card__range{font-family:"Montserrat",sans-serif;font-size:19px;font-weight:800;color:#1E5A8A}
-.temp-card__text{margin:14px 0 0;font-size:14.5px;line-height:1.6;color:#4A5567}
-.temp-card__price{margin-top:16px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid #EEF2F6}
+.temp-card__head h3{margin:0;font-size:19px;font-weight:800;color:#08182B}
+.temp-card__range{font-family:"Montserrat",sans-serif;font-size:18px;font-weight:800;color:#1E5A8A}
+.temp-card__text{margin:12px 0 0;font-size:14px;line-height:1.6;color:#4A5567}
+.temp-card__price{margin-top:14px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
   color:#7A8794;font-weight:700}
 .temp-card .btn{width:100%;margin-top:10px}
 
@@ -1762,8 +1750,70 @@ document.addEventListener("keydown", function(e){
   .temp-layout{grid-template-columns:minmax(0,1fr) minmax(0,0.95fr);gap:48px;align-items:start}
   .temp-scale{display:block}
   .temp-hscroll{display:none}
-  .temp-card{padding:30px}
+  .temp-card__body{padding:24px 30px 30px}
 }
+</style>
+<style>
+/* выноски стали заметнее */
+.temp-links polyline{fill:none;stroke:#A9B7C6;stroke-width:1.2;stroke-linejoin:round}
+.temp-links polyline.is-on{stroke:#08182B;stroke-width:1.8}
+.temp-dots i{box-shadow:0 0 0 3px #F5F7FA}
+</style>
+<style>
+/* ===== температура в стиле этапов ===== */
+#temperature.process-dark{padding:clamp(56px,7vw,96px) 0 !important}
+#temperature > .wrap{position:relative;z-index:2}
+#temperature .temp-cap{color:#8FB8D6 !important}
+#temperature .temp-title{color:#fff !important}
+#temperature .temp-lead{color:#D3E1EE !important}
+
+/* ось и подписи градусов */
+#temperature .temp-axis{background:rgba(255,255,255,.16)}
+#temperature .temp-tick i{color:#A9C2D6 !important}
+#temperature .temp-dots i{border-color:#9CC4E0 !important;background:#0B2239 !important;
+  box-shadow:0 0 0 3px rgba(11,34,57,.9)}
+#temperature .temp-dots i.is-on{background:#F5B301 !important;border-color:#F5B301 !important}
+#temperature .temp-links polyline{stroke:rgba(169,194,214,.55)}
+#temperature .temp-links polyline.is-on{stroke:#F5B301;stroke-width:2}
+
+/* плашки категорий */
+#temperature .temp-pill{
+  background:rgba(255,255,255,.07) !important;
+  border-color:rgba(255,255,255,.18) !important;
+  backdrop-filter:blur(4px);
+}
+#temperature .temp-pill b{color:#fff !important}
+#temperature .temp-pill span{color:#A9C2D6 !important}
+#temperature .temp-pill:hover,#temperature .temp-pill:focus-visible{
+  background:rgba(255,255,255,.14) !important;border-color:rgba(255,255,255,.45) !important}
+#temperature .temp-pill.is-on{
+  background:#fff !important;border-color:#fff !important;
+  box-shadow:0 10px 26px rgba(0,0,0,.35);
+}
+#temperature .temp-pill.is-on b{color:#08182B !important}
+#temperature .temp-pill.is-on span{color:#5B6675 !important}
+
+/* лента для телефона */
+#temperature .temp-hbtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+#temperature .temp-hbtn b{color:#fff}
+#temperature .temp-hbtn span{color:#A9C2D6}
+#temperature .temp-hbtn.is-on{background:#fff;border-color:#fff}
+#temperature .temp-hbtn.is-on b{color:#08182B}
+#temperature .temp-hbtn.is-on span{color:#5B6675}
+
+/* карточка остаётся белой, но тень глубже */
+#temperature .temp-card{box-shadow:0 18px 46px rgba(0,0,0,.38) !important;border-color:rgba(255,255,255,.5)}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ПХСК Холод">
+<meta name="theme-color" content="#08182B">
+<style>
+/* логотип в подвале */
+.logo__img--footer{height:44px;width:auto;display:block;margin-bottom:16px}
+@media(max-width:640px){.logo__img--footer{height:36px}}
 </style>
 </head>
 
@@ -1782,7 +1832,7 @@ document.addEventListener("keydown", function(e){
 
   <div class="wrap header__in">
 
-    <a class="logo" href="#top" aria-label="ПРОМХОЛОД склад комплект"><img class="logo__img" src="img/logo.png" alt="ПРОМХОЛОД склад комплект"></a>
+    <a class="logo" href="#top" aria-label="ПРОМХОЛОД склад комплект"><img class="logo__img" src="img/logo-header.png" alt="ПРОМХОЛОД склад комплект"></a>
 
     <nav class="nav">
 
@@ -2068,19 +2118,19 @@ document.addEventListener("keydown", function(e){
 </section>
 
 
-<section class="section temp-sec" id="temperature">
+
+<section class="section temp-sec process-dark" id="temperature"><div class="proc-bg"><span style="background-image:url('img/hero-1.jpg')"></span><span style="background-image:url('img/hero-2.jpg')"></span><span style="background-image:url('img/hero-3.jpg')"></span><span style="background-image:url('img/hero-4.jpg')"></span><span style="background-image:url('img/hero-5.jpg')"></span></div><div class="proc-veil"></div>
   <div class="wrap">
     <p class="temp-cap">Отрасли</p>
     <h2 class="temp-title">Температура под ваш продукт</h2>
-    <p class="temp-lead">У каждого продукта свой режим. Наведите на точку шкалы или выберите её
-    с клавиатуры — покажем, как решаем задачу.</p>
+    <p class="temp-lead">У каждого продукта свой режим. Наведите на точку шкалы или выберите
+    её с клавиатуры — покажем, как решаем задачу.</p>
 
     <div class="temp-layout">
-      <!-- шкала -->
       <div class="temp-scale" id="tempScale" role="group"
            aria-label="Температурная шкала, от +10 до −40 °C">
         <div class="temp-axis">
-          <div class="temp-axis__fill" id="tempFill"></div>
+          <div class="temp-band" id="tempBand"></div>
         </div>
 
         <span class="temp-tick" style="top:0px"><i>+10°</i></span>
@@ -2092,29 +2142,33 @@ document.addEventListener("keydown", function(e){
 
         <svg class="temp-links" id="tempLinks" viewBox="0 0 240 600"
              preserveAspectRatio="none" aria-hidden="true"></svg>
-
         <div class="temp-dots" id="tempDots"></div>
         <div class="temp-names" id="tempNames"></div>
       </div>
 
-      <!-- горизонтальная шкала для телефона -->
       <div class="temp-hscroll">
         <div class="temp-horiz" id="tempHoriz"></div>
       </div>
 
-      <!-- карточка -->
       <div class="temp-card" id="tempCard" aria-live="polite">
-        <div class="temp-card__head">
-          <h3 id="cardName">Цветы</h3>
-          <span class="temp-card__range" id="cardRange">+2…+8 °C</span>
+        <div class="temp-card__photo">
+          <img id="cardPhoto" src="img/obj-1.jpg" alt="">
+          <span class="temp-card__badge" id="cardBadge">Цветы</span>
         </div>
-        <p class="temp-card__text" id="cardText"></p>
-        <div class="temp-card__price" id="cardPrice">Цена по расчёту</div>
-        <a class="btn btn--accent" href="#contacts">Запросить расчёт</a>
+        <div class="temp-card__body">
+          <div class="temp-card__head">
+            <h3 id="cardName">Цветы</h3>
+            <span class="temp-card__range" id="cardRange">+2…+8 °C</span>
+          </div>
+          <p class="temp-card__text" id="cardText"></p>
+          <div class="temp-card__price">Цена по расчёту</div>
+          <a class="btn btn--accent" href="#contacts">Запросить расчёт</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
 
 
 
@@ -2711,9 +2765,7 @@ document.addEventListener("keydown", function(e){
 
         <a class="logo" href="#top" style="margin-bottom:14px">
 
-          <span class="logo__mark">ПХ</span>
-
-          <span class="logo__text"><b>ПХСК Холод</b><span>промышленный холод</span></span>
+          <img class="logo__img logo__img--footer" src="img/logo-footer.png" alt="ПХСК Холод">
 
         </a>
 
@@ -2783,7 +2835,7 @@ document.addEventListener("keydown", function(e){
 
   </a>
 
-  <a class="float__wa" href="https://wa.me/78432000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <a class="float__wa" href="https://wa.me/79625631924" target="_blank" rel="noopener" aria-label="WhatsApp">
 
     <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2z"/></svg>
 
@@ -3231,7 +3283,7 @@ document.addEventListener("keydown", function(e){
         (commentEl.value ? commentEl.value + "\n\n" : "") +
         "Комментарий клиента: " + (commentEl.value || "—");
 
-      window.open("https://wa.me/79372934728?text=" + encodeURIComponent(text), "_blank");
+      window.open("https://wa.me/79625631924?text=" + encodeURIComponent(text), "_blank");
       btn.textContent = "Заявка сформирована";
       btn.disabled = true;
     });
@@ -3439,7 +3491,7 @@ document.addEventListener("keydown", function(e){
   var wa = document.getElementById("send-wa");
   if (wa) wa.addEventListener("click", function(){
     if (!valid()) return;
-    window.open("https://wa.me/79372934728?text=" + encodeURIComponent(text()), "_blank");
+    window.open("https://wa.me/79625631924?text=" + encodeURIComponent(text()), "_blank");
   });
 
   var tg = document.getElementById("send-tg");
@@ -3572,131 +3624,92 @@ document.addEventListener("keydown", function(e){
 })();
 </script>
 
-<button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Включить музыку">
-  <span class="note">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>
-    </svg>
-  </span>
-  <span class="eq"><i></i><i></i><i></i></span>
-  <span id="musicLabel">Включить музыку</span>
-</button>
-
 <script>
 (function(){
   "use strict";
-  var btn = document.getElementById("musicBtn");
-  if (!btn) return;
-  var label = document.getElementById("musicLabel");
-  var ctx = null, master = null, timer = null, playing = false;
+  var started = false, ctx = null, master = null, timer = null;
 
-  /* простая мелодия: спокойные фортепианные фразы в ля-миноре */
   var SEQ = [
-    [220.00, 261.63, 329.63],   /* Am */
-    [174.61, 220.00, 261.63],   /* F  */
-    [196.00, 246.94, 293.66],   /* G  */
-    [164.81, 196.00, 246.94]    /* E  */
+    [220.00, 261.63, 329.63],
+    [174.61, 220.00, 261.63],
+    [196.00, 246.94, 293.66],
+    [164.81, 196.00, 246.94]
   ];
   var step = 0;
 
-  function note(freq, time, dur, vol){
-    var o = ctx.createOscillator();
-    var o2 = ctx.createOscillator();
-    var g = ctx.createGain();
-
-    o.type = "triangle";
-    o.frequency.value = freq;
-    o2.type = "sine";
-    o2.frequency.value = freq * 2;
-
-    var g2 = ctx.createGain();
+  function note(freq, delay, dur, vol){
+    var t = ctx.currentTime + delay;
+    var o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+    var g = ctx.createGain(), g2 = ctx.createGain();
+    o1.type = "triangle"; o1.frequency.value = freq;
+    o2.type = "sine"; o2.frequency.value = freq * 2;
     g2.gain.value = 0.25;
-    o2.connect(g2);
-    g2.connect(g);
-
-    o.connect(g);
-    g.connect(master);
-
-    /* мягкая атака и длинный хвост — похоже на фортепиано */
-    var t = ctx.currentTime + time;
+    o2.connect(g2); g2.connect(g);
+    o1.connect(g); g.connect(master);
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-
-    o.start(t); o2.start(t);
-    o.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+    o1.start(t); o2.start(t);
+    o1.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
   }
 
   function phrase(){
-    if (!playing) return;
-    var chord = SEQ[step % SEQ.length];
+    var ch = SEQ[step % SEQ.length];
     step++;
-
-    /* арпеджио: три ноты подряд, потом аккорд целиком */
-    chord.forEach(function(f, i){ note(f, i * 0.42, 2.6, 0.05); });
-    setTimeout(function(){
-      if (!playing) return;
-      chord.forEach(function(f){ note(f, 0, 3.4, 0.028); });
-    }, 1400);
+    ch.forEach(function(f, i){ note(f, i * 0.42, 2.6, 0.045); });
+    setTimeout(function(){ ch.forEach(function(f){ note(f, 0, 3.2, 0.024); }); }, 1400);
   }
 
   function start(){
-    if (!ctx) {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) { label.textContent = "Музыка не поддерживается"; return; }
-      ctx = new AC();
-      master = ctx.createGain();
-      master.gain.value = 0.5;
-      master.connect(ctx.destination);
-    }
+    if (started) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    ctx = new AC();
+    master = ctx.createGain();
+    master.gain.value = 0.42;
+    master.connect(ctx.destination);
     if (ctx.state === "suspended") ctx.resume();
-    playing = true;
-    btn.classList.add("is-on");
-    btn.setAttribute("aria-pressed", "true");
-    label.textContent = "Выключить музыку";
+    started = true;
     phrase();
-    timer = setInterval(function(){ if (playing) phrase(); }, 4200);
+    timer = setInterval(phrase, 4200);
   }
 
-  function stop(){
-    playing = false;
-    clearInterval(timer);
-    btn.classList.remove("is-on");
-    btn.setAttribute("aria-pressed", "false");
-    label.textContent = "Включить музыку";
-    if (master && ctx){
-      master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.25);
-      setTimeout(function(){ if (!playing && master) master.gain.value = 0.5; }, 900);
-    }
-  }
-
-  btn.addEventListener("click", function(){ playing ? stop() : start(); });
-  document.addEventListener("visibilitychange", function(){
-    if (document.hidden && playing) stop();
+  /* автозапуск: браузер разрешит сразу или после первого действия */
+  start();
+  ["click","touchstart","keydown","scroll"].forEach(function(ev){
+    window.addEventListener(ev, function(){
+      if (!started) start();
+      else if (ctx && ctx.state === "suspended") ctx.resume();
+    }, {passive:true, once:false});
   });
 })();
 </script>
 
 
 
+
+
 <script>
 (function(){
+  /* +10 °C вверху, −40 °C внизу: 12 px на градус */
+  function yFor(t){ return (10 - t) * 12; }
+
   var D = [
-    {k:"flowers", n:"Цветы",       r:"+2…+8 °C",  top:24,
+    {n:"Цветы", r:"+2…+8 °C", t1:8, t2:2, yl:24, img:"img/temp-flowers.jpg",
      t:"Держим влажность 90–95% и мягкую вентиляцию: бутоны не раскрываются раньше срока."},
-    {k:"pharma",  n:"Фармацевтика", r:"+2…+8 °C",  top:96,
+    {n:"Фармацевтика", r:"+2…+8 °C", t1:8, t2:2, yl:96, img:"img/temp-pharma.jpg",
      t:"Дублируем агрегаты, ведём журнал температур и валидацию — под требования GDP."},
-    {k:"milk",    n:"Молочная продукция", r:"+2…+6 °C", top:136,
+    {n:"Молочная продукция", r:"+2…+6 °C", t1:6, t2:2, yl:152, img:"img/temp-milk.jpg",
      t:"Ставим испарители подальше от дверей: перепад при открывании портит продукт быстрее срока."},
-    {k:"veg",     n:"Овощи и фрукты", r:"0…+4 °C", top:192,
+    {n:"Овощи и фрукты", r:"0…+4 °C", t1:4, t2:0, yl:208, img:"img/temp-veg.jpg",
      t:"Считаем воздухообмен: застой воздуха даёт конденсат и гниль. Влажность 90–95%."},
-    {k:"meat",    n:"Мясо охлаждённое", r:"−2…+2 °C", top:248,
+    {n:"Мясо охлаждённое", r:"−2…+2 °C", t1:2, t2:-2, yl:272, img:"img/temp-meat.jpg",
      t:"Режим ближе к нулю и стабильность: колебания больше 1 °C сокращают срок хранения."},
-    {k:"frozen",  n:"Заморозка мяса и рыбы", r:"−18…−25 °C", top:378,
+    {n:"Заморозка мяса и рыбы", r:"−18…−25 °C", t1:-18, t2:-25, yl:378, img:"img/temp-frozen.jpg",
      t:"Низкотемпературная камера с запасом мощности на загрузку туш и подвесные пути."},
-    {k:"ice",     n:"Мороженое", r:"−25…−30 °C", top:450,
+    {n:"Мороженое", r:"−25…−30 °C", t1:-25, t2:-30, yl:450, img:"img/temp-ice.jpg",
      t:"Держим ровно: при разморозке кристаллы растут, продукт теряет структуру."},
-    {k:"shock",   n:"Шоковая заморозка", r:"−35…−40 °C", top:570,
+    {n:"Шоковая заморозка", r:"−35…−40 °C", t1:-35, t2:-40, yl:570, img:"img/temp-shock.jpg",
      t:"Панели 150 мм, мощные воздухоохладители, заморозка до −18 °C в толще за 2–6 часов."}
   ];
 
@@ -3706,56 +3719,77 @@ document.addEventListener("keydown", function(e){
   var names = document.getElementById("tempNames");
   var links = document.getElementById("tempLinks");
   var horiz = document.getElementById("tempHoriz");
+  var band = document.getElementById("tempBand");
+  var photo = document.getElementById("cardPhoto");
+  var badge = document.getElementById("cardBadge");
   var elName = document.getElementById("cardName");
   var elRange = document.getElementById("cardRange");
   var elText = document.getElementById("cardText");
-  var elFill = document.getElementById("tempFill");
 
   var NS = "http://www.w3.org/2000/svg";
-  var active = 0;
+  var pills = [], buttons = [], lines = [], markers = [];
 
   D.forEach(function(d, i){
+    var ya = yFor((d.t1 + d.t2) / 2);   /* точка на градуснике */
+    var yl = d.yl;                      /* высота плашки */
+
     var dot = document.createElement("i");
-    dot.style.top = d.top + "px";
-    dot.setAttribute("data-i", i);
+    dot.style.top = ya + "px";
     dots.appendChild(dot);
+    markers.push(dot);
 
-    var line = document.createElementNS(NS, "polyline");
-    line.setAttribute("points", "62," + d.top + " 84," + d.top + " 106," + d.top + " 120," + d.top);
-    line.setAttribute("data-i", i);
-    links.appendChild(line);
+    /* выноска: от оси вбок, потом наклон к плашке */
+    var ln = document.createElementNS(NS, "polyline");
+    ln.setAttribute("points",
+      "62," + ya + " 86," + ya + " 104," + yl + " 118," + yl);
+    links.appendChild(ln);
+    lines.push(ln);
 
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "temp-pill";
-    btn.style.top = d.top + "px";
-    btn.setAttribute("data-i", i);
-    btn.innerHTML = "<b>" + d.n + "</b><span>" + d.r + "</span>";
-    btn.addEventListener("click", function(){ set(i); });
-    names.appendChild(btn);
+    var p = document.createElement("button");
+    p.type = "button";
+    p.className = "temp-pill";
+    p.style.top = yl + "px";
+    p.innerHTML = "<b>" + d.n + "</b><span>" + d.r + "</span>";
+    p.setAttribute("aria-label", d.n + ", " + d.r);
+    p.addEventListener("mouseenter", function(){ set(i); });
+    p.addEventListener("focus", function(){ set(i); });
+    p.addEventListener("touchstart", function(){ set(i); }, {passive:true});
+    names.appendChild(p);
+    pills.push(p);
 
-    var hb = document.createElement("button");
-    hb.type = "button";
-    hb.className = "temp-hbtn";
-    hb.setAttribute("data-i", i);
-    hb.innerHTML = "<b>" + d.n + "</b><span>" + d.r + "</span>";
-    hb.addEventListener("click", function(){ set(i); });
-    horiz.appendChild(hb);
+    var h = document.createElement("button");
+    h.type = "button";
+    h.className = "temp-hbtn";
+    h.innerHTML = "<b>" + d.n + "</b><span>" + d.r + "</span>";
+    h.addEventListener("mouseenter", function(){ set(i); });
+    h.addEventListener("touchstart", function(){ set(i); }, {passive:true});
+    h.addEventListener("click", function(){ set(i); });
+    horiz.appendChild(h);
+    buttons.push(h);
   });
 
   function set(i){
-    active = i;
     var d = D[i];
+    var a = Math.min(yFor(d.t1), yFor(d.t2));
+    var b = Math.max(yFor(d.t1), yFor(d.t2));
+
+    band.style.top = a + "px";
+    band.style.height = Math.max(b - a, 14) + "px";
+    band.classList.add("is-on");
+
     elName.textContent = d.n;
     elRange.textContent = d.r;
     elText.textContent = d.t;
-    elFill.style.transform = "scaleY(" + (d.top / 600) + ")";
-    scale.querySelectorAll("[data-i]").forEach(function(el){
-      el.classList.toggle("is-on", +el.getAttribute("data-i") === i);
-    });
-    horiz.querySelectorAll("[data-i]").forEach(function(el){
-      el.classList.toggle("is-on", +el.getAttribute("data-i") === i);
-    });
+    badge.textContent = d.n;
+    if (photo.getAttribute("src") !== d.img){
+      photo.style.opacity = 0;
+      setTimeout(function(){ photo.src = d.img; photo.style.opacity = 1; }, 120);
+    }
+
+    pills.forEach(function(el, k){ el.classList.toggle("is-on", k === i); });
+    buttons.forEach(function(el, k){ el.classList.toggle("is-on", k === i); });
+    markers.forEach(function(el, k){ el.classList.toggle("is-on", k === i); });
+    lines.forEach(function(el, k){ el.classList.toggle("is-on", k === i); });
   }
 
   set(0);

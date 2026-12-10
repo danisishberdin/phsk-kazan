@@ -1852,6 +1852,21 @@ document.addEventListener("keydown", function(e){
   backface-visibility:visible !important;
 }
 </style>
+<style>
+/* сцена не должна обрезать крышу: убираем clip */
+.scene{
+  overflow:visible !important;
+  padding-top:26px;
+  padding-bottom:10px;
+  box-sizing:border-box;
+}
+/* чтобы контент не вылезал за скругления — обрезаем только фон */
+.scene::before{
+  content:";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 1px #D6E4EE;
+}
+@media(max-width:640px){.scene{height:420px !important}}
+</style>
 </head>
 
 <body>

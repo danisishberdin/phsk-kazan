@@ -2182,6 +2182,23 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .mobile-nav{background:#041434 !important}
 .mobile-nav a{color:#E6EEF6 !important}
 </style>
+<style>
+/* кнопка сметы в шапке */
+.header__cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 18px;background:#F5B301;color:#08182B;text-decoration:none;
+  font-family:"Inter",sans-serif;font-size:13.5px;font-weight:700;
+  border-radius:0 !important;white-space:nowrap;
+  transition:background .2s ease,transform .2s ease;
+}
+.header__cta:hover{background:#FFC42B;transform:translateY(-1px)}
+@media(max-width:767px){
+  .header__cta{padding:10px 14px;font-size:12.5px}
+}
+@media(max-width:420px){
+  .header__cta{padding:10px 12px;font-size:12px}
+}
+</style>
 </head>
 
 <body>
@@ -2219,7 +2236,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
     </nav>
 
-    <a class="header__phone" href="tel:+79625631924"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h3l2 5-2 1a12 12 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 5 5a2 2 0 0 1 2-2z"/></svg><span>+7 (962) 563-19-24</span></a>
+    <a class="header__cta" href="#contacts">Получить смету</a>
+      <a class="header__phone" href="tel:+79625631924"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h3l2 5-2 1a12 12 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 5 5a2 2 0 0 1 2-2z"/></svg><span>+7 (962) 563-19-24</span></a>
     <button class="burger" id="burger" aria-label="Разделы" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Разделы</span></button>
 
     

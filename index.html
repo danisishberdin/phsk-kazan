@@ -2244,6 +2244,20 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   .footer__grid > div:last-child li{justify-content:flex-start}
 }
 </style>
+<style>
+/* эскизы видны целиком, без обрезки */
+.sk-card__media{background:#F1F5F9}
+.sk-card__media img{
+  width:100% !important;
+  aspect-ratio:auto !important;
+  height:auto !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  background:#fff;
+  display:block;
+}
+.sk-card{padding:0}
+</style>
 </head>
 
 <body>

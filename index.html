@@ -2216,6 +2216,34 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   .footer__grid > div:last-child ul{text-align:left}
 }
 </style>
+<style>
+/* ===== подвал: текст слева, контакты справа ===== */
+.footer__grid{
+  display:flex !important;
+  justify-content:space-between !important;
+  align-items:flex-start !important;
+  gap:40px !important;
+  flex-wrap:nowrap;
+}
+.footer__grid > div:first-child{max-width:520px}
+.footer__grid > div:last-child{
+  text-align:right !important;
+  margin-left:auto;
+  padding-left:40px;
+}
+.footer__grid > div:last-child ul{display:inline-block;text-align:right !important}
+.footer__grid > div:last-child li{justify-content:flex-end}
+.footer__about{margin:0 0 8px;font-size:13.5px;line-height:1.5;color:#C9D8E6}
+.footer__about b{color:#fff;font-weight:700}
+.footer__list{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-width:460px}
+.footer__list li{font-size:13px;line-height:1.45;color:#B9CBDD}
+@media(max-width:860px){
+  .footer__grid{flex-wrap:wrap}
+  .footer__grid > div:last-child{margin-left:0;padding-left:0;text-align:left !important}
+  .footer__grid > div:last-child ul{text-align:left !important}
+  .footer__grid > div:last-child li{justify-content:flex-start}
+}
+</style>
 </head>
 
 <body>
@@ -3158,6 +3186,18 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
           <img class="logo__img logo__img--footer" src="img/logo-footer.png" alt="ПХСК Холод">
 
         </a>
+        <p class="footer__about">
+          <b>ПХСК — «ПрофХолодСкладКомплект»</b><br>
+          Сфера деятельности:
+        </p>
+        <ul class="footer__list">
+          <li>Производство промышленных холодильников.</li>
+          <li>Комплектация складов стеллажными системами паллетного и полочного хранения.</li>
+          <li>Многоярусные конструкции и специальные подъёмные механизмы и установки.</li>
+          <li>Индивидуальные решения и выполнение работ по спецзаказу.</li>
+          <li>Все строительно-монтажные и отделочные работы.</li>
+          <li>Клининг.</li>
+        </ul>
 
         
 

@@ -2258,44 +2258,24 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 }
 .sk-card{padding:0}
 </style>
+
 <style>
-/* мини-плеер */
-.mp{
+/* кнопка звука */
+.sound-btn{
   position:fixed;left:16px;bottom:16px;z-index:95;
-  display:flex;align-items:center;gap:10px;
-  width:min(320px,calc(100vw - 32px));
-  padding:10px 12px;border-radius:14px;
-  background:rgba(4,20,52,.94);border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 12px 30px rgba(0,0,0,.35);
-  backdrop-filter:blur(8px);
-  font-family:"Inter",sans-serif;color:#E6EEF6;
+  width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;
+  background:rgba(4,20,52,.92);color:#fff;
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 10px 24px rgba(0,0,0,.32);
+  backdrop-filter:blur(8px);transition:background .18s,transform .18s;
 }
-.mp__play,.mp__mute{
-  flex:0 0 auto;display:grid;place-items:center;
-  width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;
-  background:rgba(255,255,255,.12);color:#fff;transition:background .18s;
-}
-.mp__play:hover,.mp__mute:hover{background:rgba(255,255,255,.22)}
-.mp__icon{width:16px;height:16px}
-.mp__icon--play{display:none}
-.mp.is-paused .mp__icon--play{display:block}
-.mp.is-paused .mp__icon--pause{display:none}
-.mp__icon--off{display:none}
-.mp.is-muted .mp__icon--on{display:none}
-.mp.is-muted .mp__icon--off{display:block}
-
-.mp__body{flex:1 1 auto;min-width:0}
-.mp__title{font-size:11px;letter-spacing:.04em;color:#A9C2D6;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis}
-.mp__bar{position:relative;height:4px;border-radius:99px;background:rgba(255,255,255,.18);
-  margin:6px 0 4px;cursor:pointer}
-.mp__fill{position:absolute;left:0;top:0;bottom:0;width:0%;border-radius:99px;background:#F5B301}
-.mp__time{display:flex;justify-content:space-between;font-size:10px;color:#8FA9C2}
-
-@media(max-width:640px){
-  .mp{left:12px;bottom:12px;width:min(280px,calc(100vw - 24px));padding:8px 10px;gap:8px}
-  .mp__title{font-size:10.5px}
-}
+.sound-btn:hover{background:rgba(4,20,52,1);transform:translateY(-2px)}
+.sound-btn svg{width:20px;height:20px}
+.sound-btn .sb-on{display:none}
+.sound-btn.is-on .sb-on{display:block}
+.sound-btn.is-on .sb-off{display:none}
+@media(max-width:640px){.sound-btn{left:12px;bottom:12px;width:42px;height:42px}}
 </style>
 </head>
 
@@ -4504,39 +4484,28 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 })();
 </script>
 
-<div class="mp" id="mp">
-  <button class="mp__play" id="mpPlay" type="button" aria-label="Пауза">
-    <svg class="mp__icon mp__icon--pause" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-    <svg class="mp__icon mp__icon--play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>
-  </button>
-
-  <div class="mp__body">
-    <div class="mp__title">ПХСК Холод · фоновая музыка</div>
-    <div class="mp__bar" id="mpBar"><span class="mp__fill" id="mpFill"></span></div>
-    <div class="mp__time"><span id="mpCur">0:00</span><span id="mpDur">0:00</span></div>
-  </div>
-
   <button class="mp__mute" id="mpMute" type="button" aria-label="Выключить звук">
     <svg class="mp__icon mp__icon--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 8.5a5 5 0 0 1 0 7"/></svg>
     <svg class="mp__icon mp__icon--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
   </button>
 </div>
 
+
+
+<button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Включить звук">
+  <svg class="sb-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 8.5a5 5 0 0 1 0 7"/></svg>
+  <svg class="sb-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
+
 <script>
 (function(){
   "use strict";
   var audio = document.getElementById("bgMusic");
-  var mp = document.getElementById("mp");
-  if (!audio || !mp) return;
+  var btn = document.getElementById("soundBtn");
+  if (!audio || !btn) return;
 
-  var play = document.getElementById("mpPlay");
-  var mute = document.getElementById("mpMute");
-  var fill = document.getElementById("mpFill");
-  var bar = document.getElementById("mpBar");
-  var cur = document.getElementById("mpCur");
-  var dur = document.getElementById("mpDur");
+  var KEY = "phsk-sound";
   var LEVEL = 0.06;
-
   var ctx = null, gain = null;
 
   function setup(){
@@ -4551,71 +4520,49 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     gain.connect(ctx.destination);
   }
 
-  function fmt(t){
-    if (!isFinite(t) || t < 0) t = 0;
-    var m = Math.floor(t / 60), s = Math.floor(t % 60);
-    return m + ":" + (s < 10 ? "0" : "") + s;
+  function paint(on){
+    btn.classList.toggle("is-on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", on ? "Выключить звук" : "Включить звук");
   }
 
-  function sync(){
-    mp.classList.toggle("is-paused", audio.paused);
-    mp.classList.toggle("is-muted", audio.muted);
-    var d = audio.duration || 0;
-    var p = d ? (audio.currentTime / d) * 100 : 0;
-    if (fill) fill.style.width = p.toFixed(2) + "%";
-    if (cur) cur.textContent = fmt(audio.currentTime);
-    if (dur) dur.textContent = fmt(d);
-  }
-
-  play.addEventListener("click", function(){
+  function enable(){
     setup();
+    if (ctx && ctx.state === "suspended") ctx.resume();
     audio.muted = false;
-    if (audio.paused){
-      if (ctx && ctx.state === "suspended") ctx.resume();
-      audio.play().catch(function(){});
-    } else {
-      audio.pause();
-    }
-    sync();
-  });
-
-  mute.addEventListener("click", function(){
-    audio.muted = !audio.muted;
-    if (!audio.muted){
-      if (ctx && ctx.state === "suspended") ctx.resume();
-      audio.play().catch(function(){});
-    }
-    sync();
-  });
-
-  if (bar){
-    bar.addEventListener("click", function(e){
-      var r = bar.getBoundingClientRect();
-      var k = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-      if (audio.duration) audio.currentTime = audio.duration * k;
-      sync();
-    });
+    audio.volume = 1;
+    audio.play().catch(function(){});
+    paint(true);
+    try { localStorage.setItem(KEY, "on"); } catch(e){}
   }
 
-  audio.addEventListener("timeupdate", sync);
-  audio.addEventListener("loadedmetadata", sync);
-  audio.addEventListener("play", sync);
-  audio.addEventListener("pause", sync);
+  function disable(){
+    audio.muted = true;
+    paint(false);
+    try { localStorage.setItem(KEY, "off"); } catch(e){}
+  }
 
-  /* старт без звука, включение по первому касанию */
+  /* старт: всегда без звука, пока человек не нажал кнопку */
   setup();
   audio.muted = true;
+  audio.loop = true;
   audio.play().catch(function(){});
-  ["pointerdown","touchstart","keydown","scroll"].forEach(function(ev){
-    document.addEventListener(ev, function(){
-      if (ctx && ctx.state === "suspended") ctx.resume();
-      if (audio.paused) audio.play().catch(function(){});
-      audio.muted = false;
-      sync();
-    }, {passive:true});
+  paint(false);
+
+  /* если раньше включал сам — включаем при загрузке */
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch(e){}
+  if (saved === "on"){
+    audio.play().then(function(){ enable(); }).catch(function(){});
+  }
+
+  btn.addEventListener("click", function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    if (audio.muted) enable(); else disable();
   });
 
-  sync();
+  /* никакого автовключения от скролла и кликов по странице */
 })();
 </script>
 </body>

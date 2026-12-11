@@ -2277,6 +2277,30 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .sound-btn.is-on .sb-off{display:none}
 @media(max-width:640px){.sound-btn{left:12px;bottom:12px;width:42px;height:42px}}
 </style>
+<style>
+/* кнопка установки */
+.install-btn{
+  position:fixed;left:16px;bottom:74px;z-index:95;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 14px;border-radius:999px;cursor:pointer;
+  background:rgba(4,20,52,.92);color:#fff;
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 10px 24px rgba(0,0,0,.32);
+  font-family:"Inter",sans-serif;font-size:12.5px;font-weight:600;
+  backdrop-filter:blur(8px);transition:background .18s,transform .18s;
+}
+.install-btn:hover{background:rgba(4,20,52,1);transform:translateY(-2px)}
+.install-btn svg{width:16px;height:16px}
+.install-btn.is-hidden{display:none}
+@media(max-width:640px){
+  .install-btn{left:12px;bottom:62px;padding:9px 12px;font-size:11.5px}
+}
+</style>
+<style>
+.install-hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:120;
+  background:#041434;color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;
+  max-width:92vw;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+</style>
 </head>
 
 <body>
@@ -4563,6 +4587,61 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   });
 
   /* никакого автовключения от скролла и кликов по странице */
+})();
+</script>
+
+<button class="install-btn" id="installBtn" type="button" aria-label="Добавить на главный экран">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v11M8 10l4 4 4-4M5 20h14"/>
+  </svg>
+  <span>На главный экран</span>
+</button>
+
+<script>
+(function(){
+  "use strict";
+  var btn = document.getElementById("installBtn");
+  if (!btn) return;
+
+  var deferred = null;
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var standalone = window.matchMedia("(display-mode: standalone)").matches ||
+                   window.navigator.standalone === true;
+
+  if (standalone){ btn.classList.add("is-hidden"); return; }
+
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferred = e;
+  });
+
+  window.addEventListener("appinstalled", function(){
+    btn.classList.add("is-hidden");
+  });
+
+  function hint(text){
+    var box = document.createElement("div");
+    box.className = "install-hint";
+    box.textContent = text;
+    document.body.appendChild(box);
+    setTimeout(function(){ box.remove(); }, 6000);
+  }
+
+  btn.addEventListener("click", function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    if (deferred){
+      deferred.prompt();
+      deferred.userChoice.then(function(){
+        deferred = null;
+        btn.classList.add("is-hidden");
+      });
+    } else if (isIOS){
+      hint("В Safari: кнопка «Поделиться» → «На экран Домой»");
+    } else {
+      hint("Меню браузера → «Установить приложение» или «Добавить на главный экран»");
+    }
+  });
 })();
 </script>
 </body>

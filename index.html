@@ -2199,6 +2199,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   .header__cta{padding:10px 12px;font-size:12px}
 }
 </style>
+<style>
+.about-list{max-width:760px;margin:14px 0 0;padding-left:22px;display:grid;gap:10px}
+.about-list li{font-size:15px;line-height:1.55;color:#33475B}
+</style>
 </head>
 
 <body>
@@ -2349,7 +2353,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
         <div data-reveal class="card__media"><span class="badge">Логистический РЦ</span><img src="img/obj-1.jpg" alt="Холодильный склад распределительного центра" class="zoomable" data-zoom="img/obj-1.jpg" onclick="openLb('img/obj-1.jpg', 'Холодильный склад распределительного центра')"></div>
         <div data-reveal class="card__body">
           <h3>Распределительный центр 3 200 м²</h3>
-          <div data-reveal class="card__meta">Казань • Монтаж под ключ за 24 дня</div>
           <ul class="specs"><li><b>Режим:</b> −18 °C</li><li><b>Панели:</b> PIR 100 мм</li><li><b>Площадь:</b> 3 200 м²</li></ul>
         </div>
       </article>
@@ -2357,7 +2360,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
         <div data-reveal class="card__media"><span class="badge">Сыры и молочка</span><img src="img/obj-2.jpg" alt="Камера созревания сыров" class="zoomable" data-zoom="img/obj-2.jpg" onclick="openLb('img/obj-2.jpg', 'Камера созревания сыров')"></div>
         <div data-reveal class="card__body">
           <h3>Комплекс созревания сыров (4 камеры)</h3>
-          <div data-reveal class="card__meta">Татарстан • Высокоточное увлажнение Carel</div>
           <ul class="specs"><li><b>Режим:</b> +10…+12 °C</li><li><b>Влажность:</b> 88%</li><li><b>Камер:</b> 4</li></ul>
         </div>
       </article>
@@ -2365,7 +2367,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
         <div data-reveal class="card__media"><span class="badge">Мясопереработка</span><img src="img/obj-3.jpg" alt="Камера охлаждения туш" class="zoomable" data-zoom="img/obj-3.jpg" onclick="openLb('img/obj-3.jpg', 'Камера охлаждения туш')"></div>
         <div data-reveal class="card__body">
           <h3>Камера охлаждения туш с подвесными путями</h3>
-          <div data-reveal class="card__meta">Нагрузка до 15 тонн мяса в сутки</div>
           <ul class="specs"><li><b>Режим:</b> −2…+2 °C</li><li><b>Монорельс:</b> 42 метра</li><li><b>Фермы:</b> усиленные</li></ul>
         </div>
       </article>
@@ -2373,7 +2374,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
         <div data-reveal class="card__media"><span class="badge">Агрокомплекс</span><img src="img/obj-4.jpg" alt="Хранилище моркови и яблок" class="zoomable" data-zoom="img/obj-4.jpg" onclick="openLb('img/obj-4.jpg', 'Хранилище моркови и яблок')"></div>
         <div data-reveal class="card__body">
           <h3>Хранилище моркови и яблок 1 800 м³</h3>
-          <div data-reveal class="card__meta">Поволжье • Сезонное хранение без потерь</div>
           <ul class="specs"><li><b>Режим:</b> +1…+3 °C</li><li><b>Объём:</b> 1 800 м³</li><li><b>Закладка:</b> 650 тонн</li></ul>
         </div>
       </article>
@@ -2381,7 +2381,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
         <div data-reveal class="card__media"><span class="badge">Фармацевтика</span><img src="img/obj-5.jpg" alt="Фарм-камера хранения лекарств" class="zoomable" data-zoom="img/obj-5.jpg" onclick="openLb('img/obj-5.jpg', 'Фарм-камера хранения лекарств')"></div>
         <div data-reveal class="card__body">
           <h3>Фарм-камера хранения лекарств Polair</h3>
-          <div data-reveal class="card__meta">Казань • 100% дублирование агрегатов</div>
           <ul class="specs"><li><b>Режим:</b> +2…+8 °C</li><li><b>Стандарт:</b> GDP / СанПиН</li><li><b>Резерв:</b> 2N</li></ul>
         </div>
       </article>
@@ -2389,7 +2388,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
         <div data-reveal class="card__media"><span class="badge">Дверные системы</span><img src="img/obj-6.jpg" alt="Откатные холодильные ворота" class="zoomable" data-zoom="img/obj-6.jpg" onclick="openLb('img/obj-6.jpg', 'Откатные холодильные ворота')"></div>
         <div data-reveal class="card__body">
           <h3>Откатные холодильные ворота 2.4 × 2.8 м</h3>
-          <div data-reveal class="card__meta">Электрообогрев контура, отбойник из алюминия</div>
           <ul class="specs"><li><b>Изоляция:</b> 100 мм</li><li><b>Тип:</b> Откатной</li><li><b>Привод:</b> автоматический</li></ul>
         </div>
       </article>
@@ -2789,8 +2787,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   <div class="wrap">
     <span class="label">Разработка</span>
     <h2>Разработка прототипов складского инвентаря</h2>
-    <p class="sub">Проектируем и собираем прототипы под маркетплейсы и склады:
-    от эскиза до конструкции, которую можно ставить в работу.</p>
+    <p class="sub">От эскиза до изготовления и комплектации изделий.</p>
 
     <div class="proto-grid">
         <article class="proto">
@@ -2886,27 +2883,17 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
       <h2 data-reveal>Официальный дилер завода «Технологии холода»</h2>
 
-      <p style="margin-top:18px">Работаем напрямую с производителем: заводские цены, аттестованный монтаж
-
-      и гарантия на монтажные работы.</p>
-
       <ul class="adv">
 
         <li><i>₽</i><span>Прямые цены завода, без посредников</span></li>
 
         <li><i>2</i><span>Гарантия на монтаж — 2 года</span></li>
 
-        <li><i>✓</i><span>Аттестованный монтаж инженерами завода</span></li>
-
-        <li><i>□</i><span>Склад запчастей и сервис 24/7</span></li>
-
       </ul>
 
       <div class="dealer__actions">
 
         <a class="btn btn--ghost" href="img/cert.jpg" target="_blank" rel="noopener">Посмотреть сертификат</a>
-
-        <a class="btn btn--accent" href="docs/sertifikat-phsk.pdf" download>Скачать PDF</a>
 
       </div>
 
@@ -2991,21 +2978,23 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
 <!-- ================= О КОМПАНИИ + КОНТАКТЫ ================= -->
 
+
 <section data-reveal class="section" id="about">
-
   <div class="wrap">
-
     <span class="label">О компании</span>
-
-    <h2 data-reveal>ПХСК Холод — производство и монтаж в Казани</h2>
-
-    <p class="sub">Собственное производство сэндвич-панелей, инженерный отдел и монтажные бригады.
-
-    Работаем с юридическими лицами по договору, с НДС и полным пакетом документов.</p>
-
+    <h2 data-reveal>ПХСК — «ПрофХолодСкладКомплект»</h2>
+    <p class="sub" style="margin-top:12px">Сфера деятельности:</p>
+    <ol class="about-list">
+      <li>Производство промышленных холодильников.</li>
+      <li>Комплектация складов стеллажными системами паллетного и полочного хранения.</li>
+      <li>Многоярусные конструкции и специальные подъёмные механизмы и установки.</li>
+      <li>Индивидуальные решения и выполнение работ по спецзаказу.</li>
+      <li>Все строительно-монтажные и отделочные работы.</li>
+      <li>Клининг.</li>
+    </ol>
   </div>
-
 </section>
+
 
 
 
@@ -3024,8 +3013,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
           <span>Каковы реальные сроки поставки оборудования?</span>
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="fq__a"><p>Стандартное оборудование — 5–15 рабочих дней. Камеры под проект с изготовлением
-        панелей — 3–5 недель. Срок фиксируем в договоре.</p></div>
+        <div class="fq__a"><p>Ответ уточняется.</p></div>
       </div>
 
       <div class="fq">
@@ -3033,8 +3021,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
           <span>Как заказать оборудование под нестандартные размеры помещения?</span>
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="fq__a"><p>Делаем замер, строим 3D-схему и собираем камеру по фактическим габаритам.
-        Панели режутся под размер, подгонка по месту минимальная.</p></div>
+        <div class="fq__a"><p>Ответ уточняется.</p></div>
       </div>
 
       <div class="fq">
@@ -3042,8 +3029,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
           <span>Какая нагрузка допускается на паллетные стеллажи?</span>
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="fq__a"><p>Стандарт — до 1000 кг на паллетоместо, усиленные системы — до 1500 кг.
-        Нагрузку считаем по вашему товару и типу погрузчика, указываем в паспорте.</p></div>
+        <div class="fq__a"><p>Ответ уточняется.</p></div>
       </div>
 
       <div class="fq">
@@ -3051,8 +3037,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
           <span>Работаете ли вы с юрлицами с НДС 22%?</span>
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="fq__a"><p>Да. ООО «ПХСК», ИНН 1655514810. Договор, счёт, УПД и акты с НДС 22%,
-        подходим для тендеров и закупок.</p></div>
+        <div class="fq__a"><p>Ответ уточняется.</p></div>
       </div>
 
       <div class="fq">
@@ -3060,8 +3045,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
           <span>Предоставляется ли гарантия на поставленное оборудование?</span>
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="fq__a"><p>Гарантия на монтаж — 2 года. Сервис 24/7 по договору,
-        склад запчастей в Казани.</p></div>
+        <div class="fq__a"><p>Ответ уточняется.</p></div>
       </div>
     </div>
   </div>
@@ -3078,53 +3062,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
     <h2 data-reveal>Обсудим вашу задачу</h2>
 
-    <p class="sub" style="margin-top:12px">Позвоните или оставьте заявку — инженер перезвонит
-
-    в рабочее время и посчитает смету.</p>
+    <p class="sub" style="margin-top:12px"></p>
 
     <div class="contact-grid">
 
       <ul class="contact-list">
-
-        <li>
-
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h3l2 5-2 1a12 12 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 5 5a2 2 0 0 1 2-2z"/></svg>
-
-          <div><b>Отдел продаж</b><span><a href="tel:+79033050031">+7 (903) 305-00-31</a></span></div>
-
-        </li>
-
-        <li>
-
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
-
-          <div><b>Отдел проектирования</b><span><a href="tel:+79033050041">+7 (903) 305-00-41</a></span></div>
-
-        </li>
-
-        <li>
-
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>
-
-          <div><b>Email</b><span><a href="mailto:Kazan.phsk@yandex.ru">Kazan.phsk@yandex.ru</a></span></div>
-
-        </li>
-
-        <li>
-
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-
-          <div><b>График</b><span>Пн–Пт 09:00–18:00</span><small>сервис 24/7</small></div>
-
-        </li>
-
-        <li>
-
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6-4v4l6-4v4l6-4v16z"/></svg>
-
-          <div><b>Юрлицо</b><span>ООО «ПХСК»</span><small>ИНН 1655514810</small></div>
-
-        </li>
 
       </ul>
 
@@ -3133,8 +3075,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       <div class="form-box">
 
         <h3>Оставить заявку</h3>
-
-        <p class="lead">Ответим в течение 15 минут в рабочее время</p>
 
         <form id="contactForm">
 
@@ -3164,7 +3104,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
           <div class="field"><label for="comment">Комментарий</label>
 
-            <textarea id="comment" name="comment" placeholder="Что нужно и в какие сроки"></textarea></div>
+            <textarea id="comment" name="comment">Параметры камеры: длина, ширина, высота, температурный режим.</textarea></div>
 
           <div class="form-send"><button class="btn btn--accent btn--wide" type="submit" data-send="wa">Отправить в WhatsApp</button><button class="btn btn--ghost btn--wide" type="button" id="sendTg" data-send="tg">Отправить в Telegram</button></div>
 
@@ -3197,29 +3137,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
         </a>
 
-        <p style="margin:0">Холодильные камеры и промышленный холод под ключ.
-
-        Производство, монтаж, сервис.</p>
+        
 
       </div>
 
-      <div>
-
-        <h4>Разделы</h4>
-
-        <ul>
-
-          <li><a href="#objects">Объекты</a></li>
-
-          <li><a href="#equipment">Оборудование</a></li>
-
-          <li><a href="#anatomy">3D-схема</a></li>
-
-          <li><a href="#cert">Сертификат</a></li>
-
-        </ul>
-
-      </div>
+      
 
       <div>
 
@@ -3238,14 +3160,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
         </ul>
 
       </div>
-
-    </div>
-
-    <div class="footer__bottom">
-
-      <span>© ПХСК Холод. Демонстрационный прототип.</span>
-
-      <span><a href="#">Политика конфиденциальности</a></span>
 
     </div>
 
@@ -3283,65 +3197,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
 <!-- ================= МОДАЛЬНОЕ ОКНО ЗАЯВКИ ================= -->
 
-<div class="modal" id="modal">
 
-  <div class="modal__box">
-
-    <button class="modal__close" data-modal-close aria-label="Закрыть">×</button>
-
-    <div id="modalForm">
-
-      <h3>Рассчитать стоимость камеры</h3>
-
-      <p>Оставьте телефон — инженер перезвонит в рабочее время, задаст три вопроса и назначит замер.</p>
-
-      <form id="leadForm">
-
-        <div class="field"><label for="name">Имя</label>
-
-          <input id="name" name="name" type="text" placeholder="Как к вам обращаться" required></div>
-
-        <div class="field"><label for="phone">Телефон</label>
-
-          <input id="phone" name="phone" type="tel" inputmode="tel" value="+7 " placeholder="+7 (___) ___-__-__" required></div>
-
-        <div class="field"><label for="task">Задача</label>
-
-          <select id="task" name="task">
-
-            <option>Холодильная камера</option>
-
-            <option>Складской комплекс</option>
-
-            <option>Овощехранилище</option>
-
-            <option>Фармацевтика</option>
-
-            <option>Другое</option>
-
-          </select></div>
-
-        <button class="btn btn--accent" type="submit" style="width:100%">Отправить заявку</button>
-
-        <p style="font-size:12px;margin:12px 0 0">Демонстрационный прототип: форма без отправки на сервер.</p>
-
-      </form>
-
-    </div>
-
-    <div class="modal__ok" id="modalOk">
-
-      <h3>Заявка сформирована</h3>
-
-      <p>В рабочей версии заявка уйдёт менеджеру и он перезвонит. Здесь — прототип, данные не отправляются.</p>
-
-      <button class="btn btn--dark" data-modal-close style="width:100%">Закрыть</button>
-
-    </div>
-
-  </div>
-
-</div>
 
 
 

@@ -2203,6 +2203,19 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .about-list{max-width:760px;margin:14px 0 0;padding-left:22px;display:grid;gap:10px}
 .about-list li{font-size:15px;line-height:1.55;color:#33475B}
 </style>
+<style>
+/* подвал: описание под логотипом, контакты справа */
+.footer__grid{align-items:start}
+.footer__about{margin:0;max-width:340px;font-size:13.5px;line-height:1.55;color:#C9D8E6}
+.footer__grid > div:last-child{text-align:right}
+.footer__grid > div:last-child ul{display:inline-block;text-align:right}
+.footer__grid > div:last-child li{justify-content:flex-end}
+@media(max-width:767px){
+  .footer__grid{grid-template-columns:1fr !important}
+  .footer__grid > div:last-child{text-align:left}
+  .footer__grid > div:last-child ul{text-align:left}
+}
+</style>
 </head>
 
 <body>
@@ -3155,7 +3168,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
       <div>
 
-        <p style="margin:0 0 14px">Холодильные камеры и промышленный холод под ключ. Производство, монтаж, сервис.</p>
         <h4>Контакты</h4>
 
         <ul>

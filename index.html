@@ -2407,6 +2407,21 @@ html,body{overflow-x:hidden !important;max-width:100%}
   .about-list li{font-size:18px !important}
 }
 </style>
+<style>
+/* заголовок «О компании» не вылезает на телефоне */
+#about h2{
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  hyphens:auto;
+  max-width:100%;
+}
+@media(max-width:640px){
+  #about h2{font-size:clamp(19px,5.4vw,24px) !important;line-height:1.2 !important;
+    letter-spacing:-.01em}
+  #about .sub{font-size:15px !important}
+  .about-list li{font-size:15.5px !important;line-height:1.45 !important}
+}
+</style>
 </head>
 
 <body>
@@ -4478,6 +4493,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
 
     if (audio.muted){
       ensure();
+      if (gain) gain.gain.value = LEVEL;
       audio.muted = false;
       audio.volume = 1;
       var p = audio.play();
@@ -4486,6 +4502,8 @@ html,body{overflow-x:hidden !important;max-width:100%}
       try { localStorage.setItem(KEY, "on"); } catch(err){}
     } else {
       audio.muted = true;
+      if (gain) gain.gain.value = 0;
+      audio.pause();
       paint(false);
       try { localStorage.setItem(KEY, "off"); } catch(err){}
     }

@@ -10,7 +10,7 @@
 
 <title>Промышленный холод и холодильные камеры под ключ — ПХСК Холод, Казань</title>
 
-<meta name="description" content="Проектирование, производство сэндвич-панелей PIR/PUR и сборка холодильных камер от 10 до 15 000 м³. Официальный дилер завода «Технологии холода».">
+<meta name="description" content="Проектирование, производство сэндвич-панелей PIR/PUR и сборка холодильных камер. Официальный дилер завода «Технологии холода».">
 
 <meta name="theme-color" content="#0A1628">
 
@@ -1655,7 +1655,7 @@ document.addEventListener("keydown", function(e){
 }
 </style>
 <meta property="og:title" content="ПХСК холод — промышленный холод и камеры под ключ">
-<meta property="og:description" content="Проектирование, панели PIR/PUR, монтаж и сервис 24/7.">
+<meta property="og:description" content="Проектирование, панели PIR/PUR, монтаж.">
 <style>
 /* крыша: без щели, с напуском 3px по краям, чтобы не было стыка */
 .room .roof{
@@ -2277,29 +2277,24 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .sound-btn.is-on .sb-off{display:none}
 @media(max-width:640px){.sound-btn{left:12px;bottom:12px;width:42px;height:42px}}
 </style>
-<style>
-/* кнопка установки */
-.install-btn{
-  position:fixed;left:16px;bottom:74px;z-index:95;
-  display:inline-flex;align-items:center;gap:8px;
-  padding:10px 14px;border-radius:999px;cursor:pointer;
-  background:rgba(4,20,52,.92);color:#fff;
-  border:1px solid rgba(255,255,255,.18);
-  box-shadow:0 10px 24px rgba(0,0,0,.32);
-  font-family:"Inter",sans-serif;font-size:12.5px;font-weight:600;
-  backdrop-filter:blur(8px);transition:background .18s,transform .18s;
-}
-.install-btn:hover{background:rgba(4,20,52,1);transform:translateY(-2px)}
-.install-btn svg{width:16px;height:16px}
-.install-btn.is-hidden{display:none}
-@media(max-width:640px){
-  .install-btn{left:12px;bottom:62px;padding:9px 12px;font-size:11.5px}
-}
-</style>
+
 <style>
 .install-hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:120;
   background:#041434;color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;
   max-width:92vw;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+</style>
+<style>
+/* первый экран: заголовок и сфера деятельности */
+.hero h1{max-width:900px}
+.hero__lead{margin:18px 0 0;color:#C6D4E2;font-size:15px;letter-spacing:.02em}
+.hero__list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px;max-width:720px}
+.hero__list li{position:relative;padding-left:18px;font-size:14.5px;line-height:1.5;color:#DCE7F2}
+.hero__list li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;
+  border:1px solid #F5B301;border-radius:50%}
+@media(max-width:640px){
+  .hero__list li{font-size:13.5px}
+  .hero__lead{margin-top:14px;font-size:14px}
+}
 </style>
 </head>
 
@@ -2377,11 +2372,16 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
   <div class="wrap">
 
-    <h1>Промышленный холод и холодильные камеры под ключ</h1>
-
-    <p>Проектирование, производство сэндвич-панелей PIR/PUR, сборка камер от 10 до 15 000 м³.
-
-    Свой монтаж, документы для тендеров, сервис 24/7.</p>
+    <h1>ПХСК — «ПрофХолодСкладКомплект»</h1>
+        <p class="hero__lead">Сфера деятельности:</p>
+        <ul class="hero__list">
+          <li>Производство промышленных холодильников.</li>
+          <li>Комплектация складов стеллажными системами паллетного и полочного хранения.</li>
+          <li>Многоярусные конструкции и специальные подъёмные механизмы и установки.</li>
+          <li>Индивидуальные решения и выполнение работ по спецзаказу.</li>
+          <li>Все строительно-монтажные и отделочные работы.</li>
+          <li>Клининг.</li>
+        </ul>
 
     <div class="hero__actions">
 
@@ -2398,7 +2398,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
       <div class="stat"><b data-count="2" data-suffix=" года">0</b><span>гарантия на монтаж</span></div>
 
-      <div class="stat"><b>24/7</b><span>сервис</span></div>
+      
 
     </div>
 
@@ -2450,7 +2450,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
             <article class="card" data-cat="logistics">
         <div data-reveal class="card__media"><span class="badge">Логистический РЦ</span><img src="img/obj-1.jpg" alt="Холодильный склад распределительного центра" class="zoomable" data-zoom="img/obj-1.jpg" onclick="openLb('img/obj-1.jpg', 'Холодильный склад распределительного центра')"></div>
         <div data-reveal class="card__body">
-          <h3>Распределительный центр 3 200 м²</h3>
+          <h3>Распределительный центр</h3>
           <ul class="specs"><li><b>Режим:</b> −18 °C</li></ul>
         </div>
       </article>
@@ -2518,7 +2518,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
       <div class="step"><div class="step__num">4</div><h3>Заводской монтаж</h3><p>Аттестованные мастера, панели и агрегаты с завода.</p></div>
 
-      <div class="step"><div class="step__num">5</div><h3>Пуск и сервис 24/7</h3><p>Паспорт оборудования, обучение персонала, сервис по договору.</p></div>
+      <div class="step"><div class="step__num">5</div><h3>Пуск и сдача объекта</h3><p>Паспорт оборудования, обучение персонала, сервис по договору.</p></div>
 
     </div>
 
@@ -4590,60 +4590,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 })();
 </script>
 
-<button class="install-btn" id="installBtn" type="button" aria-label="Добавить на главный экран">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 3v11M8 10l4 4 4-4M5 20h14"/>
-  </svg>
-  <span>На главный экран</span>
-</button>
 
-<script>
-(function(){
-  "use strict";
-  var btn = document.getElementById("installBtn");
-  if (!btn) return;
-
-  var deferred = null;
-  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  var standalone = window.matchMedia("(display-mode: standalone)").matches ||
-                   window.navigator.standalone === true;
-
-  if (standalone){ btn.classList.add("is-hidden"); return; }
-
-  window.addEventListener("beforeinstallprompt", function(e){
-    e.preventDefault();
-    deferred = e;
-  });
-
-  window.addEventListener("appinstalled", function(){
-    btn.classList.add("is-hidden");
-  });
-
-  function hint(text){
-    var box = document.createElement("div");
-    box.className = "install-hint";
-    box.textContent = text;
-    document.body.appendChild(box);
-    setTimeout(function(){ box.remove(); }, 6000);
-  }
-
-  btn.addEventListener("click", function(e){
-    e.preventDefault();
-    e.stopPropagation();
-    if (deferred){
-      deferred.prompt();
-      deferred.userChoice.then(function(){
-        deferred = null;
-        btn.classList.add("is-hidden");
-      });
-    } else if (isIOS){
-      hint("В Safari: кнопка «Поделиться» → «На экран Домой»");
-    } else {
-      hint("Меню браузера → «Установить приложение» или «Добавить на главный экран»");
-    }
-  });
-})();
-</script>
 </body>
 
 </html>

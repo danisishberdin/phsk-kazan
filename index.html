@@ -2394,6 +2394,19 @@ html,body{overflow-x:hidden !important;max-width:100%}
   .about-list li{font-size:17px !important}
 }
 </style>
+<style>
+/* ещё +2 к размеру текста */
+.hero h1{font-size:clamp(26px,4.4vw,46px) !important}
+.hero__lead{font-size:clamp(21px,2.9vw,25px) !important}
+.hero__list li{font-size:clamp(19px,2.3vw,23px) !important}
+.about-list li{font-size:clamp(20px,2.4vw,24px) !important}
+@media(max-width:640px){
+  .hero h1{font-size:clamp(21px,6vw,27px) !important}
+  .hero__lead{font-size:19px !important}
+  .hero__list li{font-size:17px !important}
+  .about-list li{font-size:18px !important}
+}
+</style>
 </head>
 
 <body>
@@ -3660,125 +3673,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
 
 </script>
 
-<script>
 
-(function(){
-
-  document.querySelectorAll(".acc__head").forEach(function(head){
-
-    head.addEventListener("click", function(){
-
-      var acc = head.parentElement, open = acc.classList.contains("is-open");
-
-      document.querySelectorAll(".acc").forEach(function(a){
-
-        a.classList.remove("is-open");
-
-        a.querySelector(".acc__head").setAttribute("aria-expanded","false");
-
-      });
-
-      if (!open){ acc.classList.add("is-open"); head.setAttribute("aria-expanded","true"); }
-
-    });
-
-  });
-
-
-
-  var phone = document.getElementById("cphone");
-
-  if (phone){
-
-    function d(v){ return (v||"").replace(/\D/g,""); }
-
-    function build(x){
-
-      if (x.charAt(0)==="8") x="7"+x.slice(1);
-
-      if (!x) return "+7 ";
-
-      if (x.charAt(0)!=="7") x="7"+x;
-
-      x=x.slice(0,11);
-
-      var o="+7";
-
-      if (x.length>1) o+=" ("+x.slice(1,4);
-
-      if (x.length>=4) o+=") "+x.slice(4,7);
-
-      if (x.length>=7) o+="-"+x.slice(7,9);
-
-      if (x.length>=9) o+="-"+x.slice(9,11);
-
-      return o;
-
-    }
-
-    phone.addEventListener("input", function(){
-
-      var caret=phone.selectionStart||0, left=d(phone.value.slice(0,caret)).length;
-
-      var next=build(d(phone.value)); phone.value=next;
-
-      var pos=0,seen=0;
-
-      while (pos<next.length && seen<left){ if (/\d/.test(next.charAt(pos))) seen++; pos++; }
-
-      try{ phone.setSelectionRange(pos,pos); }catch(e){}
-
-    });
-
-    phone.addEventListener("keydown", function(e){
-
-      if (e.key==="Backspace" && (phone.selectionStart||0)<=3) e.preventDefault();
-
-    });
-
-  }
-
-
-
-  var form = document.getElementById("contactForm");
-  if (form){
-    form.addEventListener("submit", function(e){
-      e.preventDefault();
-
-      var nameEl = document.getElementById("cname");
-      var phoneEl = document.getElementById("cphone");
-      var commentEl = document.getElementById("comment");
-
-      var name = (nameEl.value || "").trim();
-      var phone = (phoneEl.value || "").trim();
-      var digits = phone.replace(/\D/g, "");
-
-      nameEl.classList.remove("err");
-      phoneEl.classList.remove("err");
-
-      if (!name){ nameEl.classList.add("err"); nameEl.focus(); return; }
-      if (digits.length < 11){ phoneEl.classList.add("err"); phoneEl.focus(); return; }
-
-      var btn = form.querySelector("button[type=submit]");
-
-      var text = "Здравствуйте! Заявка с сайта ПХСК холод.\n" +
-        "Имя: " + name + "\n" +
-        "Телефон: " + phone + "\n" +
-        "Задача: " + ((document.getElementById("problemType") || {}).value || "не выбрана") + "\n\n" +
-        (commentEl.value ? commentEl.value + "\n\n" : "") +
-        "Комментарий клиента: " + (commentEl.value || "—");
-
-      window.open("https://wa.me/79625631924?text=" + encodeURIComponent(text), "_blank");
-      btn.textContent = "Заявка сформирована";
-      btn.disabled = true;
-    });
-  }
-
-  }
-
-})();
-
-</script>
 
 
 
@@ -4547,19 +4442,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
 
   var KEY = "phsk-sound";
   var LEVEL = 0.06;
-  var ctx = null, gain = null;
-
-  function setup(){
-    if (ctx) return;
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    ctx = new AC();
-    var src = ctx.createMediaElementSource(audio);
-    gain = ctx.createGain();
-    gain.gain.value = LEVEL;
-    src.connect(gain);
-    gain.connect(ctx.destination);
-  }
+  var ctx = null, gain = null, wired = false;
 
   function paint(on){
     btn.classList.toggle("is-on", on);
@@ -4567,43 +4450,46 @@ html,body{overflow-x:hidden !important;max-width:100%}
     btn.setAttribute("aria-label", on ? "Выключить звук" : "Включить звук");
   }
 
-  function enable(){
-    setup();
-    if (ctx && ctx.state === "suspended") ctx.resume();
-    audio.muted = false;
-    audio.volume = 1;
-    audio.play().catch(function(){});
-    paint(true);
-    try { localStorage.setItem(KEY, "on"); } catch(e){}
+  function ensure(){
+    if (!wired){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC){
+        ctx = new AC();
+        try {
+          var src = ctx.createMediaElementSource(audio);
+          gain = ctx.createGain();
+          gain.gain.value = LEVEL;
+          src.connect(gain);
+          gain.connect(ctx.destination);
+        } catch(e){ /* уже подключён — играем напрямую */ }
+      }
+      wired = true;
+    }
+    if (ctx && ctx.state === "suspended") { ctx.resume(); }
   }
 
-  function disable(){
-    audio.muted = true;
-    paint(false);
-    try { localStorage.setItem(KEY, "off"); } catch(e){}
-  }
-
-  /* старт: всегда без звука, пока человек не нажал кнопку */
-  setup();
   audio.muted = true;
   audio.loop = true;
-  audio.play().catch(function(){});
   paint(false);
-
-  /* если раньше включал сам — включаем при загрузке */
-  var saved = null;
-  try { saved = localStorage.getItem(KEY); } catch(e){}
-  if (saved === "on"){
-    audio.play().then(function(){ enable(); }).catch(function(){});
-  }
 
   btn.addEventListener("click", function(e){
     e.preventDefault();
     e.stopPropagation();
-    if (audio.muted) enable(); else disable();
-  });
 
-  /* никакого автовключения от скролла и кликов по странице */
+    if (audio.muted){
+      ensure();
+      audio.muted = false;
+      audio.volume = 1;
+      var p = audio.play();
+      if (p && p.catch) p.catch(function(){});
+      paint(true);
+      try { localStorage.setItem(KEY, "on"); } catch(err){}
+    } else {
+      audio.muted = true;
+      paint(false);
+      try { localStorage.setItem(KEY, "off"); } catch(err){}
+    }
+  });
 })();
 </script>
 

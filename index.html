@@ -2349,6 +2349,35 @@ html,body{overflow-x:hidden !important;max-width:100%}
 .proto__media img{object-fit:contain !important;max-height:340px;width:100%}
 .proto__body{margin-top:0}
 </style>
+<style>
+/* фото категорий и температурных карточек: во весь рост, по центру */
+.cat{display:flex;flex-direction:column}
+.cat img{
+  width:100% !important;
+  height:260px !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  background:#EEF3F8;
+  padding:8px;
+}
+.temp-card__photo{background:#EEF3F8;display:flex;align-items:center;justify-content:center}
+.temp-card__photo img{
+  width:100% !important;
+  height:230px !important;
+  object-fit:contain !important;
+  object-position:center !important;
+}
+/* сфера деятельности ещё крупнее */
+.hero__lead{font-size:clamp(17px,2.4vw,21px) !important;font-weight:800 !important}
+.hero__list li{font-size:clamp(15px,1.9vw,19px) !important;font-weight:700 !important;line-height:1.45 !important}
+.about-list li{font-size:clamp(16px,2vw,20px) !important;font-weight:700 !important}
+@media(max-width:640px){
+  .cat img{height:210px !important}
+  .temp-card__photo img{height:180px !important}
+  .hero__lead{font-size:16px !important}
+  .hero__list li{font-size:14px !important}
+}
+</style>
 </head>
 
 <body>
@@ -4136,70 +4165,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
 })();
 </script>
 
-<script>
-(function(){
-  "use strict";
-  var panel = document.querySelector(".calc-panel");
-  if (!panel) return;
 
-  var PRICE = { hinged: 48000, sliding: 82000 };
-  var state = { type: "hinged", count: 1 };
-
-  var outCount = document.getElementById("doorCount");
-  var resP = document.getElementById("res-price");
-  var resV = document.getElementById("res-volume");
-  var comment = document.getElementById("comment");
-  var RATE = 15000;
-
-  function volume(){
-    var L = parseFloat((document.getElementById("range-length") || {}).value || 5);
-    var W = parseFloat((document.getElementById("range-width") || {}).value || 4);
-    var H = parseFloat((document.getElementById("range-height") || {}).value || 3);
-    return L * W * H;
-  }
-
-  function fmt(n){ return n.toLocaleString("ru-RU"); }
-
-  function render(){
-    var v = volume();
-    var price = v * RATE + state.count * (state.type === "sliding" ? 55000 : 35000);
-    if (resP) resP.textContent = fmt(Math.round(price)) + " ₽";
-    if (outCount) outCount.textContent = state.count;
-    if (comment){
-      var name = state.type === "hinged" ? "распашная" : "откатная";
-      comment.value = "Параметры камеры: длина " + (document.getElementById("range-length") || {}).value +
-        " м, ширина " + (document.getElementById("range-width") || {}).value +
-        " м, высота " + (document.getElementById("range-height") || {}).value + " м. " +
-        "Объём " + (Math.round(v * 10) / 10) + " м³. Двери: " + name + " ×" + state.count + ".";
-    }
-  }
-
-  panel.querySelectorAll(".door-type").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      panel.querySelectorAll(".door-type").forEach(function(b){ b.classList.remove("is-on"); });
-      btn.classList.add("is-on");
-      state.type = btn.getAttribute("data-type");
-      render();
-    });
-  });
-
-  var minus = document.getElementById("doorMinus");
-  var plus = document.getElementById("doorPlus");
-  if (minus) minus.addEventListener("click", function(){
-    state.count = Math.max(1, state.count - 1); render();
-  });
-  if (plus) plus.addEventListener("click", function(){
-    state.count = Math.min(6, state.count + 1); render();
-  });
-
-  ["range-length","range-width","range-height"].forEach(function(id){
-    var el = document.getElementById(id);
-    if (el) el.addEventListener("input", render);
-  });
-
-  render();
-})();
-</script>
 
 
 
@@ -4482,7 +4448,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
     var walls = 2*(l*h) + 2*(w*h);
     var ceil = l*w;
     var vol = l*w*h;
-    var base = vol*RATE;
+    var base = vol*RATE + count * (type === "sliding" ? 55000 : 35000);
     var lo = Math.round(base*0.88/5000)*5000;
     var hi = Math.round(base*1.12/5000)*5000;
 

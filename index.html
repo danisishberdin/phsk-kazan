@@ -2305,6 +2305,50 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   .stat{padding:18px 16px !important}
 }
 </style>
+<style>
+/* ===== мобильный первый экран ===== */
+.hero h1{
+  font-size:clamp(22px,6.2vw,38px) !important;
+  line-height:1.15 !important;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  hyphens:auto;
+  max-width:100%;
+}
+.hero__list li{overflow-wrap:anywhere}
+html,body{overflow-x:hidden !important;max-width:100%}
+@media(max-width:640px){
+  .hero h1{font-size:clamp(20px,5.6vw,26px) !important;letter-spacing:-.01em}
+  .hero .wrap{padding:0 18px}
+  .hero__list li{font-size:13px;line-height:1.45}
+}
+
+/* ===== сфера деятельности крупнее и жирнее (кроме подвала) ===== */
+.hero__lead{
+  font-size:clamp(16px,2.2vw,19px) !important;
+  font-weight:700 !important;
+  color:#fff !important;
+}
+.hero__list li{
+  font-size:clamp(14px,1.7vw,17px) !important;
+  font-weight:600 !important;
+  color:#EAF2F9 !important;
+}
+.about-list li{
+  font-size:clamp(15px,1.8vw,18px) !important;
+  font-weight:600 !important;
+  color:#1F2C3A !important;
+}
+.about-list{padding-left:24px !important;gap:12px !important}
+.about-list li::marker{font-weight:700;color:#1E5A8A}
+
+/* ===== прототипы: фото прижато к низу ===== */
+.proto{display:flex;flex-direction:column}
+.proto__media{margin-top:auto;display:flex;align-items:flex-end;justify-content:center;
+  background:#F1F4F7;padding-top:18px}
+.proto__media img{object-fit:contain !important;max-height:340px;width:100%}
+.proto__body{margin-top:0}
+</style>
 </head>
 
 <body>
@@ -2846,9 +2890,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
           <ul>
 
-            <li>Режимы +1…+4 °C, влажность до 95 %</li>
-
-            <li>Вентиляция и газовый состав среды</li>
+            <li>Режимы +1…+4 °C</li>
 
             <li>Камеры под палеты и контейнеры</li>
 
@@ -2870,11 +2912,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
           <ul>
 
-            <li>Режим +2…+8 °C с валидацией</li>
-
-            <li>Непрерывный мониторинг и журнал</li>
-
-            <li>Документы для лицензирования</li>
+            <li>Режим +2…+8 °C</li>
 
           </ul>
 
@@ -2908,11 +2946,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
         
         
         <article class="proto">
-          <div class="proto__media"><img src="img/proto-3.jpg" alt="Система ячеек" loading="lazy" class="zoomable" data-zoom="img/proto-3.jpg" onclick="openLb('img/proto-3.jpg', 'Система ячеек')">
+          <div class="proto__media"><img src="img/proto-3.jpg" alt="Конструктивные решения" loading="lazy" class="zoomable" data-zoom="img/proto-3.jpg" onclick="openLb('img/proto-3.jpg', 'Система ячеек')">
             <span class="proto__tag">Прототип 03</span></div>
           <div class="proto__body">
-            <h3>Система ячеек</h3>
-            <p>Модульные ячейки под мелкий товар</p>
+            <h3>Конструктивные решения</h3>
+            <p>Индивидуальные конструкции под задачи склада</p>
           </div>
         </article>
       </div>
@@ -4124,7 +4162,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
   function render(){
     var v = volume();
-    var price = v * RATE;   /* двери не влияют на стоимость */
+    var price = v * RATE + state.count * (state.type === "sliding" ? 55000 : 35000);
     if (resP) resP.textContent = fmt(Math.round(price)) + " ₽";
     if (outCount) outCount.textContent = state.count;
     if (comment){

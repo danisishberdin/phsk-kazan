@@ -4512,6 +4512,14 @@ html,body{overflow-x:hidden !important;max-width:100%}
 </script>
 
 
+
+<script>
+if ("serviceWorker" in navigator){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  });
+}
+</script>
 </body>
 
 </html>

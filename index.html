@@ -2378,6 +2378,22 @@ html,body{overflow-x:hidden !important;max-width:100%}
   .hero__list li{font-size:14px !important}
 }
 </style>
+<style>
+/* фото чуть крупнее */
+.cat img{height:288px !important;padding:0 !important}
+.temp-card__photo img{height:252px !important}
+/* сфера деятельности +2 пункта */
+.hero__lead{font-size:clamp(19px,2.6vw,23px) !important}
+.hero__list li{font-size:clamp(17px,2.1vw,21px) !important}
+.about-list li{font-size:clamp(18px,2.2vw,22px) !important}
+@media(max-width:640px){
+  .cat img{height:228px !important}
+  .temp-card__photo img{height:196px !important}
+  .hero__lead{font-size:18px !important}
+  .hero__list li{font-size:16px !important}
+  .about-list li{font-size:17px !important}
+}
+</style>
 </head>
 
 <body>

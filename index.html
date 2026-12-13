@@ -2472,6 +2472,12 @@ html,body{overflow-x:hidden !important;max-width:100%}
   #about h2 .brand__sub{font-size:12px;letter-spacing:0}
 }
 </style>
+<style>
+/* заглавные буквы в расшифровке */
+.brand__sub b{font-weight:800}
+.hero h1 .brand__sub b{color:#fff}
+#about h2 .brand__sub b{color:#08182B}
+</style>
 </head>
 
 <body>
@@ -2548,7 +2554,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
 
   <div class="wrap">
 
-    <h1><span class="brand">ПХСК</span><span class="brand__sub">ПромХолодСкладКомплект</span></h1>
+    <h1><span class="brand">ПХСК</span><span class="brand__sub"><b>П</b>ром<b>Х</b>олод<b>С</b>клад<b>К</b>омплект</span></h1>
         <p class="hero__lead">Сфера деятельности:</p>
         <ul class="hero__list">
           <li>Производство промышленных холодильников.</li>
@@ -3240,7 +3246,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
 <section data-reveal class="section" id="about">
   <div class="wrap">
     <span class="label">О компании</span>
-    <h2 data-reveal><span class="brand">ПХСК</span><span class="brand__sub">ПромХолодСкладКомплект</span></h2>
+    <h2 data-reveal><span class="brand">ПХСК</span><span class="brand__sub"><b>П</b>ром<b>Х</b>олод<b>С</b>клад<b>К</b>омплект</span></h2>
     <p class="sub" style="margin-top:12px">Сфера деятельности:</p>
     <ol class="about-list">
       <li>Производство промышленных холодильников.</li>
@@ -4569,6 +4575,30 @@ if ("serviceWorker" in navigator){
     navigator.serviceWorker.register("sw.js").catch(function(){});
   });
 }
+</script>
+
+<script>
+(function(){
+  var btn = document.getElementById("btn-fix-calc");
+  var target = document.getElementById("contacts");
+  var comment = document.getElementById("comment");
+  if (!btn) return;
+
+  btn.addEventListener("click", function(e){
+    e.preventDefault();
+    if (target){
+      target.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+    setTimeout(function(){
+      if (comment){
+        comment.focus({preventScroll:true});
+        comment.style.transition = "box-shadow .4s ease";
+        comment.style.boxShadow = "0 0 0 3px rgba(245,179,1,.55)";
+        setTimeout(function(){ comment.style.boxShadow = ""; }, 1800);
+      }
+    }, 500);
+  });
+})();
 </script>
 </body>
 

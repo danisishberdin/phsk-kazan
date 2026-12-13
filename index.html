@@ -2489,6 +2489,25 @@ html,body{overflow-x:hidden !important;max-width:100%}
 #about h2 .brand__sub b{font-weight:700;color:inherit}
 #about h2{text-transform:none !important}
 </style>
+<style>
+/* расшифровка: белая, крупнее, без переносов */
+.hero h1 .brand__sub{
+  color:#FFFFFF !important;
+  font-size:clamp(20px,4.6vw,44px) !important;
+  white-space:nowrap !important;
+  letter-spacing:.005em !important;
+  margin-top:12px !important;
+}
+@media(max-width:900px){
+  .hero h1 .brand__sub{font-size:clamp(14px,3.9vw,26px) !important}
+}
+@media(max-width:480px){
+  .hero h1 .brand__sub{font-size:clamp(12px,4.2vw,17px) !important;letter-spacing:0 !important}
+}
+@media(max-width:360px){
+  .hero h1 .brand__sub{font-size:11px !important}
+}
+</style>
 </head>
 
 <body>

@@ -4693,6 +4693,38 @@ if ("serviceWorker" in navigator){
   window.addEventListener("load", pad);
 })();
 </script>
+<script>
+/* фото открыто — фоновая мелодия на паузе */
+(function () {
+  var music = document.getElementById("bgMusic");
+  if (!music) return;
+  var was = false;
+  function stop() {
+    was = !music.paused;
+    if (!music.paused) music.pause();
+  }
+  function back() {
+    if (!was) return;
+    was = false;
+    var p = music.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  function wrap() {
+    if (window.openLb && !window.openLb.__muteWrapped) {
+      var o = window.openLb;
+      window.openLb = function () { o.apply(this, arguments); stop(); };
+      window.openLb.__muteWrapped = true;
+    }
+    if (window.closeLb && !window.closeLb.__muteWrapped) {
+      var c = window.closeLb;
+      window.closeLb = function () { c.apply(this, arguments); back(); };
+      window.closeLb.__muteWrapped = true;
+    }
+  }
+  wrap();
+  setTimeout(wrap, 600);
+})();
+</script>
 </body>
 
 </html>

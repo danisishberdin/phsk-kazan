@@ -2478,6 +2478,17 @@ html,body{overflow-x:hidden !important;max-width:100%}
 .hero h1 .brand__sub b{color:#fff}
 #about h2 .brand__sub b{color:#08182B}
 </style>
+<style>
+/* настоящие заглавные и строчные, без принудительного капса */
+.hero h1 .brand__sub,
+#about h2 .brand__sub{
+  text-transform:none !important;
+  letter-spacing:.01em;
+}
+.hero h1 .brand__sub b,
+#about h2 .brand__sub b{font-weight:700;color:inherit}
+#about h2{text-transform:none !important}
+</style>
 </head>
 
 <body>
@@ -2554,7 +2565,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
 
   <div class="wrap">
 
-    <h1><span class="brand">ПХСК</span><span class="brand__sub"><b>П</b>ром<b>Х</b>олод<b>С</b>клад<b>К</b>омплект</span></h1>
+    <h1><span class="brand">ПХСК</span><span class="brand__sub">ПромХолодСкладКомплект</span></h1>
         <p class="hero__lead">Сфера деятельности:</p>
         <ul class="hero__list">
           <li>Производство промышленных холодильников</li>
@@ -3246,7 +3257,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
 <section data-reveal class="section" id="about">
   <div class="wrap">
     <span class="label">О компании</span>
-    <h2 data-reveal><span class="brand">ПХСК</span><span class="brand__sub"><b>П</b>ром<b>Х</b>олод<b>С</b>клад<b>К</b>омплект</span></h2>
+    <h2 data-reveal><span class="brand">ПХСК</span><span class="brand__sub">ПромХолодСкладКомплект</span></h2>
     <p class="sub" style="margin-top:12px">Сфера деятельности:</p>
     <ol class="about-list">
       <li>Производство промышленных холодильников</li>

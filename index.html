@@ -2431,6 +2431,47 @@ html,body{overflow-x:hidden !important;max-width:100%}
 .sk-card__media{background:#FFFFFF !important}
 .sk-card__media img{background:#FFFFFF !important}
 </style>
+<style>
+/* крупная аббревиатура и расшифровка */
+.brand{
+  display:block;
+  font-family:"Montserrat",sans-serif;
+  font-weight:800;
+  letter-spacing:.02em;
+  line-height:.95;
+}
+.brand__sub{
+  display:block;
+  font-family:"Montserrat",sans-serif;
+  font-weight:700;
+  white-space:nowrap;
+  line-height:1.1;
+}
+
+/* первый экран */
+.hero h1 .brand{font-size:clamp(64px,12vw,132px);color:#fff}
+.hero h1 .brand__sub{
+  font-size:clamp(15px,3.6vw,34px);
+  color:#F5B301;
+  margin-top:10px;
+  letter-spacing:.01em;
+}
+
+/* о компании */
+#about h2 .brand{font-size:clamp(44px,8vw,86px);color:#08182B}
+#about h2 .brand__sub{
+  font-size:clamp(13px,2.6vw,26px);
+  color:#1E5A8A;
+  margin-top:8px;
+}
+
+@media(max-width:420px){
+  .hero h1 .brand{font-size:clamp(56px,17vw,80px)}
+  .hero h1 .brand__sub{font-size:13px;letter-spacing:0}
+  #about h2 .brand{font-size:clamp(38px,13vw,54px)}
+  #about h2 .brand__sub{font-size:12px;letter-spacing:0}
+}
+</style>
 </head>
 
 <body>
@@ -2507,7 +2548,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
 
   <div class="wrap">
 
-    <h1>ПХСК — «ПрофХолодСкладКомплект»</h1>
+    <h1><span class="brand">ПХСК</span><span class="brand__sub">ПромХолодСкладКомплект</span></h1>
         <p class="hero__lead">Сфера деятельности:</p>
         <ul class="hero__list">
           <li>Производство промышленных холодильников.</li>
@@ -3199,7 +3240,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
 <section data-reveal class="section" id="about">
   <div class="wrap">
     <span class="label">О компании</span>
-    <h2 data-reveal>ПХСК — «ПрофХолодСкладКомплект»</h2>
+    <h2 data-reveal><span class="brand">ПХСК</span><span class="brand__sub">ПромХолодСкладКомплект</span></h2>
     <p class="sub" style="margin-top:12px">Сфера деятельности:</p>
     <ol class="about-list">
       <li>Производство промышленных холодильников.</li>

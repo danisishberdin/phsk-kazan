@@ -14,6 +14,8 @@
 
 <meta name="theme-color" content="#0A1628">
 
+<link rel="stylesheet" href="fonts.css">
+
 <style>
 
 /* ---------- база ---------- */
@@ -2317,6 +2319,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 }
 .hero__list li{overflow-wrap:anywhere}
 html,body{overflow-x:hidden !important;max-width:100%}
+@supports (overflow:clip){html,body{overflow-x:clip !important}}
 @media(max-width:640px){
   .hero h1{font-size:clamp(20px,5.6vw,26px) !important;letter-spacing:-.01em}
   .hero .wrap{padding:0 18px}
@@ -2531,6 +2534,30 @@ html,body{overflow-x:hidden !important;max-width:100%}
 }
 @media(max-width:360px){
   #about h2 .brand__sub{font-size:11px !important}
+}
+</style>
+<style>
+/* правки клиента: расшифровка крупнее, «Сфера деятельности» в цвет раздела */
+.hero h1 .brand__sub{
+  font-size:clamp(20px,3.8vw,48px) !important;
+  line-height:1.1 !important;
+  margin-top:14px !important;
+}
+#about h2 .brand__sub{
+  font-size:clamp(19px,3.4vw,42px) !important;
+  line-height:1.12 !important;
+  margin-top:14px !important;
+}
+#about .sub{
+  color:#1F2C3A !important;
+}
+@media(max-width:900px){
+  .hero h1 .brand__sub{font-size:clamp(17px,4.4vw,26px) !important}
+  #about h2 .brand__sub{font-size:clamp(16px,4.2vw,24px) !important}
+}
+@media(max-width:420px){
+  .hero h1 .brand__sub{font-size:16px !important;letter-spacing:0 !important}
+  #about h2 .brand__sub{font-size:15px !important;letter-spacing:0 !important}
 }
 </style>
 </head>
@@ -4653,6 +4680,20 @@ if ("serviceWorker" in navigator){
       }
     }, 500);
   });
+})();
+</script>
+<script>
+/* якоря не заезжают под липкую шапку */
+(function () {
+  var header = document.querySelector(".header");
+  if (!header) return;
+  function pad() {
+    document.documentElement.style.scrollPaddingTop =
+      (header.offsetHeight + 8) + "px";
+  }
+  pad();
+  window.addEventListener("resize", pad);
+  window.addEventListener("load", pad);
 })();
 </script>
 </body>

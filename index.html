@@ -4694,20 +4694,22 @@ if ("serviceWorker" in navigator){
 })();
 </script>
 <script>
-/* фото открыто — фоновая мелодия на паузе */
+/* фото открыто — фоновая музыка молчит, при закрытии возвращается */
 (function () {
   var music = document.getElementById("bgMusic");
   if (!music) return;
-  var was = false;
+  var wasMuted = true;
   function stop() {
-    was = !music.paused;
-    if (!music.paused) music.pause();
+    wasMuted = music.muted;
+    music.muted = true;
   }
   function back() {
-    if (!was) return;
-    was = false;
-    var p = music.play();
-    if (p && p.catch) p.catch(function () {});
+    music.muted = wasMuted;
+    if (wasMuted) return;
+    if (music.paused) {
+      var p = music.play();
+      if (p && p.catch) p.catch(function () {});
+    }
   }
   function wrap() {
     if (window.openLb && !window.openLb.__muteWrapped) {

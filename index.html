@@ -4697,34 +4697,44 @@ if ("serviceWorker" in navigator){
 /* фото открыто — фоновая музыка молчит, при закрытии возвращается */
 (function () {
   var music = document.getElementById("bgMusic");
-  if (!music) return;
+  var lb = document.getElementById("lightbox");
+  if (!music || !lb) return;
+  var opened = false;
   var wasMuted = true;
-  function stop() {
-    wasMuted = music.muted;
-    music.muted = true;
+
+  function isOpen() {
+    return lb.classList.contains("is-open") && lb.style.display !== "none";
   }
-  function back() {
-    music.muted = wasMuted;
-    if (wasMuted) return;
-    if (music.paused) {
-      var p = music.play();
-      if (p && p.catch) p.catch(function () {});
+
+  function sync() {
+    var open = isOpen();
+    if (open === opened) return;
+    opened = open;
+    if (open) {
+      wasMuted = music.muted;
+      music.muted = true;
+    } else {
+      music.muted = wasMuted;
+      if (!wasMuted && music.paused) {
+        var p = music.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+      /* страховка: если звук не вернулся сам — пробуем ещё раз */
+      setTimeout(function () {
+        if (!wasMuted && music.paused) {
+          var q = music.play();
+          if (q && q.catch) q.catch(function () {});
+        }
+      }, 350);
     }
   }
-  function wrap() {
-    if (window.openLb && !window.openLb.__muteWrapped) {
-      var o = window.openLb;
-      window.openLb = function () { o.apply(this, arguments); stop(); };
-      window.openLb.__muteWrapped = true;
-    }
-    if (window.closeLb && !window.closeLb.__muteWrapped) {
-      var c = window.closeLb;
-      window.closeLb = function () { c.apply(this, arguments); back(); };
-      window.closeLb.__muteWrapped = true;
-    }
+
+  if (window.MutationObserver) {
+    new MutationObserver(sync).observe(lb, {
+      attributes: true, attributeFilter: ["class", "style"]
+    });
   }
-  wrap();
-  setTimeout(wrap, 600);
+  sync();
 })();
 </script>
 </body>

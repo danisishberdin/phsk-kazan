@@ -2508,6 +2508,31 @@ html,body{overflow-x:hidden !important;max-width:100%}
   .hero h1 .brand__sub{font-size:11px !important}
 }
 </style>
+<style>
+/* о компании: один цвет и крупнее */
+#about h2 .brand,
+#about h2 .brand__sub{
+  color:#08182B !important;
+}
+#about h2 .brand{font-size:clamp(52px,9vw,100px) !important;line-height:.95 !important}
+#about h2 .brand__sub{
+  font-size:clamp(20px,3.2vw,38px) !important;
+  white-space:nowrap !important;
+  margin-top:12px !important;
+  letter-spacing:.005em !important;
+}
+@media(max-width:900px){
+  #about h2 .brand{font-size:clamp(44px,12vw,64px) !important}
+  #about h2 .brand__sub{font-size:clamp(15px,4.2vw,26px) !important}
+}
+@media(max-width:480px){
+  #about h2 .brand{font-size:clamp(38px,13vw,52px) !important}
+  #about h2 .brand__sub{font-size:clamp(12px,4.3vw,17px) !important;letter-spacing:0 !important}
+}
+@media(max-width:360px){
+  #about h2 .brand__sub{font-size:11px !important}
+}
+</style>
 </head>
 
 <body>

@@ -25,7 +25,7 @@
       "purpose": "maskable"
     }
   ],
-  "id": "/",
-  "scope": "/",
-  "orientation": "portrait"
+  "id": "./",
+  "scope": "./",
+  "orientation": "any"
 }

@@ -1412,29 +1412,6 @@ html{scroll-behavior:smooth}
 .proto__body p{font-size:14px !important}
 @media(min-width:1024px){.proto-grid{grid-template-columns:1fr 1fr !important}}
 </style>
-<script>
-window.openLb = function(src, title){
-  var lb = document.getElementById("lightbox");
-  if (!lb) return;
-  var img = document.getElementById("lbImage");
-  var cap = document.getElementById("lbCaption");
-  if (img) img.src = src;
-  if (cap) cap.textContent = title || "";
-  lb.classList.add("is-open");
-  lb.style.display = "flex";
-  document.body.style.overflow = "hidden";
-};
-window.closeLb = function(){
-  var lb = document.getElementById("lightbox");
-  if (!lb) return;
-  lb.classList.remove("is-open");
-  lb.style.display = "";
-  document.body.style.overflow = "";
-};
-document.addEventListener("keydown", function(e){
-  if (e.key === "Escape" && window.closeLb) window.closeLb();
-});
-</script>
 <style>
 .lb{display:none}
 .lb.is-open{display:flex !important}
@@ -1822,9 +1799,21 @@ document.addEventListener("keydown", function(e){
 .form-send .btn{width:100%}
 .form-send .btn--ghost{border:1px solid var(--accent);color:var(--accent);background:transparent}
 .form-send .btn--ghost:hover{background:rgba(30,90,138,.07)}
-.send-hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:130;
-  background:#08182B;color:#fff;padding:12px 18px;border-radius:12px;font-size:13.5px;
-  max-width:92vw;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.form-box,.contact-grid>*{min-width:0}
+#contactForm .field select{max-width:100%;text-overflow:ellipsis}
+#contactForm .lead{margin:8px 0 14px;line-height:1.55}
+#contactForm button[data-clear]{display:block;padding:4px 0;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
+#contactForm [hidden]{display:none}
+#messageHelp a{text-decoration:underline}
+#messageDraft{min-height:145px;margin-top:8px}
+#mobileNav{max-height:calc(100dvh - 76px);overflow-y:auto}
+@media(min-width:1024px){.header .burger,.header .mobile-nav{display:none!important}}
+@media(max-width:1023px){.header .nav{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  [data-reveal]{opacity:1!important;transform:none!important}
+}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
@@ -2262,25 +2251,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 </style>
 
 <style>
-/* кнопка звука */
-.sound-btn{
-  position:fixed;left:16px;bottom:16px;z-index:95;
-  width:46px;height:46px;border-radius:50%;
-  display:grid;place-items:center;cursor:pointer;
-  background:rgba(4,20,52,.92);color:#fff;
-  border:1px solid rgba(255,255,255,.18);
-  box-shadow:0 10px 24px rgba(0,0,0,.32);
-  backdrop-filter:blur(8px);transition:background .18s,transform .18s;
-}
-.sound-btn:hover{background:rgba(4,20,52,1);transform:translateY(-2px)}
-.sound-btn svg{width:20px;height:20px}
-.sound-btn .sb-on{display:none}
-.sound-btn.is-on .sb-on{display:block}
-.sound-btn.is-on .sb-off{display:none}
-@media(max-width:640px){.sound-btn{left:12px;bottom:12px;width:42px;height:42px}}
-</style>
-
-<style>
 .install-hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:120;
   background:#041434;color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;
   max-width:92vw;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.4)}
@@ -2557,14 +2527,10 @@ html,body{overflow-x:hidden !important;max-width:100%}
 .hero__list li{font-size:clamp(16px,1.4vw,18px) !important;line-height:1.5 !important}
 .about-list li{font-size:clamp(16px,1.4vw,18px) !important;line-height:1.5 !important}
 </style>
+<link rel="stylesheet" href="shift.css">
 </head>
 
 <body>
-
-
-
-<!-- ================= ВЕРХНЯЯ ПОЛОСА ================= -->
-</div>
 
 
 
@@ -2594,14 +2560,14 @@ html,body{overflow-x:hidden !important;max-width:100%}
 
     </nav>
 
-    <a class="header__phone" href="tel:+79625631924"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h3l2 5-2 1a12 12 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 5 5a2 2 0 0 1 2-2z"/></svg><span>+7 (962) 563-19-24</span></a>
-    <button class="burger" id="burger" aria-label="Разделы" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Разделы</span></button>
+    <a class="header__phone" aria-label="Позвонить в ПХСК" href="tel:+79625631924"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h3l2 5-2 1a12 12 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 5 5a2 2 0 0 1 2-2z"/></svg><span>+7 (962) 563-19-24</span></a>
+    <button class="burger" id="burger" aria-label="Разделы" aria-expanded="false" aria-controls="mobileNav" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Разделы</span></button>
 
     
 
   </div>
 
-  <div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav" id="mobileNav" role="navigation" aria-label="Разделы сайта">
 
     <div class="wrap">
 
@@ -2634,7 +2600,14 @@ html,body{overflow-x:hidden !important;max-width:100%}
   <div class="wrap">
 
     <h1><span class="brand">ПХСК</span><span class="brand__sub">ПромХолодСкладКомплект</span></h1>
-        <p class="hero__lead">Сфера деятельности:</p>
+        <p class="shift-lead">Промышленный холод и складские системы под ключ</p>
+        <div class="crew-controls">
+          <button type="button" class="hear"></button>
+        </div>
+        <div class="crew-hero">
+          <div class="crew-slot" data-crew="wave" role="button" tabindex="0" aria-label="Палыч. Потяните для поворота, нажмите на каску для стука или на туловище для чаепития. Стрелки поворачивают, Enter запускает чаепитие"></div>
+        </div>
+        <details class="shift-services"><summary>Все направления работ</summary>
         <ul class="hero__list">
           <li>Производство промышленных холодильников</li>
           <li>Комплектация складов стеллажными системами паллетного и полочного хранения</li>
@@ -2644,11 +2617,12 @@ html,body{overflow-x:hidden !important;max-width:100%}
           <li>Клининг</li>
         </ul>
 
+        </details>
     <div class="hero__actions">
 
       <a class="btn btn--accent" href="#calc3d" >Рассчитать стоимость камеры</a>
 
-      <a class="btn btn--ghost" href="#calc3d" >Выезд инженера на замер (0 ₽)</a>
+      <a class="btn btn--ghost" href="#requestBox" data-request="Выезд инженера на замер" >Выезд инженера на замер (0 ₽)</a>
       </div>
 
     <div class="stats">
@@ -2687,6 +2661,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
     <span class="label">Наши объекты</span>
 
     <h2 data-reveal>Что мы предлагаем</h2>
+    <p class="crew-hint">Откройте фотографию камеры и проведите по инею.</p>
 
     <div class="tabs" id="tabs">
 
@@ -2709,42 +2684,42 @@ html,body{overflow-x:hidden !important;max-width:100%}
     <div class="grid" id="gallery">
 
             <article class="card" data-cat="logistics">
-        <div data-reveal class="card__media"><span class="badge">Логистический РЦ</span><img src="img/obj-1.jpg" alt="Холодильный склад распределительного центра" class="zoomable" data-zoom="img/obj-1.jpg" onclick="openLb('img/obj-1.jpg', 'Холодильный склад распределительного центра')"></div>
+        <div data-reveal class="card__media"><span class="badge">Логистический РЦ</span><img src="img/obj-1.jpg" alt="Холодильный склад распределительного центра" class="zoomable" data-zoom="img/obj-1.jpg"></div>
         <div data-reveal class="card__body">
           <h3>Распределительный центр</h3>
           <ul class="specs"><li><b>Режим:</b> −18 °C</li></ul>
         </div>
       </article>
       <article class="card" data-cat="dairy">
-        <div data-reveal class="card__media"><span class="badge">Сыры и молочка</span><img src="img/obj-2.jpg" alt="Камера созревания сыров" class="zoomable" data-zoom="img/obj-2.jpg" onclick="openLb('img/obj-2.jpg', 'Камера созревания сыров')"></div>
+        <div data-reveal class="card__media"><span class="badge">Сыры и молочка</span><img src="img/obj-2.jpg" alt="Камера созревания сыров" class="zoomable" data-zoom="img/obj-2.jpg"></div>
         <div data-reveal class="card__body">
           <h3>Комплекс созревания сыров (4 камеры)</h3>
           <ul class="specs"><li><b>Режим:</b> +10…+12 °C</li><li><b>Влажность:</b> 88%</li><li><b>Камер:</b> 4</li></ul>
         </div>
       </article>
       <article class="card" data-cat="meat">
-        <div data-reveal class="card__media"><span class="badge">Мясопереработка</span><img src="img/obj-3.jpg" alt="Камера охлаждения туш" class="zoomable" data-zoom="img/obj-3.jpg" onclick="openLb('img/obj-3.jpg', 'Камера охлаждения туш')"></div>
+        <div data-reveal class="card__media"><span class="badge">Мясопереработка</span><img src="img/obj-3.jpg" alt="Камера охлаждения туш" class="zoomable" data-zoom="img/obj-3.jpg"></div>
         <div data-reveal class="card__body">
           <h3>Камера охлаждения туш с подвесными путями</h3>
           <ul class="specs"><li><b>Режим:</b> −2…+2 °C</li></ul>
         </div>
       </article>
       <article class="card" data-cat="veg">
-        <div data-reveal class="card__media"><span class="badge">Агрокомплекс</span><img src="img/obj-4.jpg" alt="Хранилище моркови и яблок" class="zoomable" data-zoom="img/obj-4.jpg" onclick="openLb('img/obj-4.jpg', 'Хранилище моркови и яблок')"></div>
+        <div data-reveal class="card__media"><span class="badge">Агрокомплекс</span><img src="img/obj-4.jpg" alt="Хранилище моркови и яблок" class="zoomable" data-zoom="img/obj-4.jpg"></div>
         <div data-reveal class="card__body">
           <h3>Хранилище моркови и яблок</h3>
           <ul class="specs"><li><b>Режим:</b> +1…+3 °C</li></ul>
         </div>
       </article>
       <article class="card" data-cat="pharma">
-        <div data-reveal class="card__media"><span class="badge">Фармацевтика</span><img src="img/obj-5.jpg" alt="Фарм-камера хранения лекарств" class="zoomable" data-zoom="img/obj-5.jpg" onclick="openLb('img/obj-5.jpg', 'Фарм-камера хранения лекарств')"></div>
+        <div data-reveal class="card__media"><span class="badge">Фармацевтика</span><img src="img/obj-5.jpg" alt="Фарм-камера хранения лекарств" class="zoomable" data-zoom="img/obj-5.jpg"></div>
         <div data-reveal class="card__body">
           <h3>Фарм-камера хранения лекарств Polair</h3>
           <ul class="specs"><li><b>Режим:</b> +2…+8 °C</li></ul>
         </div>
       </article>
       <article class="card" data-cat="logistics">
-        <div data-reveal class="card__media"><span class="badge">Дверные системы</span><img src="img/obj-6.jpg" alt="Откатные холодильные ворота" class="zoomable" data-zoom="img/obj-6.jpg" onclick="openLb('img/obj-6.jpg', 'Откатные холодильные ворота')"></div>
+        <div data-reveal class="card__media"><span class="badge">Дверные системы</span><img src="img/obj-6.jpg" alt="Откатные холодильные ворота" class="zoomable" data-zoom="img/obj-6.jpg"></div>
         <div data-reveal class="card__body">
           <h3>Откатные холодильные ворота 2.4 × 2.8 м</h3>
           <ul class="specs"><li><b>Изоляция:</b> 100 мм</li><li><b>Тип:</b> Откатной</li><li><b>Привод:</b> автоматический</li></ul>
@@ -2761,13 +2736,20 @@ html,body{overflow-x:hidden !important;max-width:100%}
 
 <!-- ================= ПРОЦЕСС ================= -->
 
-<section class="section process-dark"><div class="proc-bg"><span style="background-image:url('img/hero-2.jpg')"></span><span style="background-image:url('img/hero-3.jpg')"></span><span style="background-image:url('img/hero-4.jpg')"></span><span style="background-image:url('img/hero-5.jpg')"></span><span style="background-image:url('img/hero-1.jpg')"></span></div><div class="proc-veil"></div>
+<section id="process" class="section process-dark"><div class="proc-bg"><span style="background-image:url('img/hero-2.jpg')"></span><span style="background-image:url('img/hero-3.jpg')"></span><span style="background-image:url('img/hero-4.jpg')"></span><span style="background-image:url('img/hero-5.jpg')"></span><span style="background-image:url('img/hero-1.jpg')"></span></div><div class="proc-veil"></div>
 
   <div class="wrap">
 
     <span class="label">Как мы работаем</span>
 
     <h2 data-reveal>От заявки до пуска за 5 шагов</h2>
+    <div class="crew-cut">
+      <div class="crew-slot" data-crew="cut" tabindex="0" role="button" aria-label="Повторить рез профиля"></div>
+      <div class="crew-controls">
+        <button type="button" class="hear"></button>
+        <button type="button" id="crew-motion" aria-pressed="true">Игровой режим</button>
+      </div>
+    </div>
 
     <div class="steps">
 
@@ -2849,7 +2831,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
           <div><span>Потолок</span><b id="out-ceil">20,0 м²</b></div>
         </div>
 
-        <div class="calc-price">
+        <div class="calc-price"><div class="crew-slot" data-crew="estimate"></div>
           <span>Ориентировочная стоимость</span>
           <b id="res-price">900 000 – 1 150 000 ₽</b>
         </div>
@@ -2858,7 +2840,8 @@ html,body{overflow-x:hidden !important;max-width:100%}
         Точный расчёт инженер выполнит после замера.</p>
 
         <button class="btn btn--accent" id="btn-fix-calc" type="button"
-                style="width:100%">Зафиксировать расчёт</button>
+                style="width:100%">Приложить расчёт к заявке</button>
+        
       </div>
     </div>
   </div>
@@ -2900,8 +2883,8 @@ html,body{overflow-x:hidden !important;max-width:100%}
       </div>
 
       <div class="temp-card" id="tempCard" aria-live="polite">
-        <div class="temp-card__photo">
-          <img id="cardPhoto" src="img/obj-1.jpg" alt="">
+        <div class="temp-card__photo"><div class="crew-slot" data-crew="cold"></div>
+          <img id="cardPhoto" src="img/obj-1.jpg" alt="" class="zoomable" data-zoom="img/obj-1.jpg">
           <span class="temp-card__badge" id="cardBadge">Цветы</span>
         </div>
         <div class="temp-card__body">
@@ -2911,7 +2894,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
           </div>
           <p class="temp-card__text" id="cardText"></p>
           <div class="temp-card__price">Цена по расчёту</div>
-          <a class="btn btn--accent" href="#contacts">Запросить расчёт</a>
+          <a class="btn btn--accent" href="#requestBox" data-request="Подбор температурного режима">Запросить расчёт</a>
         </div>
       </div>
     </div>
@@ -3040,7 +3023,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
 
         </div>
 
-        <a class="btn btn--accent" href="#contacts" id="askQuestion">Задать вопрос по нестандартной форме</a>
+        <a class="btn btn--accent" href="#requestBox" data-request="Нестандартные размеры камеры" id="askQuestion">Задать вопрос по нестандартной форме</a>
 
       </div>
 
@@ -3066,7 +3049,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
 
       <article class="cat">
 
-        <img src="img/cat-1.jpg" alt="Мясокомбинат" class="zoomable" data-zoom="img/cat-1.jpg" onclick="openLb('img/cat-1.jpg', 'Мясокомбинат')">
+        <img src="img/cat-1.jpg" alt="Мясокомбинат" class="zoomable" data-zoom="img/cat-1.jpg">
 
         <div class="cat__body">
 
@@ -3082,7 +3065,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
 
           </ul>
 
-          <a class="btn btn--accent" href="#contacts">Запросить расчёт</a>
+          <a class="btn btn--accent" href="#requestBox" data-request="Мясокомбинаты и убойные цеха">Запросить расчёт</a>
 
         </div>
 
@@ -3090,7 +3073,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
 
       <article class="cat">
 
-        <img src="img/cat-2.jpg" alt="Овощехранилище" class="zoomable" data-zoom="img/cat-2.jpg" onclick="openLb('img/cat-2.jpg', 'Овощехранилище')">
+        <img src="img/cat-2.jpg" alt="Овощехранилище" class="zoomable" data-zoom="img/cat-2.jpg">
 
         <div class="cat__body">
 
@@ -3104,7 +3087,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
 
           </ul>
 
-          <a class="btn btn--accent" href="#contacts">Запросить расчёт</a>
+          <a class="btn btn--accent" href="#requestBox" data-request="Овоще- и фруктохранилища">Запросить расчёт</a>
 
         </div>
 
@@ -3112,7 +3095,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
 
       <article class="cat">
 
-        <img src="img/cat-3.jpg" alt="Фармацевтическая камера" class="zoomable" data-zoom="img/cat-3.jpg" onclick="openLb('img/cat-3.jpg', 'Фармацевтическая камера')">
+        <img src="img/cat-3.jpg" alt="Фармацевтическая камера" class="zoomable" data-zoom="img/cat-3.jpg">
 
         <div class="cat__body">
 
@@ -3124,7 +3107,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
 
           </ul>
 
-          <a class="btn btn--accent" href="#contacts">Запросить расчёт</a>
+          <a class="btn btn--accent" href="#requestBox" data-request="Фармацевтика и чистые помещения">Запросить расчёт</a>
 
         </div>
 
@@ -3144,7 +3127,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
 
     <div class="proto-grid">
         <article class="proto">
-          <div class="proto__media"><img src="img/proto-1.jpg" alt="Стеллаж для маркетплейса" loading="lazy" class="zoomable" data-zoom="img/proto-1.jpg" onclick="openLb('img/proto-1.jpg', 'Стеллаж для маркетплейса')">
+          <div class="proto__media"><img src="img/proto-1.jpg" alt="Стеллаж для маркетплейса" loading="lazy" class="zoomable" data-zoom="img/proto-1.jpg">
             <span class="proto__tag">Прототип 01</span></div>
           <div class="proto__body">
             <h3>Стеллаж для маркетплейса</h3>
@@ -3154,7 +3137,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
         
         
         <article class="proto">
-          <div class="proto__media"><img src="img/proto-3.jpg" alt="Конструктивные решения" loading="lazy" class="zoomable" data-zoom="img/proto-3.jpg" onclick="openLb('img/proto-3.jpg', 'Система ячеек')">
+          <div class="proto__media"><img src="img/proto-3.jpg" alt="Конструктивные решения" loading="lazy" class="zoomable" data-zoom="img/proto-3.jpg">
             <span class="proto__tag">Прототип 03</span></div>
           <div class="proto__body">
             <h3>Конструктивные решения</h3>
@@ -3164,7 +3147,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
       </div>
 
     <div class="proto-foot">
-      <a class="btn btn--accent" href="#contacts">Обсудить прототип</a>
+      <a class="btn btn--accent" href="#requestBox" data-request="Обсуждение прототипа">Обсудить прототип</a>
     </div>
   </div>
 </section>
@@ -3178,6 +3161,15 @@ html,body{overflow-x:hidden !important;max-width:100%}
       и мобильных систем хранения. Подберём оборудование под вашу нагрузку и площадь.</p>
     </div>
 
+    <div class="crew-assembly">
+      <div class="crew-slot" data-crew="rack"></div>
+      <div class="crew-build"><span id="build-progress">СБОРКА · 0 / 4</span>
+      <h3>Соберите секцию стеллажа</h3>
+      <p id="build-note" aria-live="polite">Поставьте стойки, закрепите балки и проверьте, как погрузчик ставит паллету.</p>
+      <div class="crew-controls"><button id="build-next" type="button">Поставить стойки</button></div>
+      </div>
+    </div>
+    <a class="shift-link" href="#requestBox" data-request="Стеллажи и складская система" id="rackRequest">Подобрать стеллажи →</a>
     <div class="st-grid">
       <article class="st-card">
         <div class="st-card__media">
@@ -3213,6 +3205,12 @@ html,body{overflow-x:hidden !important;max-width:100%}
           и возможность монтажа в несколько ярусов. Под любые нагрузки.</p>
         </div>
       </article>
+    </div>
+  <div class="crew-drop">
+      <div><h3>Куда укатилась шайба?</h3>
+      <p id="drop-note" aria-live="polite">Помогите Палычу. Нажмите на большую шайбу, когда она остановится в углу экрана.</p>
+      </div>
+      <div class="crew-slot" data-crew="drop" tabindex="0" role="button" aria-label="Повторить сцену с шайбой"></div>
     </div>
   </div>
 </section>
@@ -3279,9 +3277,9 @@ html,body{overflow-x:hidden !important;max-width:100%}
     </div>
 
     <div class="sk-grid">
-      <article class="sk-card" data-zoom="img/sketch-5.jpg" tabindex="0" role="button" onclick="openLb('img/sketch-5.jpg', '')">
+      <article class="sk-card" data-zoom="img/sketch-5.jpg" tabindex="0" role="button">
         <div class="sk-card__media">
-          <img src="img/sketch-5.jpg" alt="Эскизный проект холодильного склада" loading="lazy" class="zoomable" data-zoom="img/sketch-5.jpg" onclick="openLb('img/sketch-5.jpg', 'Эскизный проект холодильного склада')">
+          <img src="img/sketch-5.jpg" alt="Эскизный проект холодильного склада" loading="lazy" class="zoomable">
           <span class="sk-card__badge sk-card__badge--navy">Чертёж</span>
         </div>
         <div class="sk-card__body">
@@ -3290,9 +3288,9 @@ html,body{overflow-x:hidden !important;max-width:100%}
         </div>
       </article>
 
-      <article class="sk-card" data-zoom="img/sketch-4.jpg" tabindex="0" role="button" onclick="openLb('img/sketch-4.jpg', '')">
+      <article class="sk-card" data-zoom="img/sketch-4.jpg" tabindex="0" role="button">
         <div class="sk-card__media">
-          <img src="img/sketch-4.jpg" alt="Среднетемпературная камера хранения" loading="lazy" class="zoomable" data-zoom="img/sketch-4.jpg" onclick="openLb('img/sketch-4.jpg', 'Среднетемпературная камера хранения')">
+          <img src="img/sketch-4.jpg" alt="Среднетемпературная камера хранения" loading="lazy" class="zoomable">
           <span class="sk-card__badge sk-card__badge--gold">Реализация</span>
         </div>
         <div class="sk-card__body">
@@ -3301,9 +3299,9 @@ html,body{overflow-x:hidden !important;max-width:100%}
         </div>
       </article>
 
-      <article class="sk-card" data-zoom="img/sketch-3.jpg" tabindex="0" role="button" onclick="openLb('img/sketch-3.jpg', '')">
+      <article class="sk-card" data-zoom="img/sketch-3.jpg" tabindex="0" role="button">
         <div class="sk-card__media">
-          <img src="img/sketch-3.jpg" alt="Схема расстановки оборудования" loading="lazy" class="zoomable" data-zoom="img/sketch-3.jpg" onclick="openLb('img/sketch-3.jpg', 'Схема расстановки оборудования')">
+          <img src="img/sketch-3.jpg" alt="Схема расстановки оборудования" loading="lazy" class="zoomable">
           <span class="sk-card__badge sk-card__badge--blue">Фото</span>
         </div>
         <div class="sk-card__body">
@@ -3312,7 +3310,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
         </div>
       </article>
     </div>
-
+  </div>
 </section>
 
 
@@ -3422,16 +3420,22 @@ html,body{overflow-x:hidden !important;max-width:100%}
 
 
 
-      <div class="form-box">
+      <div class="form-box" id="requestBox" tabindex="-1" aria-labelledby="requestTitle">
 
-        <h3>Оставить заявку</h3>
+        <h3 id="requestTitle">Оставить заявку</h3>
 
-        <form id="contactForm">
+        <form id="contactForm" method="post">
 
           <div class="field">
             <label for="problemType">Ваша задача</label>
-            <select id="problemType" style="width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff">
+            <select id="problemType" name="task" style="width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff">
               <option value="">Выберите, что нужно</option>
+              <option>Выезд инженера на замер</option>
+              <option>Расчёт стоимости камеры</option>
+              <option>Подбор температурного режима</option>
+              <option>Мясокомбинаты и убойные цеха</option>
+              <option>Овоще- и фруктохранилища</option>
+              <option>Обсуждение прототипа</option>
               <option>Нестандартные размеры камеры</option>
               <option>Большая высота или многоуровневый склад</option>
               <option>Особый температурный режим</option>
@@ -3442,23 +3446,37 @@ html,body{overflow-x:hidden !important;max-width:100%}
               <option>Другое — опишу в комментарии</option>
             </select>
           </div>
-          <div class="field"><label for="cname">Имя</label>
+          <div class="lead" id="estimateBlock" hidden>
+            <span id="estimateSummary"></span>
+            <button type="button" data-clear="estimate">Убрать расчёт</button>
+          </div>
+          <div class="lead" id="temperatureBlock" hidden>
+            <span id="temperatureSummary"></span>
+            <button type="button" data-clear="temperature">Убрать режим</button>
+          </div>
 
-            <input id="cname" name="name" type="text" placeholder="Ваше имя" required></div>
+          <div class="field"><label for="cname">Имя</label>
+            <input id="cname" name="name" type="text" autocomplete="name" placeholder="Ваше имя" required></div>
 
           <div class="field"><label for="cphone">Телефон</label>
-
-            <input id="cphone" name="phone" type="tel" inputmode="tel" value="+7 "
-
+            <input id="cphone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
                    placeholder="+7 (___) ___-__-__" required></div>
 
           <div class="field"><label for="comment">Комментарий</label>
+            <textarea id="comment" name="comment" placeholder="Опишите объект, задачу и удобное время для связи"></textarea></div>
 
-            <textarea id="comment" name="comment">Параметры камеры: длина, ширина, высота, температурный режим.</textarea></div>
-
-          <div class="form-send"><button class="btn btn--accent btn--wide" type="submit" data-send="wa">Отправить в WhatsApp</button><button class="btn btn--ghost btn--wide" type="button" id="sendTg" data-send="tg">Отправить в Telegram</button></div>
-
-          <p class="form-note">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+          <div class="form-send">
+            <button class="btn btn--accent btn--wide" type="submit" data-send="wa">Открыть WhatsApp</button>
+            <button class="btn btn--ghost btn--wide" type="submit" id="sendTg" data-send="tg">Открыть Telegram</button>
+          </div>
+          <p class="form-note">Проверьте текст и отправьте заявку в чате. Для Telegram мы также скопируем текст в буфер обмена.</p>
+          <p class="form-note">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности.</p>
+          <div id="messageHelp" class="field" hidden>
+            <p class="lead" id="sendStatus" role="status"></p>
+            <a id="openChat" target="_blank" rel="noopener noreferrer">Открыть чат</a>
+            <label for="messageDraft">Текст заявки для копирования</label>
+            <textarea id="messageDraft" readonly></textarea>
+          </div>
 
         </form>
 
@@ -3534,6 +3552,9 @@ html,body{overflow-x:hidden !important;max-width:100%}
 <!-- ================= ПЛАВАЮЩИЕ КНОПКИ ================= -->
 
 <div class="float">
+  <button type="button" class="ask-master" aria-label="Вопросы" aria-haspopup="dialog" aria-controls="master-questions" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v13H10l-6 5zM9.5 8a2.5 2.5 0 1 1 4 2c-1 .6-1.5 1-1.5 1.5M12 14h.01"/></svg>
+  </button>
 
   <a class="float__call" href="tel:+79372934728" aria-label="Позвонить">
 
@@ -3557,30 +3578,6 @@ html,body{overflow-x:hidden !important;max-width:100%}
 
 
 
-<!-- ================= МОДАЛЬНОЕ ОКНО ЗАЯВКИ ================= -->
-
-
-
-
-
-<!-- ================= МОДАЛЬНОЕ ОКНО СЕРТИФИКАТА ================= -->
-
-<div class="modal" id="certModal">
-
-  <div class="modal__box" style="width:min(680px,100%)">
-
-    <button class="modal__close" data-cert-close aria-label="Закрыть">×</button>
-
-    <img src="img/cert.jpg" alt="Сертификат официального дилера" style="width:100%">
-
-    <p style="margin-top:12px;font-size:13px">Дилерский сертификат ПХСК · завод «Технологии холода»</p>
-
-  </div>
-
-</div>
-
-
-
 <script>
 
 (function(){
@@ -3592,24 +3589,28 @@ html,body{overflow-x:hidden !important;max-width:100%}
   /* ---------- меню на телефоне ---------- */
 
   var burger = document.getElementById("burger");
-
   var mobileNav = document.getElementById("mobileNav");
-
-  if (burger) {
-
-    burger.addEventListener("click", function(){
-
-      mobileNav.classList.toggle("is-open");
-
-    });
-
-    mobileNav.querySelectorAll("a").forEach(function(a){
-
-      a.addEventListener("click", function(){ mobileNav.classList.remove("is-open"); });
-
-    });
-
+  function toggleMenu(open){
+    mobileNav.classList.toggle("is-open", open);
+    burger.setAttribute("aria-expanded", String(open));
   }
+  burger.addEventListener("click", function(){
+    toggleMenu(!mobileNav.classList.contains("is-open"));
+  });
+  document.addEventListener("click", function(e){
+    if (!burger.contains(e.target) && (!mobileNav.contains(e.target) || e.target.closest("a"))) {
+      toggleMenu(false);
+    }
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && mobileNav.classList.contains("is-open")){
+      toggleMenu(false);
+      burger.focus();
+    }
+  });
+  window.addEventListener("resize", function(){
+    if (window.innerWidth >= 1024) toggleMenu(false);
+  });
 
 
 
@@ -3620,12 +3621,13 @@ html,body{overflow-x:hidden !important;max-width:100%}
   var cards = document.querySelectorAll("#gallery .card");
 
   tabs.forEach(function(tab){
+    tab.setAttribute("aria-pressed", String(tab.classList.contains("is-active")));
 
     tab.addEventListener("click", function(){
 
-      tabs.forEach(function(t){ t.classList.remove("is-active"); });
+      tabs.forEach(function(t){ t.classList.remove("is-active"); t.setAttribute("aria-pressed", "false"); });
 
-      tab.classList.add("is-active");
+      tab.classList.add("is-active"); tab.setAttribute("aria-pressed", "true");
 
       var f = tab.getAttribute("data-filter");
 
@@ -3650,12 +3652,13 @@ html,body{overflow-x:hidden !important;max-width:100%}
   var panes = document.querySelectorAll(".pane");
 
   markers.forEach(function(m){
+    m.setAttribute("aria-pressed", String(m.classList.contains("is-active")));
 
     m.addEventListener("click", function(){
 
-      markers.forEach(function(x){ x.classList.remove("is-active"); });
+      markers.forEach(function(x){ x.classList.remove("is-active"); x.setAttribute("aria-pressed", "false"); });
 
-      m.classList.add("is-active");
+      m.classList.add("is-active"); m.setAttribute("aria-pressed", "true");
 
       var id = m.getAttribute("data-pane");
 
@@ -3668,185 +3671,9 @@ html,body{overflow-x:hidden !important;max-width:100%}
     });
 
   });
-
-
-
-  /* ---------- модальные окна ---------- */
-
-  var modal = document.getElementById("modal");
-
-  var certModal = document.getElementById("certModal");
-
-  function open(el){ el.classList.add("is-open"); document.body.style.overflow = "hidden"; }
-
-  function close(el){ el.classList.remove("is-open"); document.body.style.overflow = ""; }
-
-
-
-  document.querySelectorAll("[]").forEach(function(btn){
-
-    btn.addEventListener("click", function(e){
-
-      e.preventDefault();
-
-      document.getElementById("modalForm").style.display = "block";
-
-      document.getElementById("modalOk").classList.remove("is-on");
-
-      open(modal);
-
-    });
-
-  });
-
-  document.querySelectorAll("[data-modal-close]").forEach(function(btn){
-
-    btn.addEventListener("click", function(){ close(modal); });
-
-  });
-
-  document.querySelectorAll("[data-cert-open]").forEach(function(btn){
-
-    btn.addEventListener("click", function(){ open(certModal); });
-
-  });
-
-  document.querySelectorAll("[data-cert-close]").forEach(function(btn){
-
-    btn.addEventListener("click", function(){ close(certModal); });
-
-  });
-
-  [modal, certModal].forEach(function(m){
-
-    m.addEventListener("click", function(e){ if (e.target === m) close(m); });
-
-  });
-
-  document.addEventListener("keydown", function(e){
-
-    if (e.key === "Escape"){ close(modal); close(certModal); }
-
-  });
-
-
-
-  /* ---------- маска телефона ---------- */
-
-  var phone = document.getElementById("phone");
-
-  function onlyDigits(v){ return (v || "").replace(/\D/g, ""); }
-
-  function build(d){
-
-    if (d.charAt(0) === "8") d = "7" + d.slice(1);
-
-    if (d === "") return "+7 ";
-
-    if (d.charAt(0) !== "7") d = "7" + d;
-
-    d = d.slice(0, 11);
-
-    var out = "+7";
-
-    if (d.length > 1) out += " (" + d.slice(1, 4);
-
-    if (d.length >= 4) out += ") " + d.slice(4, 7);
-
-    if (d.length >= 7) out += "-" + d.slice(7, 9);
-
-    if (d.length >= 9) out += "-" + d.slice(9, 11);
-
-    return out;
-
-  }
-
-  function reformat(){
-
-    var caret = phone.selectionStart || 0;
-
-    var left = onlyDigits(phone.value.slice(0, caret)).length;
-
-    var next = build(onlyDigits(phone.value));
-
-    phone.value = next;
-
-    var pos = 0, seen = 0;
-
-    while (pos < next.length && seen < left){
-
-      if (/\d/.test(next.charAt(pos))) seen++;
-
-      pos++;
-
-    }
-
-    try { phone.setSelectionRange(pos, pos); } catch(e) {}
-
-  }
-
-  if (phone){
-
-    phone.addEventListener("input", reformat);
-
-    phone.addEventListener("focus", function(){ if (!phone.value || phone.value === "+7") phone.value = "+7 "; reformat(); });
-
-    phone.addEventListener("keydown", function(e){
-
-      if (e.key === "Backspace" && (phone.selectionStart || 0) <= 3) e.preventDefault();
-
-    });
-
-  }
-
-
-
-  /* ---------- отправка формы (прототип) ---------- */
-
-  var form = document.getElementById("leadForm");
-
-  if (form){
-
-    form.addEventListener("submit", function(e){
-
-      e.preventDefault();
-
-      document.getElementById("modalForm").style.display = "none";
-
-      document.getElementById("modalOk").classList.add("is-on");
-
-    });
-
-  }
-
 })();
 
 </script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 <script>
 (function(){
@@ -3868,7 +3695,8 @@ html,body{overflow-x:hidden !important;max-width:100%}
     requestAnimationFrame(step);
   }
 
-  if (!("IntersectionObserver" in window)){
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    document.querySelectorAll("[data-reveal]").forEach(function(el){ el.classList.add("is-in"); });
     counters.forEach(function(el){
       el.textContent = el.getAttribute("data-count") + (el.getAttribute("data-suffix") || "");
     });
@@ -3889,10 +3717,6 @@ html,body{overflow-x:hidden !important;max-width:100%}
     document.querySelectorAll("[data-reveal]").forEach(function(el){ io.observe(el); });
   }
 
-  /* если анимации отключены — сразу показываем */
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    document.querySelectorAll("[data-reveal]").forEach(function(el){ el.classList.add("is-in"); });
-  }
 })();
 </script>
 
@@ -3919,11 +3743,11 @@ html,body{overflow-x:hidden !important;max-width:100%}
 })();
 </script>
 
-<div class="lb" id="lightbox" aria-hidden="true">
-  <div class="lb__veil" data-lb-close onclick="closeLb()"></div>
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" aria-hidden="true">
+  <div class="lb__veil" data-lb-close></div>
+  <button class="lb__close" type="button" data-lb-close aria-label="Закрыть">×</button>
   <figure class="lb__box">
-    <button class="lb__close" data-lb-close aria-label="Закрыть" onclick="closeLb()">×</button>
-    <img id="lbImage" src="" alt="">
+    <img id="lbImage" alt="">
     <figcaption id="lbCaption"></figcaption>
   </figure>
 </div>
@@ -3931,38 +3755,51 @@ html,body{overflow-x:hidden !important;max-width:100%}
 <script>
 (function(){
   var lb = document.getElementById("lightbox");
-  if (!lb) return;
   var img = document.getElementById("lbImage");
   var cap = document.getElementById("lbCaption");
+  var closeBtn = lb.querySelector("button");
+  var trigger, previousOverflow;
 
-  function open(src, title){
-    img.src = src;
-    cap.textContent = title || "";
+  function open(el){
+    trigger = el;
+    previousOverflow = document.body.style.overflow;
+    var heading = el.querySelector("h3");
+    img.src = el.id === 'cardPhoto' ? el.src : el.dataset.zoom;
+    img.alt = el.alt || (heading ? heading.textContent : "Фотография объекта");
+    cap.textContent = img.alt;
     lb.classList.add("is-open");
-    lb.setAttribute("aria-hidden","false");
+    lb.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    closeBtn.focus({preventScroll:true});
   }
   function close(){
+    if (!trigger) return;
     lb.classList.remove("is-open");
-    lb.setAttribute("aria-hidden","true");
-    document.body.style.overflow = "";
+    document.body.style.overflow = previousOverflow;
+    trigger.focus({preventScroll:true});
+    trigger = null;
+    lb.setAttribute("aria-hidden", "true");
   }
-
   document.querySelectorAll("[data-zoom]").forEach(function(card){
-    var src = card.getAttribute("data-zoom");
-    var titleEl = card.querySelector("h3");
-    var title = titleEl ? titleEl.textContent : "";
-    card.addEventListener("click", function(){ open(src, title); });
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-haspopup", "dialog");
+    card.addEventListener("click", function(){ open(card); });
     card.addEventListener("keydown", function(e){
-      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); open(src, title); }
+      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); open(card); }
     });
   });
-
   lb.querySelectorAll("[data-lb-close]").forEach(function(el){
     el.addEventListener("click", close);
   });
   document.addEventListener("keydown", function(e){
+    if (!trigger) return;
     if (e.key === "Escape") close();
+    if (e.key === "Tab"){
+      e.preventDefault();
+      var buttons = [closeBtn].concat(Array.from(lb.querySelectorAll('#work-tools button')).filter(function(b){ return b.getClientRects().length; }));
+      buttons[(buttons.indexOf(document.activeElement)+(e.shiftKey?-1:1)+buttons.length)%buttons.length].focus();
+    }
   });
 })();
 </script>
@@ -4036,8 +3873,6 @@ html,body{overflow-x:hidden !important;max-width:100%}
     p.innerHTML = "<b>" + d.n + "</b><span>" + d.r + "</span>";
     p.setAttribute("aria-label", d.n + ", " + d.r);
     p.addEventListener("click", function(){ set(i); });
-    p.addEventListener("focus", function(){ set(i); });
-    p.addEventListener("touchstart", function(){ set(i); }, {passive:true});
     names.appendChild(p);
     pills.push(p);
 
@@ -4045,8 +3880,6 @@ html,body{overflow-x:hidden !important;max-width:100%}
     h.type = "button";
     h.className = "temp-hbtn";
     h.innerHTML = "<b>" + d.n + "</b><span>" + d.r + "</span>";
-    h.addEventListener("click", function(){ set(i); });
-    h.addEventListener("touchstart", function(){ set(i); }, {passive:true});
     h.addEventListener("click", function(){ set(i); });
     horiz.appendChild(h);
     buttons.push(h);
@@ -4065,13 +3898,17 @@ html,body{overflow-x:hidden !important;max-width:100%}
     elRange.textContent = d.r;
     elText.textContent = d.t;
     badge.textContent = d.n;
-    if (photo.getAttribute("src") !== d.img){
-      photo.style.opacity = 0;
-      setTimeout(function(){ photo.src = d.img; photo.style.opacity = 1; }, 120);
+    photo.alt = d.n;
+    if (photo.getAttribute("src") !== d.img) photo.src = d.img;
+    var hBand = document.getElementById("hBand");
+    if (hBand){
+      hBand.style.left = a / 6 + "%";
+      hBand.style.width = (b - a) / 6 + "%";
+      hBand.classList.add("is-on");
     }
 
-    pills.forEach(function(el, k){ el.classList.toggle("is-on", k === i); });
-    buttons.forEach(function(el, k){ el.classList.toggle("is-on", k === i); });
+    pills.forEach(function(el, k){ el.classList.toggle("is-on", k === i); el.setAttribute("aria-pressed", String(k === i)); });
+    buttons.forEach(function(el, k){ el.classList.toggle("is-on", k === i); el.setAttribute("aria-pressed", String(k === i)); });
     markers.forEach(function(el, k){ el.classList.toggle("is-on", k === i); });
     lines.forEach(function(el, k){ el.classList.toggle("is-on", k === i); });
   }
@@ -4080,291 +3917,6 @@ html,body{overflow-x:hidden !important;max-width:100%}
 })();
 </script>
 
-
-<audio id="bgMusic" src="melody.mp3" loop preload="auto" playsinline></audio>
-
-
-
-<script>
-(function(){
-  "use strict";
-  var form = document.getElementById("contactForm");
-  if (!form) return;
-
-  var btnWa = form.querySelector('[data-send="wa"]');
-  var btnTg = document.getElementById("sendTg");
-  var phoneEl = document.getElementById("cphone");
-
-  function value(id){
-    var el = document.getElementById(id);
-    return el ? (el.value || "").trim() : "";
-  }
-
-  function buildText(){
-    var name = value("cname");
-    var phone = value("cphone");
-    var task = value("problemType");
-    var comment = value("comment");
-
-    return "Здравствуйте! Заявка с сайта ПХСК холод.\n" +
-           "Имя: " + (name || "не указано") + "\n" +
-           "Телефон: " + (phone || "не указан") + "\n" +
-           "Задача: " + (task || "не выбрана") + "\n" +
-           (comment ? "\n" + comment : "");
-  }
-
-  function validPhone(){
-    var digits = (phoneEl && phoneEl.value ? phoneEl.value : "").replace(/\D/g, "");
-    if (digits.length >= 11) return true;
-    if (phoneEl){
-      phoneEl.style.borderColor = "#E05252";
-      phoneEl.focus();
-    }
-    hint("Укажите номер телефона полностью");
-    return false;
-  }
-
-  function hint(msg){
-    var box = document.createElement("div");
-    box.className = "send-hint";
-    box.textContent = msg;
-    document.body.appendChild(box);
-    setTimeout(function(){ box.remove(); }, 4000);
-  }
-
-  function sendWa(e){
-    if (e) e.preventDefault();
-    if (!validPhone()) return;
-    var url = "https://wa.me/79625631924?text=" + encodeURIComponent(buildText());
-    window.open(url, "_blank");
-
-    if (btnWa){
-      var old = btnWa.textContent;
-      btnWa.textContent = "Заявка сформирована";
-      btnWa.disabled = true;
-      setTimeout(function(){ btnWa.textContent = old; btnWa.disabled = false; }, 4000);
-    }
-  }
-
-  form.addEventListener("submit", sendWa);
-  if (btnWa) btnWa.addEventListener("click", sendWa);
-
-  if (btnTg){
-    btnTg.addEventListener("click", function(e){
-      e.preventDefault();
-      if (!validPhone()) return;
-      var text = buildText();
-      function open(){
-        window.open("https://t.me/+79625631924", "_blank");
-        hint("Текст скопирован — вставьте его в чат");
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(open).catch(open);
-      } else { open(); }
-    });
-  }
-
-  /* телефон: не даём стереть код страны */
-  if (phoneEl){
-    phoneEl.addEventListener("focus", function(){
-      if (!phoneEl.value || phoneEl.value === "+7") phoneEl.value = "+7 ";
-    });
-  }
-})();
-</script>
-
-
-
-
-
-<script>
-(function(){
-  var scale = document.getElementById("tempHScale");
-  if (!scale) return;
-  var band = document.getElementById("hBand");
-  var horiz = document.getElementById("tempHoriz");
-  if (!band || !horiz) return;
-
-  var RANGES = {
-    "Цветы": [8, 2],
-    "Фармацевтика": [8, 2],
-    "Молочная продукция": [6, 2],
-    "Овощи и фрукты": [4, 0],
-    "Мясо охлаждённое": [2, -2],
-    "Заморозка мяса и рыбы": [-18, -25],
-    "Мороженое": [-25, -30],
-    "Шоковая заморозка": [-35, -40]
-  };
-
-  function pct(t){ return (10 - t) / 50 * 100; }
-
-  function show(name){
-    var r = RANGES[name];
-    if (!r) return;
-    var a = Math.min(pct(r[0]), pct(r[1]));
-    var b = Math.max(pct(r[0]), pct(r[1]));
-    band.style.left = a + "%";
-    band.style.width = Math.max(b - a, 5) + "%";
-    band.classList.add("is-on");
-  }
-
-  function fromBtn(btn){
-    var b = btn.querySelector("b");
-    if (b) show(b.textContent.trim());
-  }
-
-  horiz.addEventListener("click", function(e){
-    var btn = e.target.closest(".temp-hbtn");
-    if (btn) fromBtn(btn);
-  });
-  horiz.querySelectorAll(".temp-hbtn").forEach(function(btn){
-    btn.addEventListener("touchstart", function(){ fromBtn(btn); }, {passive:true});
-  });
-
-  var first = horiz.querySelector(".temp-hbtn");
-  if (first) fromBtn(first);
-})();
-</script>
-
-
-
-
-
-<script>
-(function(){
-  "use strict";
-  var room = document.getElementById("room");
-  var panel = document.querySelector(".calc-panel");
-  if (!room || !panel) return;
-
-  var host = document.createElement("div");
-  host.className = "doors3d";
-  host.id = "doors3d";
-  room.appendChild(host);
-
-  var note = document.createElement("p");
-  note.className = "doors-note";
-  note.id = "doorsNote";
-  var stepper = panel.querySelector(".stepper");
-  if (stepper) stepper.parentNode.insertBefore(note, stepper.nextSibling);
-
-  /* правило: одна дверь на каждые 1.5 м длины, от 1 до 6 */
-  var STEP_M = 1.5;
-
-  function length(){
-    var el = document.getElementById("range-length");
-    return el ? parseFloat(el.value) : 5;
-  }
-
-  function maxDoors(){
-    return Math.max(1, Math.min(6, Math.floor(length() / STEP_M)));
-  }
-
-  function state(){
-    var t = panel.querySelector(".door-type.is-on");
-    var c = document.getElementById("doorCount");
-    return {
-      type: t ? t.getAttribute("data-type") : "hinged",
-      count: c ? parseInt(c.textContent, 10) || 1 : 1
-    };
-  }
-
-  function clamp(){
-    var c = document.getElementById("doorCount");
-    if (!c) return;
-    var max = maxDoors();
-    if (parseInt(c.textContent, 10) > max){
-      c.textContent = max;
-      c.dispatchEvent(new Event("change"));
-    }
-    if (note){
-      note.textContent = "На " + length().toLocaleString("ru-RU") + " м длины — до " +
-        max + " " + (max === 1 ? "двери" : "дверей");
-    }
-  }
-
-  function build(){
-    var s = state();
-    var n = Math.max(1, Math.min(maxDoors(), s.count));
-    host.innerHTML = "";
-
-    var wall = parseFloat(getComputedStyle(room).getPropertyValue("--bw")) || 300;
-    var step = wall / n;
-    var doorW = Math.min(48, step * 0.62);
-
-    for (var i = 0; i < n; i++){
-      var d = document.createElement("div");
-      d.className = "door-unit" + (s.type === "sliding" ? " is-sliding" : "");
-      d.style.width = doorW + "px";
-      d.style.height = (s.type === "sliding" ? 100 : 96) + "%";
-      host.appendChild(d);
-    }
-  }
-
-  function refresh(){
-    clamp();
-    build();
-  }
-
-  panel.addEventListener("click", function(e){
-    if (e.target.closest(".door-type")){ setTimeout(build, 0); }
-    if (e.target.closest(".stepper__btn")){ setTimeout(refresh, 0); }
-  });
-
-  var range = document.getElementById("range-length");
-  if (range) range.addEventListener("input", refresh);
-
-  refresh();
-  setTimeout(refresh, 400);
-})();
-</script>
-
-
-<script>
-(function(){
-  "use strict";
-  var room = document.getElementById("room");
-  var wrapper = document.getElementById("cameraWrapper");
-  var scene = document.querySelector(".scene");
-  var L = document.getElementById("range-length");
-  var Wd = document.getElementById("range-width");
-  var H = document.getElementById("range-height");
-  if (!room || !L) return;
-
-  var BASE = { l: 5, h: 3, w: 4 };
-  var PX = { l: 300, h: 180, w: 240 };
-  var ax = 20 * Math.PI / 180, ay = 35 * Math.PI / 180;
-
-  function fit(){
-    var l = parseFloat(L.value), w = parseFloat(Wd.value), h = parseFloat(H.value);
-    var sx = l / BASE.l, sy = h / BASE.h, sz = w / BASE.w;
-
-    var Wp = PX.l * sx * Math.cos(ay) + PX.w * sz * Math.sin(ay);
-    var Hp = PX.h * sy * Math.cos(ax) + (PX.l * sx * Math.sin(ay) + PX.w * sz * Math.cos(ay)) * Math.sin(ax);
-
-    var boxW = (scene && scene.clientWidth) || 600;
-    var boxH = (scene && scene.clientHeight) || 470;
-
-    var k = Math.min(boxW * 0.82 / Wp, boxH * 0.74 / Hp);
-    k = Math.max(0.02, Math.min(1, k));
-
-    var fx = sx * k, fy = sy * k, fz = sz * k;
-    room.style.transform = "rotateX(-20deg) rotateY(-35deg) scale3d(" +
-      fx.toFixed(4) + "," + fy.toFixed(4) + "," + fz.toFixed(4) + ")";
-    room.style.setProperty("--scale-x", fx.toFixed(4));
-    room.style.setProperty("--scale-y", fy.toFixed(4));
-    room.style.setProperty("--scale-z", fz.toFixed(4));
-    if (wrapper) wrapper.style.transform = "scale(1)";
-  }
-
-  [L, Wd, H].forEach(function(el){ if (el) el.addEventListener("input", fit); });
-  window.addEventListener("resize", fit);
-  document.querySelector(".calc-panel").addEventListener("click", function(){ setTimeout(fit, 0); });
-  fit();
-  setTimeout(fit, 300);
-  setTimeout(fit, 900);
-})();
-</script>
 <script>
 (function(){
   "use strict";
@@ -4384,9 +3936,10 @@ html,body{overflow-x:hidden !important;max-width:100%}
   var elPrice = document.getElementById("res-price");
   var note = document.getElementById("doorsNote");
   var countEl = document.getElementById("doorCount");
-  var comment = document.getElementById("comment");
+  var fixButton = document.getElementById("btn-fix-calc");
 
   var RATE = 15000;
+  var measuring = null, retractTimer;
   var NS = "http://www.w3.org/2000/svg";
   var A = Math.PI / 6, COS = Math.cos(A), SIN = Math.sin(A);
 
@@ -4505,6 +4058,23 @@ html,body{overflow-x:hidden !important;max-width:100%}
     line(P(0,0,w+d), P(0,h,w+d), "#1E5A8A", 1.2);
     text(P(-0.5,h/2,w+d), fmt(h, (h % 1 ? 1 : 0)) + " м", 17);
 
+    if(measuring && !document.body.classList.contains('crew-off')){
+      var axis = measuring===L ? [P(0,0,w),P(l,0,w),l] :
+                 measuring===Wd ? [P(l,0,0),P(l,0,w),w] : [P(0,0,w),P(0,h,w),h];
+      var dx=axis[1][0]-axis[0][0],dy=axis[1][1]-axis[0][1];
+      var len=Math.hypot(dx,dy), meters=axis[2];
+      var tape=document.createElementNS(NS,'g');
+      tape.setAttribute('class','measure-edge');
+      tape.setAttribute('transform','translate('+axis[0].join(' ')+') rotate('+(Math.atan2(dy,dx)*180/Math.PI)+')');
+      var ticks='';
+      var inc=len/meters>28?.25:len/meters>10?.5:len/meters>4?1:2;
+      for(var m=0;m<=meters;m+=inc)ticks+='M'+(len*m/meters).toFixed(2)+' -6v'+(m%1===0?8:4);
+      tape.innerHTML='<rect y="-7" height="14" width="'+len+'" fill="#ffca42" stroke="#674118"/>'+
+        '<path d="'+ticks+'" stroke="#332919" stroke-width="1.25"/><path d="M0 -10v20" stroke="#374759" stroke-width="4"/>'+
+        '<g transform="translate('+len+' 0)"><rect x="-13" y="-13" width="26" height="26" rx="5" fill="#16293c"/>'+
+        '<circle r="8" fill="#ffb629"/><circle r="4" fill="#25364b"/></g>';
+      svg.appendChild(tape);
+    }
     /* расчёты */
     var walls = 2*(l*h) + 2*(w*h);
     var ceil = l*w;
@@ -4526,12 +4096,10 @@ html,body{overflow-x:hidden !important;max-width:100%}
     if (note) note.textContent = "На " + fmt(l) + " м длины — до " + maxDoors + " " +
       (maxDoors === 1 ? "двери" : "дверей");
 
-    if (comment){
-      comment.value = "Параметры камеры: длина " + fmt(l) + " м, ширина " + fmt(w) +
-        " м, высота " + fmt(h, (h % 1 ? 1 : 0)) + " м. Объём " + fmt(vol,1) +
-        " м³, площадь панелей " + fmt(walls+ceil,1) + " м². Двери: " +
-        (type === "sliding" ? "откатная" : "распашная") + " ×" + count + ".";
-    }
+    fixButton.dataset.summary = "Камера " + fmt(l) + " × " + fmt(w) + " × " +
+      fmt(h, h % 1 ? 1 : 0) + " м. Объём " + fmt(vol, 1) + " м³, площадь панелей " +
+      fmt(walls + ceil, 1) + " м². Двери " + (type === "sliding" ? "откатные" : "распашные") +
+      ", " + count + " шт. Ориентировочная стоимость " + elPrice.textContent + ".";
   }
 
   function clampDoors(){
@@ -4542,6 +4110,13 @@ html,body{overflow-x:hidden !important;max-width:100%}
   [L, Wd, H].forEach(function(el){
     if (!el) return;
     el.addEventListener("input", function(){
+      measuring=el;
+      clearTimeout(retractTimer);
+      retractTimer=setTimeout(function(){
+        measuring=null;
+        var old=svg.querySelector('.measure-edge');
+        if(old)old.remove();
+      },1650);
       clampDoors(); draw();
       el.style.setProperty("--fill", ((el.value-el.min)/(el.max-el.min)*100) + "%");
     });
@@ -4570,84 +4145,6 @@ html,body{overflow-x:hidden !important;max-width:100%}
 })();
 </script>
 
-  <button class="mp__mute" id="mpMute" type="button" aria-label="Выключить звук">
-    <svg class="mp__icon mp__icon--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 8.5a5 5 0 0 1 0 7"/></svg>
-    <svg class="mp__icon mp__icon--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
-  </button>
-</div>
-
-
-
-<button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Включить звук">
-  <svg class="sb-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 8.5a5 5 0 0 1 0 7"/></svg>
-  <svg class="sb-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
-</button>
-
-<script>
-(function(){
-  "use strict";
-  var audio = document.getElementById("bgMusic");
-  var btn = document.getElementById("soundBtn");
-  if (!audio || !btn) return;
-
-  var KEY = "phsk-sound";
-  var LEVEL = 0.06;
-  var ctx = null, gain = null, wired = false;
-
-  function paint(on){
-    btn.classList.toggle("is-on", on);
-    btn.setAttribute("aria-pressed", on ? "true" : "false");
-    btn.setAttribute("aria-label", on ? "Выключить звук" : "Включить звук");
-  }
-
-  function ensure(){
-    if (!wired){
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (AC){
-        ctx = new AC();
-        try {
-          var src = ctx.createMediaElementSource(audio);
-          gain = ctx.createGain();
-          gain.gain.value = LEVEL;
-          src.connect(gain);
-          gain.connect(ctx.destination);
-        } catch(e){ /* уже подключён — играем напрямую */ }
-      }
-      wired = true;
-    }
-    if (ctx && ctx.state === "suspended") { ctx.resume(); }
-  }
-
-  audio.muted = true;
-  audio.loop = true;
-  paint(false);
-
-  btn.addEventListener("click", function(e){
-    e.preventDefault();
-    e.stopPropagation();
-
-    if (audio.muted){
-      ensure();
-      if (gain) gain.gain.value = LEVEL;
-      audio.muted = false;
-      audio.volume = 1;
-      var p = audio.play();
-      if (p && p.catch) p.catch(function(){});
-      paint(true);
-      try { localStorage.setItem(KEY, "on"); } catch(err){}
-    } else {
-      audio.muted = true;
-      if (gain) gain.gain.value = 0;
-      audio.pause();
-      paint(false);
-      try { localStorage.setItem(KEY, "off"); } catch(err){}
-    }
-  });
-})();
-</script>
-
-
-
 <script>
 if ("serviceWorker" in navigator){
   window.addEventListener("load", function(){
@@ -4658,24 +4155,143 @@ if ("serviceWorker" in navigator){
 
 <script>
 (function(){
-  var btn = document.getElementById("btn-fix-calc");
-  var target = document.getElementById("contacts");
+  "use strict";
+  var form = document.getElementById("contactForm");
+  var box = document.getElementById("requestBox");
+  var task = document.getElementById("problemType");
+  var name = document.getElementById("cname");
+  var phone = document.getElementById("cphone");
   var comment = document.getElementById("comment");
-  if (!btn) return;
+  var fix = document.getElementById("btn-fix-calc");
+  var help = document.getElementById("messageHelp");
+  var draft = document.getElementById("messageDraft");
+  var status = document.getElementById("sendStatus");
+  var chat = document.getElementById("openChat");
+  var version = 0;
+  var temperatureChosen = false;
+  var calculateTask = "Расчёт стоимости камеры";
+  var modeTask = "Подбор температурного режима";
 
-  btn.addEventListener("click", function(e){
-    e.preventDefault();
-    if (target){
-      target.scrollIntoView({behavior:"smooth", block:"start"});
-    }
-    setTimeout(function(){
-      if (comment){
-        comment.focus({preventScroll:true});
-        comment.style.transition = "box-shadow .4s ease";
-        comment.style.boxShadow = "0 0 0 3px rgba(245,179,1,.55)";
-        setTimeout(function(){ comment.style.boxShadow = ""; }, 1800);
+  function resetDraft(){
+    version++;
+    help.hidden = true;
+    draft.value = "";
+    chat.removeAttribute("href");
+    status.textContent = "";
+  }
+  function attach(id, text){
+    document.getElementById(id + "Summary").textContent = text;
+    document.getElementById(id + "Block").hidden = !text;
+    resetDraft();
+  }
+  function mode(){
+    return document.getElementById("cardName").textContent + " " +
+           document.getElementById("cardRange").textContent;
+  }
+  function showForm(){
+    box.focus({preventScroll:true});
+    box.scrollIntoView({block:"start"});
+  }
+  form.querySelectorAll("[data-clear]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.dataset.clear;
+      if (id === "temperature") temperatureChosen = false;
+      attach(id, "");
+      task.focus({preventScroll:true});
+    });
+  });
+  document.getElementById("temperature").addEventListener("click", function(e){
+    if (e.target.closest(".temp-pill, .temp-hbtn")) temperatureChosen = true;
+  });
+  document.querySelectorAll("[data-request]").forEach(function(link){
+    link.addEventListener("click", function(e){
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      task.value = link.dataset.request;
+      if (task.value === modeTask){
+        temperatureChosen = true;
+        attach("temperature", mode());
+      } else {
+        temperatureChosen = false;
+        attach("estimate", "");
+        attach("temperature", "");
       }
-    }, 500);
+      showForm();
+    });
+  });
+  fix.addEventListener("click", function(){
+    var price = document.getElementById("res-price").textContent;
+    task.value = calculateTask;
+    attach("estimate", fix.dataset.summary);
+    if (temperatureChosen) attach("temperature", mode());
+    document.dispatchEvent(new CustomEvent('phsk:estimate', {detail:{price:price}}));
+    showForm();
+  });
+  task.addEventListener("change", function(){
+    if (task.value !== calculateTask && task.value !== modeTask){
+      attach("estimate", "");
+      attach("temperature", "");
+      temperatureChosen = false;
+    }
+    resetDraft();
+  });
+  function formattedPhone(){
+    var raw = phone.value.trim();
+    if (!/^\+?[\d\s()\-]+$/.test(raw)) return "";
+    var digits = raw.replace(/\D/g, "");
+    if (digits.length === 10 && raw[0] !== "+") digits = "7" + digits;
+    if (!/^[78]\d{10}$/.test(digits) || (raw[0] === "+" && digits[0] !== "7")) return "";
+    return "+7 (" + digits.slice(1,4) + ") " + digits.slice(4,7) + "-" +
+      digits.slice(7,9) + "-" + digits.slice(9);
+  }
+  phone.addEventListener("blur", function(){
+    phone.value = formattedPhone() || phone.value;
+  });
+  form.addEventListener("input", function(){
+    phone.setCustomValidity("");
+    name.setCustomValidity("");
+    resetDraft();
+  });
+  draft.addEventListener("focus", function(){ draft.select(); });
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var number = formattedPhone();
+    name.setCustomValidity(name.value.trim() ? "" : "Укажите имя");
+    phone.setCustomValidity(number ? "" : "Укажите телефон в формате +7 (999) 123-45-67");
+    if (!form.reportValidity()) return;
+    phone.value = number;
+    var text = [
+      "Здравствуйте! Заявка с сайта ПХСК Холод.",
+      "Имя: " + name.value.trim(),
+      "Телефон: " + number,
+      task.value && "Задача: " + task.value,
+      document.getElementById("estimateSummary").textContent,
+      document.getElementById("temperatureSummary").textContent,
+      comment.value.trim()
+    ].filter(Boolean).join("\n");
+    var telegram = e.submitter && e.submitter.dataset.send === "tg";
+    var target = telegram ? "https://t.me/+79625631924" : "https://wa.me/79625631924";
+    var url = target + "?text=" + encodeURIComponent(text);
+    var attempt = ++version;
+    draft.value = text;
+    chat.textContent = "Открыть чат в " + (telegram ? "Telegram" : "WhatsApp");
+    chat.href = url;
+    help.hidden = false;
+    status.textContent = "Проверьте текст в чате и нажмите «Отправить». Если текст не появился, скопируйте его ниже.";
+    if (telegram){
+      function copyFailed(){
+        if (attempt === version) status.textContent = "Не удалось скопировать текст автоматически. Скопируйте его ниже и отправьте в чате.";
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(function(){
+            if (attempt === version) status.textContent = "Текст скопирован. Если в чате пусто, вставьте его и нажмите «Отправить».";
+          }, copyFailed);
+        } else copyFailed();
+      } catch (error){ copyFailed(); }
+    }
+    // Ссылка и текст остаются доступны, если браузер заблокировал новую вкладку.
+    window.open(url, "_blank", "noopener,noreferrer");
   });
 })();
 </script>
@@ -4693,50 +4309,25 @@ if ("serviceWorker" in navigator){
   window.addEventListener("load", pad);
 })();
 </script>
-<script>
-/* фото открыто — фоновая музыка молчит, при закрытии возвращается */
-(function () {
-  var music = document.getElementById("bgMusic");
-  var lb = document.getElementById("lightbox");
-  if (!music || !lb) return;
-  var opened = false;
-  var wasMuted = true;
-
-  function isOpen() {
-    return lb.classList.contains("is-open") && lb.style.display !== "none";
-  }
-
-  function sync() {
-    var open = isOpen();
-    if (open === opened) return;
-    opened = open;
-    if (open) {
-      wasMuted = music.muted;
-      music.muted = true;
-    } else {
-      music.muted = wasMuted;
-      if (!wasMuted && music.paused) {
-        var p = music.play();
-        if (p && p.catch) p.catch(function () {});
-      }
-      /* страховка: если звук не вернулся сам — пробуем ещё раз */
-      setTimeout(function () {
-        if (!wasMuted && music.paused) {
-          var q = music.play();
-          if (q && q.catch) q.catch(function () {});
-        }
-      }, 350);
-    }
-  }
-
-  if (window.MutationObserver) {
-    new MutationObserver(sync).observe(lb, {
-      attributes: true, attributeFilter: ["class", "style"]
-    });
-  }
-  sync();
-})();
-</script>
+<dialog id="master-questions" aria-labelledby="questions-title">
+  <div class="qa-head">
+    <div><small>ПХСК · Палыч</small><h2 id="questions-title">Вопросы и ответы</h2></div>
+    <button type="button" class="qa-close" aria-label="Закрыть вопросы" autofocus>×</button>
+  </div>
+  <label class="qa-voice"><input type="checkbox" checked> Озвучивать ответы Палыча</label>
+  <div class="qa-list"></div>
+  <div class="qa-answer" hidden>
+    <button type="button" class="qa-back">← Все вопросы</button>
+    <h3 tabindex="-1"></h3>
+    <p></p>
+    <div class="qa-options"><button type="button" class="qa-play">Прослушать</button><a></a></div>
+    <div class="qa-status" role="status"></div>
+  </div>
+</dialog>
+<script defer src="sound.js"></script>
+<script defer src="weather.js"></script>
+<script defer src="shift.js"></script>
+<script defer src="questions.js"></script>
 </body>
 
 </html>
